@@ -183,8 +183,17 @@ def test_gate_treats_worker_crash_as_red(monkeypatch):
 @pytest.mark.parametrize("replies", [["Done."] * 4, [FIX, "Done."], [BAD, "Done.", FIX, "Done."]])
 @pytest.mark.parametrize("source", [None, GOOD])
 def test_gate_is_blind_to_expect_noop(replies, source):
+    import re
+
+    def scrub_timing(traj):
+        return [
+            {**m, "content": re.sub(r"(Ran \d+ tests? in )\d+\.\d+s", r"\1<T>s", m["content"])}
+            if isinstance(m.get("content"), str) else m
+            for m in traj
+        ]
+
     a, b = (run(replies, make_task(source, expect_noop=flag), verify_gate=True)[0] for flag in (False, True))
-    assert a.trajectory == b.trajectory
+    assert scrub_timing(a.trajectory) == scrub_timing(b.trajectory)
     assert (a.gate_triggers, a.gate_auto_green, a.gate_fail_reentered) == (
         b.gate_triggers, b.gate_auto_green, b.gate_fail_reentered)
     # Only the final grade may differ: a no-op task fails if files were modified.
