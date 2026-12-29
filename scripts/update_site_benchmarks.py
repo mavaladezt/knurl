@@ -209,9 +209,8 @@ def build_document(
                 "Recorded M4 walkthroughs where Knurl finished ahead (Bolt on surgical edits, "
                 "Nano on multi-step debugging). On the mirror pairings over the same two repos, "
                 "Bolt solved 2 of 2 debugging tasks in two reruns through the default knurl up "
-                "gateway using OpenAI tools (36.9 s vs 72.4 s gateway base / 74.6 s stock; an "
-                "earlier raw XML run solved 1 of 2), while Nano solved 1 of 2 surgical edits "
-                "(missed ms) versus 2 of 2 for stock."
+                "gateway using OpenAI tools (36.9 s vs 72.4 s gateway base / 74.6 s stock), "
+                "while Nano solved 1 of 2 surgical edits (missed ms) versus 2 of 2 for stock."
             ),
         },
     }

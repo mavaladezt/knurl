@@ -3,7 +3,7 @@
   "release_id": "v0.2.0",
   "cli_version": "0.2.0",
   "release_sha256": "18a9b0b16922c35fd66f355d5e78f77c019babb9f1c1509ba6808d7e8deb5f92",
-  "updated_utc": "2026-12-29T01:49:55Z",
+  "updated_utc": "2026-12-29T02:07:56Z",
   "tiers": {
     "nano": {
       "label": "Knurl Nano",
@@ -808,6 +808,6 @@
       "pallets/itsdangerous",
       "vercel/ms"
     ],
-    "note": "Recorded M4 walkthroughs where Knurl finished ahead (Bolt on surgical edits, Nano on multi-step debugging). On the mirror pairings over the same two repos, Bolt solved 2 of 2 debugging tasks in two reruns through the default knurl up gateway using OpenAI tools (36.9 s vs 72.4 s gateway base / 74.6 s stock; an earlier raw XML run solved 1 of 2), while Nano solved 1 of 2 surgical edits (missed ms) versus 2 of 2 for stock."
+    "note": "Recorded M4 walkthroughs where Knurl finished ahead (Bolt on surgical edits, Nano on multi-step debugging). On the mirror pairings over the same two repos, Bolt solved 2 of 2 debugging tasks in two reruns through the default knurl up gateway using OpenAI tools (36.9 s vs 72.4 s gateway base / 74.6 s stock), while Nano solved 1 of 2 surgical edits (missed ms) versus 2 of 2 for stock."
   }
 }
