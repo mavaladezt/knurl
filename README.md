@@ -10,6 +10,10 @@ Knurl is a free, zero-telemetry local coding server built on `llama.cpp`. It tak
 
 [Live Demo & Website](https://knurl.build) · [Quickstart](#quickstart) · [How It Works](#how-it-works) · [Works With Your Harness](#works-with-your-harness) · [Benchmarks](#benchmarks) · [Technical Audit](AGENT_AUDIT.md)
 
+[![Knurl Bolt vs. Stock Gemma 4 26B-A4B fixing a real pallets/itsdangerous regression on Apple M4](docs/assets/knurl-demo.gif)](https://knurl.build/#demo)
+
+*Recorded on a 24 GB Apple M4 (`2×` playback): Knurl Bolt passes all 297 `itsdangerous` tests in `4.0 s` on the first try vs. `21.9 s` (two attempts) for stock Gemma 4 26B-A4B. [Watch all 4 interactive recordings at knurl.build/#demo →](https://knurl.build/#demo)*
+
 ```sh
 # 1. Install CLI (macOS Apple Silicon or Linux; requires llama.cpp)
 curl -fsSL https://knurl.build/install.sh | sh
@@ -31,8 +35,6 @@ Running raw open models locally often breaks on strict edit formats, multi-step 
 - **Faster edits on consumer hardware:** Up to **110 tok/s** on Apple M5, **80 tok/s** on Apple M4, **440 tok/s** on RTX 5070 Ti, and **238 tok/s** on RX 6900 XT on full-file edits (speculative decoding speeds up edits; new-code generation stays near stock).
 - **Cleaner tool use that follows your test rules:** Fewer malformed tool schemas and fewer test-tampering hacks in multi-step agent loops.
 - **Private & verifiable by default:** Binds strictly to `127.0.0.1:8080`, verifies every downloaded weight against pinned SHA-256 digests in [`cli/releases/v1.json`](cli/releases/v1.json), and collects zero telemetry.
-
-Watch real side-by-side Apple M4 recordings of Stock vs. Knurl fixing bugs in real open-source repos at **[knurl.build](https://knurl.build/#demo)**.
 
 ---
 
