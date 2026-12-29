@@ -1,15 +1,73 @@
 # Knurl
 
-**Open-weight local coding models (Nano 9B & Bolt 26B) with task-specialized adapters behind one loopback-only gateway (`http://127.0.0.1:8080`). Free, Apache 2.0, zero telemetry.**
+**Your laptop’s open models, tuned to code faster and smarter.**
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-orange.svg)](LICENSE)
 [![Website](https://img.shields.io/badge/site-knurl.build-e84c14.svg)](https://knurl.build)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-orange.svg)](LICENSE)
+[![CI](https://github.com/mavaladezt/knurl/actions/workflows/ci.yml/badge.svg)](https://github.com/mavaladezt/knurl/actions/workflows/ci.yml)
 
-- **Technical Audit & Evidence Index:** [AGENT_AUDIT.md](AGENT_AUDIT.md) (`https://knurl.build/AGENT_AUDIT.md`)
-- **Canonical Release Inventory (pinned revisions & SHA-256):** [cli/releases/v1.json](cli/releases/v1.json)
-- **Machine-Readable Benchmarks (Schema v2) & Paired Receipts:** [site/benchmarks.json](site/benchmarks.json) · [receipts/v1/](receipts/v1/)
-- **Security Policy & Third-Party Notices:** [SECURITY.md](SECURITY.md) · [NOTICE](NOTICE)
-- **Historical Rust v1.0 Archive (Dec 2026):** [docs/archive/RUST_V1.md](docs/archive/RUST_V1.md)
+Knurl is a free, zero-telemetry local coding server built on `llama.cpp`. It takes open-weight models (**Qwen3.5-9B** and **Gemma 4 26B-A4B**), adds small hot-swappable coding adapters (`37–50 MB` each) and speculative decoding, and serves them from one local endpoint (`http://127.0.0.1:8080/v1`) that plugs straight into your coding agent or editor.
+
+[Live Demo & Website](https://knurl.build) · [Quickstart](#quickstart) · [How It Works](#how-it-works) · [Works With Your Harness](#works-with-your-harness) · [Benchmarks](#benchmarks) · [Technical Audit](AGENT_AUDIT.md)
+
+```sh
+# 1. Install CLI (macOS Apple Silicon or Linux; requires llama.cpp)
+curl -fsSL https://knurl.build/install.sh | sh
+
+# 2. Download verified weights for your machine and start the local server
+knurl up --pull
+```
+
+- **Use standalone (OpenAI `/v1`):** Point **Pi, OMP, OpenCode, OpenClaw, Hermes, Cline, Roo Code, Aider, Goose, or Zed** at `http://127.0.0.1:8080/v1` (API key `local`) and code offline.
+- **Use as a Sidekick (opt-in MCP):** Keep architecture in **Claude Code, Cursor, or Codex**, and offload single-file checks and sandboxed repair loops to your laptop (`knurl init --client claude`).
+
+---
+
+## Why Knurl?
+
+Running raw open models locally often breaks on strict edit formats, multi-step tool loops, or slow token speeds. Knurl fixes those failure modes without requiring a workstation GPU:
+
+- **More tasks solved on the same open weights:** Task-specific adapters snap in on demand for surgical `SEARCH/REPLACE` diffs (`0% → 71.7%` on Bolt; `3.3% → 46.7%` on Nano), multi-step repo repairs (`40% → 80%` on Bolt, `0%` rule-breaking edits), Zig 0.14 (`40% → 92%`), Java (`60% → 90%`), SQLite (`63.3% → 81.7%`), and formal proofs (`41.3% → 86.0%`).
+- **Faster edits on consumer hardware:** Up to **110 tok/s** on Apple M5, **80 tok/s** on Apple M4, **440 tok/s** on RTX 5070 Ti, and **238 tok/s** on RX 6900 XT on full-file edits (speculative decoding speeds up edits; new-code generation stays near stock).
+- **Cleaner tool use that follows your test rules:** Fewer malformed tool schemas and fewer test-tampering hacks in multi-step agent loops.
+- **Private & verifiable by default:** Binds strictly to `127.0.0.1:8080`, verifies every downloaded weight against pinned SHA-256 digests in [`cli/releases/v1.json`](cli/releases/v1.json), and collects zero telemetry.
+
+Watch real side-by-side Apple M4 recordings of Stock vs. Knurl fixing bugs in real open-source repos at **[knurl.build](https://knurl.build/#demo)**.
+
+---
+
+## How It Works
+
+```text
+Standalone coding agent / editor        Opt-in MCP Sidekick (Claude Code, Cursor, Codex)
+  (Pi, OpenCode, Cline, Aider, Zed...)     │
+               │                           ▼
+               │                   knurl MCP bridge
+               ▼                           │
+     ┌─────────────────────────────────────┴──────────────────────────────────────┐
+     │                 knurl up  (loopback gateway: 127.0.0.1:8080)               │
+     │  • Routes each request to a 37–50 MB coding adapter (or stock base 0.0)    │
+     │  • Runs single-slot llama-server with speculative decoding                 │
+     │  • Optional offline sandbox verifier (macOS sandbox-exec / Linux bwrap)    │
+     └────────────────────────────────────────────────────────────────────────────┘
+```
+
+1. **One open model stays warm in RAM:** `Qwen3.5-9B` on Nano (`~6.0–7.05 GiB`) or `Gemma 4 26B-A4B` on Bolt (`~13.3–13.85 GiB`) loads once in single-slot mode (`-np 1`) with predictable memory.
+2. **Lightweight coding profiles hot-swap per request:** Seven small adapters (`37–50 MB` each) snap in per request without reloading the base model. Tasks without a tuned adapter (**Python, TypeScript, Rust, Go, C++, code review, test generation**) route cleanly to the stock base model (`scale: 0.0`).
+3. **Draft ahead, then optionally verify locally:** On Nano, a `0.8B` drafter speeds up repetitive edits (`--no-draft` disables); on Bolt, zero-RAM `ngram-simple` reuses existing file text. In opt-in Sidekick mode, single-file repairs are checked in an offline sandbox before touching your working tree.
+
+---
+
+## Shipping Tiers
+
+`knurl up --pull` inspects your memory and picks the right tier automatically (or force one with `--tier nano` / `--tier bolt`).
+
+| Tier | Hardware Target | Memory in Use | Download (incl. 7 adapters) | Base Model (+ Drafter) | Context | Tuned Adapters (7) | Stock-Routed (8) |
+|---|---|---:|---:|---|---:|---|---|
+| **Knurl Nano** | `8–12 GB GPUs · 16 GB laptops`\* | `~6.0–7.05 GiB` | `~6.6 GB` (`6.1 GiB`) | `Qwen3.5-9B-Q4_K_M` + `Qwen3.5-0.8B-Q4_K_M` (`533 MB` / `508 MiB`; `--no-draft` disables) | `8,192` (8 GB) / `16,384` (16 GB) | `diff`, `jvm`, `zig`, `rattle`, `agent`, `hermes`, `openclaw` (`50.3 MB` each) | `cpp`, `go`, `py`, `reviewer`, `rust`, `sql`, `testgen`, `ts` |
+| **Knurl Bolt** | `16–24 GB GPUs · 24 GB laptops` | `~13.3–13.85 GiB` | `~13.9 GB` (`12.9 GiB`) | `Gemma 4 26B-A4B-it-UD-IQ4_XS` + zero-RAM `ngram-simple` | `32,768` | `diff`, `zig`, `sql`, `rattle`, `agent`, `hermes`, `openclaw` (`37.2 MB` each) | `cpp`, `go`, `jvm`, `py`, `reviewer`, `rust`, `testgen`, `ts` |
+
+*\*Memory and speed were measured on 24 GB Apple M4/M5 and 16 GB NVIDIA/AMD GPUs; 8–12 GB GPU and 16 GB laptop fit is extrapolated from the measured `~6.0–7.05 GiB` Nano footprint.*
 
 ---
 
@@ -18,19 +76,6 @@
 - **Good fit:** Developers on a **16–24 GB Apple Silicon Mac** or **8–24 GB NVIDIA/AMD Linux GPU** who want a fast, hash-verified, zero-telemetry local coding server via `llama.cpp` — especially for **surgical `SEARCH/REPLACE` diffs, Zig 0.14, Java (Nano), SQLite (Bolt), formal proofs (Rattle/AnTT), and multi-step tool-use loops**.
 - **Stock-routed languages (important):** **Python, TypeScript, Rust, Go, C++, code review, and test generation** run the **stock base model (`scale: 0.0`)** on both tiers (no tuned language LoRA — you still get the single warm server and speculative edit speedups).
 - **Not a fit yet:** Native Windows, Intel Macs, 8 GB laptops, long-context repositories above `8K`/`16K`/`32K`, or teams expecting frontier-level multi-file architecture.
-
----
-
-## Shipping Tiers
-
-One resident open model stays warm in `llama-server` (`-np 1`). Seven coding adapters per tier hot-swap per request without reloading the base model; other languages route cleanly to stock base (`scale: 0.0`).
-
-| Tier | Hardware Target | Memory in Use | Download (incl. 7 adapters) | Base Model (+ Drafter) | Context | Tuned Adapters (7) | Stock-Routed (8) |
-|---|---|---:|---:|---|---:|---|---|
-| **Knurl Nano** | `8–12 GB GPUs · 16 GB laptops`\* | `~6.0–7.05 GiB` | `~6.6 GB` (`6.1 GiB`) | `Qwen3.5-9B-Q4_K_M` + `Qwen3.5-0.8B-Q4_K_M` (`533 MB` / `508 MiB`; `--no-draft` disables) | `8,192` (8 GB) / `16,384` (16 GB) | `diff`, `jvm`, `zig`, `rattle`, `agent`, `hermes`, `openclaw` (`50.3 MB` each) | `cpp`, `go`, `py`, `reviewer`, `rust`, `sql`, `testgen`, `ts` |
-| **Knurl Bolt** | `16–24 GB GPUs · 24 GB laptops` | `~13.3–13.85 GiB` | `~13.9 GB` (`12.9 GiB`) | `Gemma 4 26B-A4B-it-UD-IQ4_XS` + zero-RAM `ngram-simple` | `32,768` | `diff`, `zig`, `sql`, `rattle`, `agent`, `hermes`, `openclaw` (`37.2 MB` each) | `cpp`, `go`, `jvm`, `py`, `reviewer`, `rust`, `testgen`, `ts` |
-
-*\*Memory and speed were measured on 24 GB Apple M4/M5 and 16 GB NVIDIA/AMD GPUs; 8–12 GB GPU and 16 GB laptop fit is extrapolated from the measured `~6.0–7.05 GiB` Nano footprint.*
 
 ---
 
@@ -77,7 +122,7 @@ knurl status --json               # Live loopback gateway health & loaded adapte
 
 ---
 
-## Two Ways to Use the Same Gateway
+## Works With Your Harness
 
 ### 1. Standalone OpenAI `/v1` Harness
 Point Pi / OMP, OpenCode, Cline, Roo Code, Zed, Aider, Goose, Hermes, or OpenClaw at `http://127.0.0.1:8080/v1` with API key `local`:
@@ -103,9 +148,9 @@ knurl up --root /path/to/repo --allow-edits
 
 ---
 
-## Headline Benchmarks (Direct Adapter Selection)
+## Benchmarks
 
-Every row below is backed by paired per-task receipts in [`receipts/v1/`](receipts/v1/) and validated by `python scripts/update_site_benchmarks.py --validate`. Rattle is an AnTT formal-verification DSL (local prover not packaged publicly). All `rerun` commands target `knurl-{tier}:{bit}`.
+Every row below is backed by paired per-task receipts in [`receipts/v1/`](receipts/v1/) and validated by `python scripts/update_site_benchmarks.py --validate`. Rattle is an AnTT formal-verification DSL (local prover not packaged publicly). Direct-selection `rerun` commands target `knurl-{tier}:{bit}`.
 
 ### Knurl Bolt (`Gemma 4 26B-A4B-it-UD-IQ4_XS`)
 | Benchmark | Stock Gemma 4 26B-A4B | Knurl Bolt | Change vs. Stock | Notes / Opponents |
@@ -157,6 +202,31 @@ Measured end-to-end on Ubuntu RX 6900 XT through default `knurl up --pull` using
 | **AMD RX 6900 XT (16 GB ROCm, 16K ctx)** | `65` stock → `48–58` new code · **`200–201 tok/s`** full edits (`6.08 GiB` VRAM) | `72` stock → `73` new code · **`235–238 tok/s`** full edits (`13.42 GiB` VRAM) |
 
 *\*M5 speeds measured live on a 24 GB M5; unified memory footprints recorded on a dedicated 24 GB M4 with 0 MB swap.*
+
+---
+
+## Repository Layout
+
+| Path | What’s Inside |
+|---|---|
+| [`cli/`](cli/) | `knurl` CLI, loopback OpenAI `/v1` router/gateway (`knurl_up.py`, `knurl_router.py`), MCP Sidekick (`knurl_mcp.py`), and pinned SHA-256 release manifest (`cli/releases/v1.json`) |
+| [`verifier/`](verifier/) | Offline sandboxed compilers, test runners, and reward/repair verifiers (`sandbox-exec` / `bwrap`) |
+| [`receipts/v1/`](receipts/v1/) | Paired per-task benchmark receipts (`stock_outcomes` vs. `knurl_outcomes`) with `rerun` commands |
+| [`eval/`](eval/) & [`data/`](data/) | Evaluation harnesses and task suites used to reproduce the published receipts |
+| [`training/`](training/) & [`notebooks/`](notebooks/) | SFT/RLVR LoRA training scripts, dataset builders, and training notebooks |
+| [`configs/`](configs/) | Model tier definitions and verifier reward configs |
+| [`site/`](site/) | Source for [knurl.build](https://knurl.build) (`index.html`, `install.sh`, `benchmarks.json`, `llms.txt`) |
+| [`tests/`](tests/) & [`scripts/`](scripts/) | Automated test suites and receipt integrity validator (`update_site_benchmarks.py`) |
+
+---
+
+## Technical Audit, Reproducibility & Policies
+
+- **Technical Audit & Evidence Index:** [AGENT_AUDIT.md](AGENT_AUDIT.md) (`https://knurl.build/AGENT_AUDIT.md`)
+- **Canonical Release Inventory (pinned revisions & SHA-256):** [cli/releases/v1.json](cli/releases/v1.json)
+- **Machine-Readable Benchmarks (Schema v2) & Paired Receipts:** [site/benchmarks.json](site/benchmarks.json) · [receipts/v1/](receipts/v1/)
+- **Security Policy & Third-Party Notices:** [SECURITY.md](SECURITY.md) · [NOTICE](NOTICE)
+- **Historical Rust v1.0 Archive (Dec 2026):** [docs/archive/RUST_V1.md](docs/archive/RUST_V1.md)
 
 ---
 
