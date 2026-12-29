@@ -330,8 +330,10 @@ def select_chat_route(payload, registry, routing="auto", *, bit=None, base_defau
     window = prompts[-ROUTING_WINDOW:]
     system = [m for m in prompts if m["role"] == "system"]
     # Long chats must not lose a harness's instructions, so system prompts are always read.
-    tool_call = allow_tools and any("<tool_call>" in _text(m) for m in [*system, *window])
-    hermes = tool_call or (allow_tools and any(HERMES_PROMPT.search(_text(m)) for m in system))
+    sys_tool_call = allow_tools and any("<tool_call>" in _text(m) for m in system)
+    tool_call = sys_tool_call or (
+        allow_tools and not active and any("<tool_call>" in _text(m) for m in window))
+    hermes = sys_tool_call or (allow_tools and any(HERMES_PROMPT.search(_text(m)) for m in system))
     latest = next((m for m in reversed(window) if m["role"] == "user"), None)
 
     def first(*bits):
@@ -341,6 +343,8 @@ def select_chat_route(payload, registry, routing="auto", *, bit=None, base_defau
         bit = "hermes"
     elif active:
         bit = first("openclaw", "hermes", "agent")
+    elif tool_call and "hermes" in registry.ids:
+        bit = "hermes"
     elif "diff" in registry.ids and (
             any(DIFF_FORMAT.search(_text(m)) for m in [*system, *window])
             or (latest and DIFF_PATTERN.search(_text(latest)))):
@@ -433,6 +437,8 @@ class GatewayHandler(knurl_serve.Handler):
             self.bit = bit
             size = registry.base_size if registry else knurl_pull.TIERS[server.tier]["base_size"]
             if chat and size == "26b" and "messages" in payload:
+                if payload.get("tools"):
+                    payload.setdefault("parallel_tool_calls", False)
                 payload["messages"] = router.gemma_tool_messages(payload["messages"])
             if chat and bit not in ("base", "explicit") and payload.keys().isdisjoint(
                     {"chat_template_kwargs", "reasoning_budget", "reasoning_budget_tokens", "enable_thinking"}):

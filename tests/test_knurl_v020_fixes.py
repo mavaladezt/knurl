@@ -188,18 +188,56 @@ def test_routing_window_and_system_edit_format():
 @pytest.mark.parametrize("tier, size", [("bolt", "26b"), ("nano", "9b")])
 def test_gateway_rewrites_tool_results_for_gemma_only(tier, size):
     messages = [
-        dict(role="user", content="read"), dict(role="assistant", content=None, tool_calls=[{"id": "1"}]),
-        dict(role="tool", tool_call_id="1", content="one"),
-        dict(role="tool", tool_call_id="2", content=[{"type": "text", "text": "two"}])]
+        dict(role="user", content="read"),
+        dict(role="assistant", content=None, tool_calls=[
+            {"id": "call_a", "type": "function", "function": {"name": "read_file", "arguments": "{}"}},
+            {"id": "call_b", "type": "function", "function": {"name": "run_tests", "arguments": "{}"}},
+        ]),
+        # Deliberately reversed relative to assistant.tool_calls to verify ID-based ordering.
+        dict(role="tool", tool_call_id="call_b", content=[{"type": "text", "text": "two"}]),
+        dict(role="tool", tool_call_id="call_a", content="one")]
     for reg in (registry("openclaw", size=size), None):  # Also applies to base-only Bolt.
         with gateway(reg, tier=tier) as (c, seen):
-            response = c.post(CHAT, json=dict(messages=messages))
+            response = c.post(CHAT, json=dict(messages=messages, tools=[{"type": "function"}]))
             assert response.headers["X-Knurl-Bit"] == ("openclaw" if reg else "base")
         if tier == "nano":
             assert seen[-1]["messages"] == messages
+            assert "parallel_tool_calls" not in seen[-1]
         else:
+            assert seen[-1]["parallel_tool_calls"] is False
             assert seen[-1]["messages"] == [*messages[:2], dict(role="user", content=(
-                "<tool_response>\none\n</tool_response>\n\n<tool_response>\ntwo\n</tool_response>"))]
+                '<tool_response name="read_file" id="call_a">\none\n</tool_response>\n\n'
+                '<tool_response name="run_tests" id="call_b">\ntwo\n</tool_response>'))]
+
+
+def test_gemma_tool_messages_single_call_and_user_isolation():
+    # Single tool call preserves the compact trained <tool_response> tag and leaves
+    # unrelated consecutive user messages untouched.
+    messages = [
+        dict(role="user", content="first", name="u1"),
+        dict(role="user", content="second", name="u2"),
+        dict(role="assistant", content=None, tool_calls=[
+            {"id": "c1", "type": "function", "function": {"name": "read_file", "arguments": "{}"}},
+        ]),
+        dict(role="tool", tool_call_id="c1", content="ok"),
+    ]
+    out = router.gemma_tool_messages(messages)
+    assert out[:3] == messages[:3]
+    assert out[3] == dict(role="user", content="<tool_response>\nok\n</tool_response>")
+
+
+def test_user_quoted_tool_call_does_not_hijack_native_tools():
+    payload = dict(
+        messages=[
+            dict(role="system", content="You are a coding assistant."),
+            dict(role="user", content="Why did my log print <tool_call>foo</tool_call>?"),
+        ],
+        tools=[{"type": "function", "function": {"name": "read_file"}}],
+    )
+    assert up.select_chat_route(payload, registry("hermes", "openclaw", "agent", size="26b"))[0] == "openclaw"
+    with gateway(registry("openclaw", size="26b"), tier="bolt") as (c, seen):
+        c.post(CHAT, json={**payload, "parallel_tool_calls": True})
+        assert seen[-1]["parallel_tool_calls"] is True
 
 
 # ---- B4: scale parity and slot isolation

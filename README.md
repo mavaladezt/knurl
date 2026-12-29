@@ -83,6 +83,7 @@ knurl status --json               # Live loopback gateway health & loaded adapte
 Point Pi / OMP, OpenCode, Cline, Roo Code, Zed, Aider, Goose, Hermes, or OpenClaw at `http://127.0.0.1:8080/v1` with API key `local`:
 - **Auto-routed default:** `knurl-nano` or `knurl-bolt` (reports chosen pack in the `X-Knurl-Bit` response header).
 - **Explicit adapter pin (deterministic):** `knurl-bolt:<bit>` or `knurl-nano:<bit>` — e.g. `knurl-bolt:hermes`, `knurl-bolt:diff`, `knurl-bolt:zig`, `knurl-bolt:sql`, `knurl-bolt:openclaw`, `knurl-bolt:agent`, `knurl-bolt:base` (or pass header `X-Knurl-Bit: <bit>`).
+- **Bolt tool calling:** For OpenAI-compatible clients that send `tools`, use the default `knurl-bolt` model through `knurl up` (auto-routes to `openclaw`, defaults to sequential tool calls, and applies Gemma 4 `<tool_response>` formatting) or pin `knurl-bolt:openclaw`. Reserve `knurl-bolt:agent` and `knurl-bolt:hermes` for their XML `<tool_call>` prompt formats. Do not load Bolt adapters into raw `llama-server --lora` directly for multi-turn tool use without Knurl's gateway rewrite.
 
 ### 2. Opt-In Sidekick MCP (Claude Code, Cursor, Codex)
 By default, `knurl up` serves standalone `/v1` only. To enable project-scoped local check/repair over MCP stdio:

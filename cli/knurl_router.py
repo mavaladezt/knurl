@@ -637,23 +637,83 @@ def gemma_tool_messages(messages):
     def parts(content):
         return content if isinstance(content, list) else [{"type": "text", "text": content or ""}]
 
+    def render_body(body):
+        if isinstance(body, list):
+            texts = [p["text"] for p in body if isinstance(p, dict) and isinstance(p.get("text"), str)]
+            if texts:
+                return "\n".join(texts)
+            return json.dumps(body, ensure_ascii=False)
+        return "" if body is None else str(body)
+
+    def merge_user(prev, nxt):
+        old, new = prev.get("content") or "", nxt.get("content") or ""
+        both = (f"{old}\n\n{new}" if isinstance(old, str) and isinstance(new, str)
+                else [*parts(old), *parts(new)])
+        return {**prev, "content": both}
+
     merged = []
-    for m in messages:
+    synthetic_last = False
+    pending_calls = {}
+    i = 0
+    while i < len(messages):
+        m = messages[i]
         if isinstance(m, dict) and m.get("role") == "tool":
-            body = m.get("content")
-            if isinstance(body, list):
-                body = "\n".join(p["text"] for p in body
-                                 if isinstance(p, dict) and isinstance(p.get("text"), str))
-            m = {"role": "user", "content": f"<tool_response>\n{'' if body is None else body}\n</tool_response>"}
-        last = merged[-1] if merged else None
-        if (isinstance(m, dict) and isinstance(last, dict)
-                and last.get("role") == m.get("role") == "user"):
-            old, new = last.get("content") or "", m.get("content") or ""
-            both = (f"{old}\n\n{new}" if isinstance(old, str) and isinstance(new, str)
-                    else [*parts(old), *parts(new)])
-            merged[-1] = {**last, "content": both}
-        else:
-            merged.append(m)
+            run = []
+            while i < len(messages) and isinstance(messages[i], dict) and messages[i].get("role") == "tool":
+                run.append(messages[i])
+                i += 1
+            if len(run) > 1 and pending_calls:
+                run = [item for _, item in sorted(
+                    enumerate(run),
+                    key=lambda pair: (
+                        pending_calls.get(pair[1].get("tool_call_id"), (len(pending_calls) + pair[0], None))[0],
+                        pair[0],
+                    ),
+                )]
+            blocks = []
+            for item in run:
+                cid = item.get("tool_call_id")
+                _, fn_name = pending_calls.get(cid, (None, None))
+                if not fn_name and isinstance(item.get("name"), str) and item["name"]:
+                    fn_name = item["name"]
+                attrs = []
+                if len(run) > 1:
+                    if fn_name:
+                        attrs.append(f'name="{fn_name}"')
+                    if isinstance(cid, str) and cid:
+                        attrs.append(f'id="{cid}"')
+                tag = f"<tool_response {' '.join(attrs)}>" if attrs else "<tool_response>"
+                blocks.append(f"{tag}\n{render_body(item.get('content'))}\n</tool_response>")
+            syn = {"role": "user", "content": "\n\n".join(blocks)}
+            if merged and isinstance(merged[-1], dict) and merged[-1].get("role") == "user":
+                merged[-1] = merge_user(merged[-1], syn)
+            else:
+                merged.append(syn)
+            synthetic_last = True
+            pending_calls = {}
+            continue
+
+        if isinstance(m, dict) and m.get("role") == "assistant":
+            calls = m.get("tool_calls") or []
+            pending_calls = {}
+            for idx, call in enumerate(calls):
+                if isinstance(call, dict):
+                    cid = call.get("id")
+                    fn = call.get("function")
+                    fn_name = fn.get("name") if isinstance(fn, dict) and isinstance(fn.get("name"), str) else None
+                    if isinstance(cid, str) and cid:
+                        pending_calls[cid] = (idx, fn_name)
+        elif isinstance(m, dict) and m.get("role") == "user":
+            pending_calls = {}
+            if synthetic_last and merged and isinstance(merged[-1], dict) and merged[-1].get("role") == "user":
+                merged[-1] = merge_user(merged[-1], m)
+                synthetic_last = False
+                i += 1
+                continue
+
+        merged.append(m)
+        synthetic_last = False
+        i += 1
     return merged
 
 

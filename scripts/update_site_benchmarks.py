@@ -203,12 +203,15 @@ def build_document(
             "platforms": hw_doc["platforms"],
         },
         "demo": {
-            "hardware": "Apple M4 (24 GB, 0 MB swap)",
+            "hardware": "Apple M4 (24 GB, 0 MB swap delta)",
             "repos": ["pallets/itsdangerous", "vercel/ms"],
             "note": (
-                "Recorded M4 walkthroughs of match-ups Knurl won (Bolt on surgical edits, "
-                "Nano on multi-step debugging); across the reverse match-ups on the same two repos, "
-                "stock solved 2 of 2 while Knurl solved 1 of 2."
+                "Recorded M4 walkthroughs where Knurl finished ahead (Bolt on surgical edits, "
+                "Nano on multi-step debugging). On the mirror pairings over the same two repos, "
+                "Bolt solved 2 of 2 debugging tasks in two reruns through the default knurl up "
+                "gateway using OpenAI tools (36.9 s vs 72.4 s gateway base / 74.6 s stock; an "
+                "earlier raw XML run solved 1 of 2), while Nano solved 1 of 2 surgical edits "
+                "(missed ms) versus 2 of 2 for stock."
             ),
         },
     }

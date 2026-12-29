@@ -434,8 +434,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:
         </table></div>
       </div>
     </div>
-    <p class="note">Real recorded Apple M4 runs (24 GB machine, <span class="num">0 MB</span> swap) against pinned upstream repos. The recorder saved text in batches, so we smooth the typing between them. Finish times are exact. Stock is the same base model with default llama.cpp settings (speculative decoding off, as in standard local setups). Drafting is part of Knurl’s runtime speedup and is designed to preserve output quality — the higher pass rates and up to 5× fewer tokens come from Knurl’s tuning, not drafting.</p>
-    <p class="note">These four recordings show the match-ups Knurl won (Bolt on surgical edits, Nano on multi-step debugging). Across the reverse match-ups on the same two repos, stock solved 2 of 2 while Knurl solved 1 of 2; two repos make a recorded walkthrough, not a benchmark — see the full 30–260 task evaluations below.</p>
+    <p class="note">Recorded on a 24 GB Apple M4 against pinned upstream repositories. Playback smooths batches of recorded text and preserves measured finish times. Stock used the same underlying base model with speculative decoding off. Knurl used tuned adapters and speculative decoding. These timings compare the complete configurations.</p>
+    <p class="note">These four recordings show where Knurl finished ahead: Bolt on surgical edits and Nano on multi-step debugging. On the mirror pairings over the same two repos, Bolt also solved both debugging tasks in two reruns through the default <code>knurl up</code> gateway using OpenAI tools (2 of 2, <span class="num">36.9 s</span> total vs <span class="num">72.4 s</span> gateway base and <span class="num">74.6 s</span> stock; an earlier raw XML run solved 1 of 2). Nano solved 1 of 2 surgical edits (missing <code>ms</code>) versus 2 of 2 for stock. Two repos make a recorded walkthrough, not a benchmark — see the <a href="/AGENT_AUDIT.md">run details</a> and the 30–260-task evaluations below.</p>
   </div>
 </section>
 
@@ -529,7 +529,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:
   <div class="wrap">
     <div class="head"><h2>Works with your harness</h2><p><code>knurl up</code> runs one gateway on <code>http://127.0.0.1:8080</code>, reachable only from your machine. It serves both ways of working at once.</p></div>
     <div class="ways">
-      <div><h3>On its own</h3><p>Point a coding agent at <code>/v1/chat/completions</code> and work offline. Knurl picks a matching specialization per request (or stock base when none fits) and reports it in <code>X-Knurl-Bit</code> — or pin any adapter directly with model alias <code>knurl-bolt:&lt;bit&gt;</code> / <code>knurl-nano:&lt;bit&gt;</code> (for example <code>knurl-bolt:hermes</code> or <code>knurl-bolt:diff</code>).</p></div>
+      <div><h3>On its own</h3><p>Point a coding agent at <code>/v1/chat/completions</code> and work offline. Knurl picks a matching specialization per request (for example OpenAI <code>tools</code> auto-routes to <code>openclaw</code>, or stock base when none fits) and reports it in <code>X-Knurl-Bit</code> — or pin any adapter directly with <code>knurl-bolt:&lt;bit&gt;</code> / <code>knurl-nano:&lt;bit&gt;</code> (reserve <code>:agent</code> and <code>:hermes</code> for their XML prompt protocols).</p></div>
       <div><h3>Beside a frontier model</h3><p>Keep architecture in Claude Code, Cursor or Codex. Hand single-file repairs and test-fix loops to Knurl, so your laptop writes those attempts. The MCP tool calls <code>/v1/repair</code> on the same port. Start <code>knurl up</code> in the same repo, or pass <code>--root</code>.</p></div>
     </div>
     <div class="pick"><span id="pick-l">Show snippets for</span><div class="pills" role="group" aria-labelledby="pick-l" id="model"><button type="button" data-m="nano" aria-pressed="true">Nano</button><button type="button" data-m="bolt" aria-pressed="false">Bolt</button></div></div>
@@ -745,7 +745,7 @@ let cur, tier, now = 0, max = 1, rate = 1, ratePicked = false, prev = 0, scope =
 function announce() {
   const l = cur.left, r = cur.right, gap = l.wall_ms - r.wall_ms; let msg = '', say = '';
   if (R.done && L.done) {
-    msg = !l.passed ? `${(l.wall_ms / r.wall_ms).toFixed(2)}× faster · ${Math.round(l.completion_tokens / r.completion_tokens)}× fewer tokens · verified green (${r.tests.at(-1).pass_count}/${r.tests.at(-1).pass_count} tests)`
+    msg = !l.passed ? `Knurl passed in ${secs(r.wall_ms)} s (${r.tests.at(-1).pass_count}/${r.tests.at(-1).pass_count} tests). Stock reached its 8-step limit at ${secs(l.wall_ms)} s with an untested edit.`
       : `Knurl finished ${secs(gap)} s sooner, ${(l.wall_ms / r.wall_ms).toFixed(2)}× faster.` + (l.pass_at_1 ? '' : ' Stock needed a second attempt.');
     say = msg;
   } else if (R.done) { msg = `Knurl is done. Stock is still working, ${secs(now - r.wall_ms)} s later.`; say = 'Knurl passed in ' + secs(r.wall_ms) + ' seconds.'; }
@@ -790,11 +790,14 @@ function receipt() {
   const ram = a => Math.max(...a.map(x => x.peak_rss_gb)), d = both ? 2 : 1, tests = r.reduce((s, x) => s + x.tests.at(-1).pass_count, 0);
   const rows = [];
   if (tier === 'bolt') rows.push(['Fixed on first try', both ? `${count(l, 'pass_at_1')} of ${n}` : l[0].pass_at_1 ? 'Yes' : 'No, on retry', both ? `${count(r, 'pass_at_1')} of ${n}` : r[0].pass_at_1 ? 'Yes' : 'No', both ? '50% → 100%' : l[0].pass_at_1 === r[0].pass_at_1 ? 'Same' : 'No retry needed']);
-  rows.push(['Total time', secs(tl) + ' s', secs(tr) + ' s', (tl / tr).toFixed(2) + '× faster']);
+  const timeDiff = !both && !l[0].passed ? 'Stock hit step limit'
+    : both && count(l, 'passed') < n ? `${(tl / tr).toFixed(2)}× (stock ${count(l, 'passed')}/${n})`
+    : (tl / tr).toFixed(2) + '× faster';
+  rows.push(['Total time', secs(tl) + ' s', secs(tr) + ' s', timeDiff]);
   rows.push(['Tokens written', kl.toLocaleString('en-US'), kr.toLocaleString('en-US'), (kl / kr).toFixed(d) + '× fewer']);
   if (tier === 'nano') rows.push(['Verified green', both ? `${count(l, 'passed')} of ${n} (other untested)` : l[0].passed ? 'Yes' : L.result[1], both ? `${count(r, 'passed')} of ${n}` : 'Yes', both || !l[0].passed ? `${tests}/${tests} tests pass` : 'Same']);
   rows.push(['Writing speed', tok(dl), tok(dr), (dr / dl).toFixed(d) + '×']);
-  rows.push(['Peak memory', ram(l).toFixed(2) + ' GiB', ram(r).toFixed(2) + ' GiB', '0 MB swap']);
+  rows.push(['Peak memory', ram(l).toFixed(2) + ' GiB', ram(r).toFixed(2) + ' GiB', '0 MB swap delta']);
   $('#rec-title').textContent = both ? `${TIER[tier].name}: itsdangerous + ms` : `${TIER[tier].name}: ${cur.left.repo}`;
   $('#rec-k').textContent = TIER[tier].name;
   $('#rec-body').replaceChildren(...rows.map(c => { const tr = el('tr'); tr.setAttribute('role', 'row'); c.forEach((x, i) => { const cell = el(i ? 'td' : 'th', '', x); cell.setAttribute('role', i ? 'cell' : 'rowheader'); if (!i) cell.scope = 'row'; if (i === 1 || i === 2) cell.dataset.l = i === 1 ? 'Stock base' : TIER[tier].name; tr.append(cell); }); return tr; }));
@@ -920,7 +923,7 @@ const HARNESS = [
   { n: 'Aider / Goose', s: 'Environment variables', d: 'Start either one from your project folder.', b: m => [
     ['Aider', `OPENAI_API_BASE=${URL_} OPENAI_API_KEY=local aider --model openai/${m.id}`],
     ['Goose', `GOOSE_PROVIDER=openai GOOSE_MODEL=${m.id} OPENAI_HOST=http://127.0.0.1:8080 OPENAI_API_KEY=local goose session`]] },
-  { n: 'Hermes / OpenClaw', s: 'Native tool loop', d: 'Add Knurl as a custom OpenAI-compatible endpoint. Pin knurl-bolt:hermes or knurl-nano:hermes for Hermes-specific tool formatting, or use 8192 contextWindow on 8 GB Nano GPUs.', b: m => [
+  { n: 'Hermes / OpenClaw', s: 'Native tool loop', d: 'Add Knurl as a custom OpenAI-compatible endpoint. Use the default model ID (or :openclaw) for OpenAI tools harnesses, pin :hermes for Hermes XML tool formatting, and use 8192 contextWindow on 8 GB Nano GPUs.', b: m => [
     ['Hermes: custom endpoint (explicit Hermes adapter)', `Base URL   ${URL_}\nAPI key    local\nModel ID   ${m.id}:hermes`],
     ['OpenClaw: ~/.openclaw/openclaw.json', JSON.stringify({ agents: { defaults: { model: { primary: 'knurl/' + m.id } } }, models: { mode: 'merge', providers: { knurl: { baseUrl: URL_, apiKey: 'local', api: 'openai-completions', models: [{ id: m.id, name: m.name, reasoning: false, input: ['text'], contextWindow: m.ctx, maxTokens: 4096 }] } } } }, null, 2)]] }
 ];
