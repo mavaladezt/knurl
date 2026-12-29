@@ -1,0 +1,64 @@
+{
+  "eval_overlap": {
+    "task_id": 0,
+    "family_id": 0,
+    "base_family": 0,
+    "exact": 0,
+    "skeleton": 0
+  },
+  "val_overlap": {
+    "task_id": 0,
+    "family_id": 0,
+    "base_family": 0,
+    "exact": 0,
+    "skeleton": 0
+  },
+  "eval_bug_classes": [
+    "byte_order",
+    "destructive_update",
+    "duplicate_counting",
+    "fee_order",
+    "mask_any_vs_all",
+    "missing_final_flush",
+    "missing_reset",
+    "premature_truncation",
+    "saturation_overshoot",
+    "skip_instead_of_stop",
+    "stale_predecessor",
+    "swallowed_error",
+    "wrong_identity",
+    "wrong_modulus_origin",
+    "wrong_tiebreak"
+  ],
+  "eval": 60,
+  "base_families": 106,
+  "recovery": 200,
+  "train": {
+    "count": 1000,
+    "languages": {
+      "python": 200,
+      "cpp": 200,
+      "go": 200,
+      "typescript": 200,
+      "rust": 200
+    },
+    "verdicts": {
+      "reject": 500,
+      "approve": 500
+    }
+  },
+  "val": {
+    "count": 60,
+    "languages": {
+      "cpp": 12,
+      "typescript": 12,
+      "python": 12,
+      "go": 12,
+      "rust": 12
+    },
+    "verdicts": {
+      "reject": 30,
+      "approve": 30
+    }
+  }
+}

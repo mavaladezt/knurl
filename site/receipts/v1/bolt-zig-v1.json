@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "id": "bolt-zig-v1",
+  "tier": "bolt",
+  "bit": "zig",
+  "adapter_sha256": "c8ca85616dd42a4352ee9b40fafade2081aebcbc83ee4f07b9afd16202d82fe3",
+  "suite": "eval_zig_v1",
+  "label": "Zig 0.14 systems",
+  "n": 50,
+  "protocol": "pass@1, zig test",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "public",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 20,
+    "pct": 40.0
+  },
+  "knurl": {
+    "passed": 46,
+    "pct": 92.0,
+    "compile_pct": 96.0
+  },
+  "opponents": {
+    "qwen35_27b": {
+      "passed": 25,
+      "pct": 50.0
+    },
+    "qwen25_coder_14b": {
+      "passed": 39,
+      "pct": 78.0
+    }
+  },
+  "rerun": "python eval/run_zig_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:zig --dataset data/eval_zig_v1.jsonl",
+  "knurl_outcomes": [
+    {
+      "id": "zig_v1_fallback",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_quotient",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_tailByte",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_decimal",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_successor",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_consume",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_requireText",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_recover",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_firstOdd",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_narrow",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_dropHead",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_halfView",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_trimTabs",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_stem",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_afterColon",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_sentinelTail",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_cLength",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_swapEnds",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_starts",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_window",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_least",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_spanWidth",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_bitMerge",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_safeSum",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_storage",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_mirror",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_repeatValue",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_hasKey",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_chooseSide",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_countMatches",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_cloneBytes",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_decorate",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_doubleText",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_upperCopy",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_backwards",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_withoutB",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_uniqueBytes",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_boxed",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_checkedCopy",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_terminated",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_advance",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_ordinal",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_label",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_area",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_flip",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_bump",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_payload",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_measure",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_apply",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_isOpen",
+      "passed": true
+    }
+  ],
+  "stock_outcomes": [
+    {
+      "id": "zig_v1_fallback",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_quotient",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_tailByte",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_decimal",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_successor",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_consume",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_requireText",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_recover",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_firstOdd",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_narrow",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_dropHead",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_halfView",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_trimTabs",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_stem",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_afterColon",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_sentinelTail",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_cLength",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_swapEnds",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_starts",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_window",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_least",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_spanWidth",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_bitMerge",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_safeSum",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_storage",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_mirror",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_repeatValue",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_hasKey",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_chooseSide",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_countMatches",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_cloneBytes",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_decorate",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_doubleText",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_upperCopy",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_backwards",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_withoutB",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_uniqueBytes",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_boxed",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_checkedCopy",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_terminated",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_advance",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_ordinal",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_label",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_area",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_flip",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_bump",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_payload",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_measure",
+      "passed": false
+    },
+    {
+      "id": "zig_v1_apply",
+      "passed": true
+    },
+    {
+      "id": "zig_v1_isOpen",
+      "passed": false
+    }
+  ]
+}

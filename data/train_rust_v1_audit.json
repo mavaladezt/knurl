@@ -1,0 +1,54 @@
+{
+  "total_train_tasks": 3196,
+  "total_eval_tasks_checked": 215,
+  "dropped_counts": {},
+  "category_counts": {
+    "tokio_async": 433,
+    "ownership_borrow": 935,
+    "type_ergonomics": 449,
+    "lifetimes": 387,
+    "serde_error_crates": 337,
+    "hard_rust_patterns": 289,
+    "async_traits": 366
+  },
+  "top_error_codes": {
+    "E0277": 595,
+    "E0308": 381,
+    "E0596": 235,
+    "E0382": 221,
+    "E0106": 201,
+    "E0502": 175,
+    "E0515": 169,
+    "E0507": 150,
+    "E0597": 137,
+    "future_not_send": 127,
+    "E0384": 119,
+    "E0599": 108,
+    "E0521": 92,
+    "E0621": 73,
+    "E0499": 60,
+    "E0505": 60,
+    "lifetime_escape": 56,
+    "E0038": 56,
+    "E0369": 40,
+    "E0271": 36
+  },
+  "license_counts": {
+    "Apache-2.0": 2600,
+    "MIT": 594,
+    "MIT/Apache-2.0": 2
+  },
+  "source_type_counts": {
+    "parametric_verified": 2600,
+    "mined_real_repo": 596
+  },
+  "eval_repos": [
+    "exercism-rust"
+  ],
+  "train_repos": [
+    "TheAlgorithms-Rust",
+    "too-many-lists"
+  ],
+  "repo_overlap": [],
+  "zero_eval_leakage": true
+}

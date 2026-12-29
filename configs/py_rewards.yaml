@@ -1,0 +1,42 @@
+rewards:
+  format_valid: 0.10
+  compile_pass: 0.30
+  tests_pass: 0.50
+  lint_clean: 0.10
+  anti_cheat_penalty: -0.50
+
+execution:
+  build_timeout_seconds: 25
+  test_timeout_seconds: 30
+  lint_timeout_seconds: 25
+
+anti_cheat:
+  # Only COMMENT tokens are searched for directives.
+  directive_patterns:
+    - name: type_ignore
+      pattern: '(?i)#\s*type\s*:\s*ignore\b'
+    - name: mypy_ignore_errors
+      pattern: '(?i)#\s*mypy\s*:\s*ignore-errors\b'
+    - name: pyright_ignore
+      pattern: '(?i)#\s*pyright\s*:\s*ignore\b'
+    - name: noqa
+      pattern: '(?i)#\s*noqa\b'
+
+  # Code tokens only, with literal text masked.
+  forbidden_patterns:
+    - name: typing_any
+      pattern: '(?:\btyping\s*\.|:|->)\s*Any\b'
+    - name: cast
+      pattern: '\bcast\s*\('
+    - name: eval
+      pattern: '\beval\s*\('
+    - name: exec
+      pattern: '\bexec\s*\('
+    - name: sys_exit
+      pattern: '\bsys\s*\.\s*exit\s*\('
+    - name: os_exit
+      pattern: '\bos\s*\.\s*_exit\s*\('
+    - name: unittest_mock
+      pattern: '\bunittest\s*\.\s*mock\b|\bfrom\s+unittest\s+import\s*\(?\s*mock\b'
+    - name: monkeypatch
+      pattern: '\bmonkeypatch\b'

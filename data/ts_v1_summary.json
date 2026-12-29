@@ -1,0 +1,52 @@
+{
+  "train_rows": 1184,
+  "val_rows": 80,
+  "train_unique_families": 27,
+  "val_unique_families": 5,
+  "val_single_families": [
+    "ts_sf_f07_settled_fallback",
+    "ts_sf_f16_generic_lens",
+    "ts_sf_f21_column_slice"
+  ],
+  "val_multi_families": [
+    "ts_mf_f03_generic_sink",
+    "ts_mf_f06_template_route"
+  ],
+  "train_by_kind": {
+    "multifile": 288,
+    "single_turn": 560,
+    "two_turn_recovery": 336
+  },
+  "val_by_kind": {
+    "multifile": 32,
+    "single_turn": 48
+  },
+  "train_by_category": {
+    "generic_pipeline": 48,
+    "nullability": 240,
+    "advanced_types": 240,
+    "async_errors": 192,
+    "strict_null_crossfile": 48,
+    "guards_overloads": 64,
+    "async_boundary": 48,
+    "discriminated_unions": 64,
+    "interface_drift": 48,
+    "branded_readonly": 48,
+    "generics": 96,
+    "union_propagation": 48
+  },
+  "shared_families": 0,
+  "shared_root_ids": 0,
+  "verbatim_train_val_overlaps": 0,
+  "leakage_audit": {
+    "eval_single_count": 105,
+    "eval_multi_count": 30,
+    "single_exact_overlaps": 0,
+    "single_skeleton_overlaps": 0,
+    "single_skeleton_hit_ids": [],
+    "multi_exact_overlaps": 0,
+    "multi_crate_skeleton_overlaps": 0,
+    "multi_changed_file_skeleton_overlaps": 0,
+    "multi_file_hit_ids": []
+  }
+}

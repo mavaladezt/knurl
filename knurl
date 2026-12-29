@@ -1,0 +1,17 @@
+#!/bin/sh
+# Use the checkout's provisioned environment, including when called from another project.
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+python="$root/.venv/bin/python"
+if [ ! -x "$python" ]; then python=python3; fi
+if ! "$python" -I -c '
+import sys
+if sys.version_info < (3, 11):
+    sys.exit(1)
+import httpx
+' 2>/dev/null; then
+    echo "Run 'uv sync' or install Python 3.11+ with httpx" >&2
+    exit 1
+fi
+# Ignore project-local Python startup hooks during offline discovery.
+if [ "$1" = doctor ]; then exec "$python" -I "$root/cli/knurl_fix.py" "$@"; fi
+exec "$python" "$root/cli/knurl_fix.py" "$@"

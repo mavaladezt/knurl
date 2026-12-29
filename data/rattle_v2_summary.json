@@ -1,0 +1,25 @@
+{
+  "extra": {
+    "count": 420,
+    "families": 21,
+    "categories": {
+      "plain_drop_ownership": 160,
+      "specs_and_proofs_antt": 140,
+      "dialect_and_safety": 120
+    },
+    "recovery": 105,
+    "verified": true,
+    "overlap": 0
+  },
+  "excluded_v1": 216,
+  "eval_overlap": 0,
+  "validation_overlap": 0,
+  "train": {
+    "count": 1213,
+    "families": 55
+  },
+  "val": {
+    "count": 60,
+    "families": 5
+  }
+}

@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knurl: your laptop’s open models, tuned to code faster and smarter</title>
+<meta name="description" content="Knurl tunes open-weight coding models for 8–24 GB GPUs and 16–24 GB laptops: faster edits, more tasks solved, fewer malformed tool calls. Free and Apache 2.0.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 34'%3E%3Cpath fill='%23e84c14' d='M0 1h8v32H0zM10 14 20 1h10L18 17l12 16H20L10 20zM22 17 34 1v12l-3 4 3 4v12z'/%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<link rel="alternate" type="text/markdown" href="/AGENT_AUDIT.md" title="Technical audit">
+<link rel="alternate" type="application/json" href="/benchmarks.json" title="Benchmark receipts">
+<link rel="alternate" type="application/json" href="/release.json" title="Release inventory">
+<style>
+:root{
+  --paper:#fafaf8;--card:#fff;--ink:#121417;--soft:#50565e;--line:#e2e1db;--tint:#f1f0eb;
+  --orange:#e84c14;--orange-ink:#b93a0b;--ok:#15803d;
+  --d0:#0e1116;--d1:#151a21;--d2:#1e252e;--dline:#2a323d;--dtext:#dfe5ec;--dsoft:#98a4b3;
+  --dgreen:#4ade80;--dred:#ff8278;--dorange:#ff8a5c;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,pre,table{margin:0}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.2vw,4.1rem);font-weight:700;letter-spacing:-.042em;line-height:1.02}
+h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:680}
+h3{font-size:1.12rem;font-weight:650;letter-spacing:-.012em;line-height:1.3}
+a{color:inherit;text-underline-offset:3px}
+code,pre,.num{font-family:var(--mono)}
+code{font-size:.88em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:60}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+section{padding:92px 0}
+.head{max-width:44rem;margin-bottom:38px}
+.head p{margin-top:14px;color:var(--soft);font-size:1.08rem;text-wrap:pretty}
+.note{color:var(--soft);font-size:.875rem;line-height:1.6;max-width:76ch}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.94);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){header{background:rgba(250,250,248,.84);backdrop-filter:blur(12px)}}
+.bar{display:flex;align-items:center;gap:26px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;letter-spacing:-.02em;text-decoration:none}
+.brand svg{width:23px;height:23px;color:var(--orange)}
+nav{display:flex;gap:22px;margin-left:auto;font-size:.9rem}
+nav a{text-decoration:none;color:var(--soft);white-space:nowrap;padding:6px 0}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;font-weight:600;font-size:.94rem;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#2b3037}
+.bar .btn{min-height:38px;padding:0 14px;font-size:.87rem}
+
+/* hero */
+.hero{padding:34px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,4.1vw,3.35rem)}
+.tag{font:600 .75rem/1.4 var(--mono);letter-spacing:.04em;color:var(--orange-ink);margin-bottom:14px}
+.lede{margin-top:16px;font-size:1.08rem;color:var(--soft);max-width:36rem;text-wrap:pretty}
+.cmd-k{margin-top:16px;margin-bottom:5px;font:600 .72rem/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.cmd+.cmd-k{margin-top:10px}
+.cmd{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:35rem;background:var(--d0);color:var(--dtext);border-radius:var(--r);padding:7px 8px 7px 16px}
+.cmd-k+.cmd{margin-top:0}
+.cmd+.cmd{margin-top:8px}
+.cmd code{flex:1;font-size:.87rem;white-space:nowrap;overflow-x:auto}
+.cmd code::before{content:"$ ";color:var(--dorange)}
+.copy{border:1px solid var(--dline);background:var(--d2);color:var(--dtext);border-radius:7px;min-height:40px;min-width:74px;padding:0 12px;font-size:.84rem;font-weight:600}
+.copy:hover{background:#2a333e}
+.hero .note{margin-top:10px;max-width:32rem}
+.uses{display:grid;gap:5px;margin-top:16px;font-size:.95rem;line-height:1.45}
+.uses div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px}
+.uses dt{font-weight:650}.uses dd{color:var(--soft)}
+.tiers{display:grid;gap:12px}
+.tiers .note{margin:0;font-size:.79rem;line-height:1.45;max-width:none}
+.hero-hw{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hero-hw>span{font-size:.78rem;font-weight:600;color:var(--soft)}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px}
+.tier-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.tier h2{font-size:1.4rem}
+.tier-top span{font-weight:600;font-size:.86rem;color:var(--orange-ink);white-space:nowrap}
+.tier>p{color:var(--soft);font-size:.92rem;margin-top:3px}
+.tier dl{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+.tier dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.tier dd{font-weight:680;font-size:1.13rem;letter-spacing:-.02em;line-height:1.3}
+.tier dt{font-size:.79rem;color:var(--soft);line-height:1.35}
+
+/* demo */
+.demo{background:var(--d0);color:var(--dtext);padding-top:34px}
+.demo .head{max-width:none;margin-bottom:18px}.demo .head p{margin-top:8px;font-size:1rem}
+.demo .head p,.demo .note{color:var(--dsoft)}
+.demo :focus-visible{outline-color:var(--dorange)}
+.scen{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.scen button{text-align:left;background:transparent;border:1px solid var(--dline);border-radius:var(--r);padding:12px 14px;line-height:1.4}
+.scen button:hover{background:var(--d1)}
+.scen [aria-selected=true]{background:var(--d2);border-color:var(--dorange)}
+.scen b{display:block;font-size:.93rem;font-weight:620}
+.scen span{font-size:.81rem;color:var(--dsoft)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.ctl button{border:1px solid var(--dline);background:var(--d1);border-radius:8px;min-height:42px;padding:0 14px;font-size:.88rem;font-weight:600}
+.ctl button:hover{background:var(--d2)}
+.ctl #play{background:var(--dtext);color:var(--d0);border-color:var(--dtext);min-width:104px}
+.seg{display:flex;border:1px solid var(--dline);border-radius:8px;overflow:hidden}
+.seg button,.ctl .seg button{border:0;border-radius:0;min-height:40px;padding:0 14px;background:var(--d1);color:var(--dtext);font-size:.88rem;font-weight:600}
+.seg button:hover{background:var(--d2)}
+.seg button+button,.ctl .seg button+button{border-left:1px solid var(--dline)}
+.seg [aria-pressed=true],.ctl .seg [aria-pressed=true]{background:var(--dorange);color:var(--d0);font-weight:750}
+.seg button:focus-visible{outline-offset:-3px}
+#scrub{flex:1;min-width:150px;height:42px;accent-color:var(--orange);background:transparent;margin:0}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pane{border:1px solid var(--dline);border-radius:12px;background:var(--d1);overflow:hidden;min-width:0}
+.pane.win{border-color:#2f8f56}
+.pane.out{border-color:#8a6a2c}.pane.lose{border-color:#a1423b}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--dline)}
+.phead h3{font-size:1.04rem}
+.phead p{font-size:.8rem;color:var(--dsoft)}
+.time{text-align:right;flex:none}
+.clock{font:600 2.35rem/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:#fff}
+.win .clock,.win .badge{color:var(--dgreen)}
+.lose .clock,.lose .badge{color:var(--dred)}
+.out .clock,.out .badge{color:#f0c36a}
+.slow .clock{color:#c3ccd7}
+.badge{font:600 .8rem/1.4 var(--mono);color:var(--dsoft);margin-top:5px;white-space:nowrap}
+.win .badge,.slow .badge,.out .badge{display:inline-block;border-radius:6px;padding:2px 9px}
+.out .badge{background:#3a2f18}
+.win .badge{background:var(--dgreen);color:#06240f;font-weight:750}
+.slow .badge{background:#303945;color:#d3dae3}
+.twin{display:none}
+.busy{color:var(--dsoft);font-family:var(--sans);font-size:13px}
+.busy::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dorange);margin-right:9px;vertical-align:1px;animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.25}to{opacity:1}}
+.log{height:372px;overflow:auto;padding:16px 20px;font:12.5px/1.62 var(--mono);overscroll-behavior:contain;scrollbar-color:var(--dline) transparent;contain:layout style paint}
+.log>*{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
+.log .task{color:var(--dsoft);font-family:var(--sans);font-size:13px;padding-bottom:10px;border-bottom:1px solid var(--dline)}
+.log .st{color:var(--dsoft)}
+.log .out{color:#7f8b9a;max-height:5em;overflow:hidden}
+.log .call{color:#ffb596}
+.log .good{color:var(--dgreen);font-weight:600}
+.log .bad{color:var(--dred)}
+.log .del,.log .add,.log .mk{display:block;padding:0 6px;margin:0 -6px}
+.log .del{background:rgba(255,100,90,.13);color:#ffb9b3}
+.log .add{background:rgba(74,222,128,.12);color:#b4f3ca}
+.log .mk{color:#7f8b9a}
+.lead{min-height:1.6em;margin:14px 0 26px;font-weight:600;font-size:1.02rem;color:var(--dtext)}
+.rec{border:1px solid var(--dline);border-radius:12px;overflow:hidden}
+.rec-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:13px 20px;border-bottom:1px solid var(--dline)}
+.scroll{overflow-x:auto}
+.rec table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:560px}
+.rec th,.rec td{padding:11px 20px;text-align:left;border-top:1px solid var(--dline);font-variant-numeric:tabular-nums}
+.rec thead th{border-top:0;color:var(--dsoft);font-weight:500;font-size:.84rem}
+.rec tbody th{font-weight:500;color:var(--dsoft)}
+.rec td:nth-child(3){color:#fff;font-weight:650}
+.rec td:last-child{color:var(--dgreen)}
+.demo .note{margin-top:16px}
+.demo .note strong{color:var(--dtext)}
+
+/* benchmarks */
+.gains{border-top:1px solid var(--ink);margin-bottom:64px}
+.gain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px 48px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.gain p{color:var(--soft);font-size:.92rem;margin-top:4px;max-width:44ch}
+.meas{display:grid;gap:12px}
+.m{display:grid;grid-template-columns:44px 1fr 148px;gap:14px;align-items:center;font-size:.88rem}
+.m>b{font-weight:620}
+.tracks{display:grid;gap:4px}
+.tracks i{display:block;height:8px;border-radius:0 4px 4px 0;background:#b9b8b0;width:max(2px,calc(var(--v)*1%))}
+.tracks i+i{background:var(--orange)}
+.m .v{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.m .v strong{color:var(--ink);font-size:1.06rem}
+.key{display:flex;gap:20px;font-size:.84rem;color:var(--soft);margin-bottom:12px}
+.key span::before{content:"";display:inline-block;width:18px;height:8px;border-radius:0 4px 4px 0;background:#b9b8b0;margin-right:8px}
+.key span+span::before{background:var(--orange)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.under{border-bottom:1px solid var(--line);margin:24px 0 0}
+.under button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:48px;padding:0 14px;color:var(--soft);font-weight:600;font-size:.95rem}
+.under button:hover{color:var(--ink)}
+.under [aria-selected=true]{color:var(--ink);border-color:var(--orange)}
+.bt{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
+.bt th,.bt td{padding:14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.bt th:first-child{text-align:left;padding-left:0;min-width:190px}
+.bt thead th{font-size:.82rem;font-weight:600;color:var(--soft);vertical-align:bottom}
+.bt tbody th{font-weight:620}
+.bt small{display:block;color:var(--soft);font-weight:400;font-size:.79rem}
+.bt .us{background:#fdf0ea;font-weight:700}
+.bt thead .us{color:var(--orange-ink)}
+.bt .up{color:var(--ok);font-weight:620;min-width:132px}
+.bt .flat{font-weight:600;min-width:132px}
+#p-nano table,#p-bolt table{min-width:900px}
+.under+[role=tabpanel]+[role=tabpanel]+.note{margin-top:18px}
+.tfoot{margin-top:16px}
+.swipe{display:none;font-size:.84rem;color:var(--soft);margin-top:14px}
+.speed{margin-top:64px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
+.speed h3{font-size:1.45rem;letter-spacing:-.022em}
+.speed-pick{margin:16px 0 12px}
+.speed .note{margin-top:0}
+.speed table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums;min-width:440px}
+.speed th,.speed td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.speed thead th{font-size:.82rem;color:var(--soft)}
+.speed tbody th{font-weight:500;color:var(--soft)}
+.speed td{font-weight:620}
+
+/* harness */
+.alt{background:var(--tint)}
+.hx{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px}
+.hx [role=tablist]{display:flex;flex-direction:column;gap:4px}
+.hx [role=tab]{text-align:left;border:0;background:none;border-radius:8px;padding:11px 14px;font-weight:600;font-size:.95rem;line-height:1.35;color:var(--soft)}
+.hx [role=tab]:hover{color:var(--ink)}
+.hx [aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.hx [role=tab] small{display:block;font-weight:400;font-size:.8rem}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px}
+.ways p{color:var(--soft);margin-top:6px}.ways code{white-space:nowrap}
+.code{background:var(--d0);color:var(--dtext);border-radius:12px;overflow:hidden}
+.code+.code,.code.later{margin-top:12px}
+.fine{font-size:.79rem}
+.form+.fine{margin-top:12px}
+.code-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-bottom:1px solid var(--dline);font:.82rem var(--mono);color:var(--dsoft)}
+.code-top span{overflow-wrap:anywhere}
+.code pre{padding:18px;overflow-x:auto;font-size:.85rem;line-height:1.65}
+.hx .say{margin-bottom:14px;color:var(--soft)}
+.pick{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:.9rem;color:var(--soft);flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills button{min-height:42px;padding:0 15px;border-radius:8px;border:1px solid #cfcdc4;background:var(--card);color:var(--ink);font-weight:600;font-size:.89rem}
+.pills button:hover{border-color:var(--ink)}
+.pills [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills.pills-sm{gap:6px}
+.pills.pills-sm button{min-height:30px;padding:0 10px;border-radius:7px;font-size:.78rem}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.steps svg{display:block;width:100%;height:112px;margin-bottom:22px}
+.steps p{margin-top:9px;color:var(--soft);font-size:.96rem}
+
+/* install + faq */
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:start}
+.two .head{margin-bottom:26px}
+.two .note{margin-top:14px}
+#c-inst{font-size:.78rem;padding:18px 16px}
+.faq h2{font-size:1.45rem;margin-bottom:14px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;padding:16px 0;font-weight:620;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.3rem/1.1 var(--mono);color:var(--orange-ink)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding:0 32px 20px 0;font-size:.97rem}
+
+/* request */
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;display:grid;gap:24px}
+.form fieldset{border:0;padding:0;margin:0;min-width:0}
+.form legend,.form label{display:block;font-weight:620;font-size:.93rem;margin-bottom:9px;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.form select{width:100%;min-height:46px;border:1px solid #cfcdc4;border-radius:8px;background:var(--card);padding:0 12px}
+.send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
+.send p{flex:1;min-width:240px;color:var(--soft);font-size:.92rem}
+.send strong{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--soft);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+
+@media(max-width:1120px){
+  nav{gap:16px;font-size:.85rem}.bar{gap:18px}
+  .hero .wrap{gap:40px}
+  .scen{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  section{padding:68px 0}
+  nav{display:none}.bar .btn{margin-left:auto}
+  .hero{padding:38px 0 48px}.demo{padding-top:52px}
+  .hero .wrap,.two,.speed{grid-template-columns:minmax(0,1fr);gap:40px}
+  .steps{grid-template-columns:1fr}
+  .steps svg{max-width:320px}
+  .hx{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hx [role=tablist]{display:grid;grid-template-columns:1fr 1fr}
+  .phead{padding:14px 16px}.clock{font-size:1.9rem}.log{padding:14px 16px}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .panes{grid-template-columns:minmax(0,1fr);gap:10px}
+  .log{height:208px}
+  .scen button{padding:10px 12px}
+  .gain{grid-template-columns:minmax(0,1fr)}
+  .m{grid-template-columns:40px 1fr 128px;gap:10px}
+  .ways,.row{grid-template-columns:minmax(0,1fr);gap:22px}
+  .tier{padding:20px}
+  .tier dd{font-size:1.02rem}
+  .form{padding:20px}
+  .race .time{display:none}
+  .phead{padding:10px 14px}
+  .twin{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:62px;z-index:5;background:var(--d0);padding:8px 0}
+  .tw{border:1px solid var(--dline);border-radius:10px;background:var(--d1);padding:9px 11px;min-width:0}
+  .tw b{display:block;font-size:.8rem;font-weight:600;color:var(--dsoft);margin-bottom:5px}
+  .tw .clock{display:block;font-size:1.6rem}
+  .tw .badge{font-size:.7rem;white-space:normal;margin-top:6px}
+  .tw.win{border-color:#2f8f56}.tw.out{border-color:#8a6a2c}
+  .rec table{min-width:0}
+  .rec table,.rec tbody{display:block}
+  .rec thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rec tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 14px;border-top:1px solid var(--dline)}
+  .rec tbody tr:first-child{border-top:0}
+  .rec tbody th,.rec tbody td{padding:0;border:0;min-width:0}
+  .rec tbody th{grid-area:1/1}
+  .rec tbody td:last-child{grid-area:1/2;text-align:right;font-weight:650}
+  .rec tbody td:nth-child(2),.rec tbody td:nth-child(3){grid-row:2}
+  .rec tbody td:nth-child(3){text-align:right}
+  .rec tbody td[data-l]::before{content:attr(data-l);display:block;font-size:.74rem;font-weight:500;color:var(--dsoft)}
+  #scrub{flex-basis:100%}
+  .bt th:first-child{position:sticky;left:0;background:var(--paper);min-width:140px;max-width:140px;z-index:1}
+  .swipe{display:block}
+  .bt{table-layout:fixed}.bt th,.bt td{padding:12px 8px;overflow-wrap:anywhere}
+  .bt th:first-child{width:122px;min-width:0;max-width:none}.bt .up,.bt .flat{min-width:0}
+  #p-bolt table,#p-nano table{min-width:0;width:680px}
+  .speed table{min-width:0;font-size:.86rem}.speed th,.speed td{padding-right:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.busy::before{animation:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg viewBox="0 0 35 34" fill="currentColor" aria-hidden="true"><path d="M0 1h8v32H0zM10 14 20 1h10L18 17l12 16H20L10 20zM22 17 34 1v12l-3 4 3 4v12z"/></svg>Knurl</a>
+    <nav aria-label="Main">
+      <a href="#demo">Live Demo</a><a href="#benchmarks">Benchmarks</a><a href="#how">How It Works</a><a href="#harnesses">Harnesses</a><a href="#install">Install</a><a href="#request">Request Tier</a>
+    </nav>
+    <a class="btn" href="#install">Install Knurl ↓</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="tag">LOCAL CODING MODELS · FREE &amp; APACHE 2.0</p>
+      <h1>Your laptop’s open models, tuned to code faster and smarter.</h1>
+      <p class="lede">More tasks solved, less waiting, fewer malformed tool calls, and cleaner edits that follow your test rules.</p>
+      <dl class="uses">
+        <div><dt>Standalone</dt><dd>Pi, OMP, OpenCode, OpenClaw, Hermes, Cline, Aider, Goose, Zed</dd></div>
+        <div><dt>Sidekick</dt><dd>Claude Code, Cursor, Codex</dd></div>
+      </dl>
+      <p class="cmd-k">1. Install CLI</p>
+      <div class="cmd"><code id="c-hero-inst">curl -fsSL https://knurl.build/install.sh | sh</code><button class="copy" type="button" data-copy="c-hero-inst" aria-label="Copy install command">Copy</button></div>
+      <p class="cmd-k">2. Pull model &amp; start</p>
+      <div class="cmd"><code id="c-hero">knurl up --pull</code><button class="copy" type="button" data-copy="c-hero" aria-label="Copy knurl up --pull">Copy</button></div>
+      <p class="note">Installs the CLI (macOS Apple Silicon &amp; Linux; open a new terminal or add <code>~/.local/share/knurl/bin</code> to <code>PATH</code>), downloads SHA-256 verified weights (~6.6 GB Nano / ~13.9 GB Bolt), and starts one loopback gateway. Requires <code>llama.cpp</code> — <a href="#install">see install options</a>.</p>
+    </div>
+    <div class="tiers">
+      <div class="hero-hw">
+        <span id="hero-hw-l">Hardware</span>
+        <div class="pills pills-sm" role="group" aria-labelledby="hero-hw-l" id="hero-mac">
+          <button type="button" data-c="m5" aria-pressed="true">Apple M5</button>
+          <button type="button" data-c="m4" aria-pressed="false">Apple M4</button>
+          <button type="button" data-c="rtx5070ti" aria-pressed="false">RTX 5070 Ti</button>
+          <button type="button" data-c="rx6900xt" aria-pressed="false">RX 6900 XT</button>
+        </div>
+      </div>
+      <article class="tier">
+        <div class="tier-top"><h2>Knurl Nano</h2><span>8–12 GB GPUs · 16 GB laptops</span></div>
+        <p>Qwen3.5-9B + 0.8B draft</p>
+        <dl>
+          <div><dt>Java tasks solved, 5.6× faster</dt><dd>60% → 90%</dd></div>
+          <div><dt>unseen agent (best of 3), 0% broke rules</dt><dd>36.7% → 56.7%</dd></div>
+          <div><dt id="hero-nano-mem-l">memory in use (M4 ref.)</dt><dd id="hero-nano-mem">~6.95 GiB</dd></div>
+          <div><dt id="hero-nano-spd-l">full-file edits, on M5</dt><dd id="hero-nano-spd">21 → 94 tok/s</dd></div>
+        </dl>
+      </article>
+      <article class="tier">
+        <div class="tier-top"><h2>Knurl Bolt</h2><span>16–24 GB GPUs · 24 GB laptops</span></div>
+        <p>Gemma 4 26B-A4B</p>
+        <dl>
+          <div><dt>surgical edits (15% repaired stock)</dt><dd>0% → 71.7%</dd></div>
+          <div><dt>repo repairs solved</dt><dd>40% → 80%</dd></div>
+          <div><dt id="hero-bolt-mem-l">memory in use (M4 ref.)</dt><dd id="hero-bolt-mem">~13.85 GiB</dd></div>
+          <div><dt id="hero-bolt-spd-l">full-file edits, on M5</dt><dd id="hero-bolt-spd">33 → 110 tok/s</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Same bug, same laptop. Watch the clocks.</h2>
+      <p>We broke real open-source projects and recorded both models fixing them on an Apple M4. Each clock stops exactly when that run did.</p>
+    </div>
+
+    <div class="scen" role="tablist" aria-label="Recorded runs" id="scen"></div>
+
+    <div id="player" role="tabpanel" aria-labelledby="s-0">
+      <div class="ctl">
+        <button type="button" id="play">▶ Play</button>
+        <button type="button" id="replay">↺ Replay</button>
+        <div class="seg" role="group" aria-label="Playback speed" id="speed">
+          <button type="button" data-x="1" aria-pressed="true">1× Real time</button><button type="button" data-x="2" aria-pressed="false">2×</button><button type="button" data-x="4" aria-pressed="false">4×</button>
+        </div>
+        <button type="button" id="finish">Jump to finish</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Playback position">
+      </div>
+      <div class="race">
+      <div class="twin" id="twin">
+        <div class="tw"><b>Stock base</b><span class="clock">00.0s</span><span class="badge">Ready</span></div>
+        <div class="tw"><b>Knurl</b><span class="clock">00.0s</span><span class="badge">Ready</span></div>
+      </div>
+      <div class="panes">
+        <article class="pane" id="pane-left">
+          <div class="phead"><div><h3>Stock base</h3><p class="model"></p></div><div class="time"><div class="clock">00.0s</div><div class="badge">Ready</div></div></div>
+          <div class="log" tabindex="0" role="region" aria-label="Stock base output"></div>
+        </article>
+        <article class="pane" id="pane-right">
+          <div class="phead"><div><h3>Knurl</h3><p class="model"></p></div><div class="time"><div class="clock">00.0s</div><div class="badge">Ready</div></div></div>
+          <div class="log" tabindex="0" role="region" aria-label="Knurl output"></div>
+        </article>
+      </div>
+      </div>
+      <p class="lead" id="lead"></p>
+      <p class="sr" id="live" aria-live="polite"></p>
+
+      <div class="rec">
+        <div class="rec-top">
+          <h3 id="rec-title">Receipt</h3>
+          <div class="seg ctl-seg" role="group" aria-label="Receipt scope" id="scope">
+            <button type="button" data-s="run" aria-pressed="true">This run</button><button type="button" data-s="both" aria-pressed="false">Both repos combined</button>
+          </div>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Receipt table"><table role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Measure</th><th scope="col" role="columnheader">Stock base</th><th scope="col" role="columnheader" id="rec-k">Knurl</th><th scope="col" role="columnheader">Difference</th></tr></thead>
+          <tbody id="rec-body" role="rowgroup"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="note">Real recorded Apple M4 runs (24 GB machine, <span class="num">0 MB</span> swap) against pinned upstream repos. The recorder saved text in batches, so we smooth the typing between them. Finish times are exact. Stock is the same base model with default llama.cpp settings (speculative decoding off, as in standard local setups). Drafting is part of Knurl’s runtime speedup and is designed to preserve output quality — the higher pass rates and up to 5× fewer tokens come from Knurl’s tuning, not drafting.</p>
+    <p class="note">These four recordings show the match-ups Knurl won (Bolt on surgical edits, Nano on multi-step debugging). Across the reverse match-ups on the same two repos, stock solved 2 of 2 while Knurl solved 1 of 2; two repos make a recorded walkthrough, not a benchmark — see the full 30–260 task evaluations below.</p>
+  </div>
+</section>
+
+<section id="benchmarks">
+  <div class="wrap">
+    <div class="head">
+      <h2>What got better</h2>
+      <p>Share of tasks solved, before and after tuning. Each pair is the same base model on the same tasks.</p>
+    </div>
+    <div class="key" aria-hidden="true"><span>Stock</span><span>Knurl</span></div>
+    <div class="gains" id="gains"></div>
+
+    <h2>How Knurl compares with other open-source coding models</h2>
+    <div class="tabs under" role="tablist" aria-label="Benchmark tables" data-tabs>
+      <button type="button" role="tab" id="t-nano" aria-controls="p-nano" aria-selected="false" tabindex="-1">Knurl Nano</button>
+      <button type="button" role="tab" id="t-bolt" aria-controls="p-bolt" aria-selected="true">Knurl Bolt</button>
+    </div>
+    <p class="swipe">Swipe the table to see every column.</p>
+    <div role="tabpanel" id="p-nano" aria-labelledby="t-nano" hidden>
+      <div class="scroll" tabindex="0" role="region" aria-label="Nano results"><table class="bt">
+        <thead><tr><th scope="col">Benchmark</th><th scope="col">Stock Qwen3.5-9B</th><th scope="col" class="us">Knurl Nano (9B)</th><th scope="col">Change vs stock</th><th scope="col">Gemma 4 E4B</th><th scope="col">Qwen2.5-Coder-14B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Surgical edits<small>Diff v2, 60 tasks</small></th><td>3.3%</td><td class="us">46.7%<small>100% of edits apply</small></td><td class="up">+43.3 pp</td><td>0.0%</td><td>0.0%</td></tr>
+          <tr><th scope="row">Java coding<small>JVM, 40 tasks</small></th><td>60.0%<small>7.03 s</small></td><td class="us">90.0%<small>1.26 s</small></td><td class="up">+30.0 pp<small>5.6× faster</small></td><td>75.0%</td><td>75.0%</td></tr>
+          <tr><th scope="row">Zig 0.14 systems<small>Zig v1, 50 tasks, embedded tests stripped</small></th><td>72.0%<small>3.56 s</small></td><td class="us">82.0%<small>1.01 s</small></td><td class="up">+10.0 pp<small>3.5× faster</small></td><td>72.0%<small>5.95 s</small></td><td>78.0%</td></tr>
+          <tr><th scope="row">Multi-step agent, unseen tasks<small>OpenClaw / Pi, 30 tasks</small></th><td>36.7%<small>10.3% broke rules†</small></td><td class="us">56.7%<small>0.0% broke rules†</small></td><td class="up">+20.0 pp</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">Rule-breaking edits in repo repair<small>Agent v1, 30 tasks · lower is better</small></th><td>13.3%†‡<small>66.7% pass (20/30), 17.6 s</small></td><td class="us">3.3%†<small>63.3% pass (19/30), 5.06 s</small></td><td class="up">4× fewer<small>3.5× faster</small></td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">Formal proofs<small>Rattle (AnTT DSL) v2, 150 tasks, one retry</small></th><td>19.3%</td><td class="us">56.0%</td><td class="up">+36.7 pp</td><td>–</td><td>–</td></tr>
+        </tbody></table></div>
+      <p class="note tfoot">Measured on Ubuntu with an RX 6900 XT. No infrastructure errors on Knurl runs, and one on stock (unseen agent tasks, counted as a miss). A dash means not tested on the same tool protocol. Scores select each specialization directly; live default gateway auto-routing (<code>receipts/v1/gateway-auto.json</code>, 0 infra errors) matched <code>90.0%</code> on Nano Java (36/40) and <code>45.0%</code> on Nano Diff v2 (27/60).<br><strong>Tuned vs. stock-routed:</strong> Nano ships 7 tuned adapters (<code>diff</code>, <code>jvm</code>, <code>zig</code>, <code>rattle</code>, <code>agent</code>, <code>hermes</code>, <code>openclaw</code>); Python, TypeScript, Rust, Go, C++, SQL, code review, and test generation route to stock Qwen3.5-9B (<code>scale: 0.0</code>).<br>Nano’s unseen-agent score is the best of three tuned versions tried on those 30 tasks (50.0%, 53.3% and 56.7%).<br>† Runs stopped by our anti-cheat check, for example for tampering with tests.<br>‡ Both models used <code>--auto-finish-on-green</code>; stock used its strongest native tool setup (<code>--api-tools</code>).</p>
+    </div>
+    <div role="tabpanel" id="p-bolt" aria-labelledby="t-bolt">
+      <div class="scroll" tabindex="0" role="region" aria-label="Bolt results"><table class="bt">
+        <thead><tr><th scope="col">Benchmark</th><th scope="col">Stock Gemma 4 26B-A4B</th><th scope="col" class="us">Knurl Bolt (26B-A4B)</th><th scope="col">Change vs stock</th><th scope="col">Qwen3.5-27B (dense)</th><th scope="col">Qwen2.5-Coder-14B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Surgical edits<small>Diff v2, 60 tasks</small></th><td>0.0%<small>15.0% with repaired headers</small></td><td class="us">71.7%<small>100% valid format</small></td><td class="up">+56.7 to +71.7 pp</td><td>0.0%<small>18.3% with repaired headers</small></td><td>0.0%</td></tr>
+          <tr><th scope="row">Zig 0.14 systems<small>Zig v1, 50 tasks</small></th><td>40.0%</td><td class="us">92.0%<small>96% compile</small></td><td class="up">+52.0 pp</td><td>50.0%</td><td>78.0%</td></tr>
+          <tr><th scope="row">Formal proofs<small>Rattle (AnTT DSL) v2, 150 tasks, one retry</small></th><td>41.3%</td><td class="us">86.0%<small>100% on specs</small></td><td class="up">+44.7 pp</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">Multi-step repo repair<small>Agent v1, 30 tasks, auto-finish on green</small></th><td>40.0%<small>native tool API, 10% broke rules†</small></td><td class="us">80.0%<small>0% broke rules†, 17.7 s on M4</small></td><td class="up">+40.0 pp</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">Hermes agent, familiar tasks<small>40 tasks</small></th><td>45.0%<small>native tool API</small></td><td class="us">50.0%</td><td class="flat">+5.0 pp</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">Hermes agent, unseen tasks<small>30 tasks</small></th><td>33.3%<small>native tool API</small></td><td class="us">60.0%</td><td class="up">+26.7 pp</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">OpenClaw / Pi agent, familiar tasks<small>40 tasks</small></th><td>27.5%</td><td class="us">72.5%</td><td class="up">+45.0 pp</td><td>30.0%</td><td>–</td></tr>
+          <tr><th scope="row">OpenClaw / Pi agent, unseen tasks<small>30 tasks</small></th><td>50.0%</td><td class="us">53.3%<small>14× fewer malformed calls</small></td><td class="flat">+3.3 pp<small>1.6× faster</small></td><td>73.3%<small>20.0% broke rules†</small></td><td>–</td></tr>
+          <tr><th scope="row">SQLite<small>SQL v1, 60 tasks</small></th><td>63.3%</td><td class="us">81.7%</td><td class="up">+18.3 pp</td><td>60.0%</td><td>–</td></tr>
+          <tr><th scope="row">SQL, held-out BIRD questions<small>260 tasks · databases shared with dev split</small></th><td>26.9%</td><td class="us">32.7%</td><td class="up">+5.8 pp<small>p = 0.044</small></td><td>33.5%‡<small>BF16 cloud API</small></td><td>–</td></tr>
+        </tbody></table></div>
+      <p class="note tfoot">Same tasks and scoring for Knurl and stock, 0 infrastructure errors on Knurl runs. Where marked, stock uses its native tool API. A dash means not tested on the same protocol. Scores select each specialization directly; live default gateway auto-routing (<code>receipts/v1/gateway-auto.json</code>, 0 infra errors) scored <code>92.0%</code> on Bolt Zig (46/50), <code>70.0%</code> on Bolt Diff v2 (42/60), and <code>71.7%</code> on Bolt SQL (43/60; pin <code>knurl-bolt:sql</code> for 81.7%).<br><strong>Tuned vs. stock-routed:</strong> Bolt ships 7 tuned adapters (<code>diff</code>, <code>zig</code>, <code>sql</code>, <code>rattle</code>, <code>agent</code>, <code>hermes</code>, <code>openclaw</code>); Python, TypeScript, Rust, Go, C++, Java/Kotlin, code review, and test generation route to stock Gemma 4 26B-A4B (<code>scale: 0.0</code>).<br>† Runs stopped by our anti-cheat check, for example for tampering with tests.<br>‡ Qwen3.5-27B BF16 via OpenRouter on the same 260-task held-out BIRD Mini-Dev split.</p>
+    </div>
+
+    <div class="speed">
+      <div>
+        <h3>Speed and memory by hardware</h3>
+        <div class="pick speed-pick"><span id="chip-l">Reference hardware</span><div class="pills" role="group" aria-labelledby="chip-l" id="mac"><button type="button" data-c="m5" aria-pressed="true">Apple M5</button><button type="button" data-c="m4" aria-pressed="false">Apple M4</button><button type="button" data-c="rtx5070ti" aria-pressed="false">RTX 5070 Ti</button><button type="button" data-c="rx6900xt" aria-pressed="false">RX 6900 XT</button></div></div>
+        <p class="note" id="speed-note">Speeds measured live on a 24 GB Apple M5. *Memory recorded on a dedicated 24 GB Apple M4 with 0 MB swap (extrapolated ~9 GiB free on a 16 GB laptop). Full-file edits run 3.3–4.5× faster than stock (speculation off); new-code generation stays near stock.</p>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Speed and memory"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Nano + 0.8B draft</th><th scope="col">Bolt</th></tr></thead>
+        <tbody id="speed-body">
+          <tr><th scope="row">Memory in use (0 MB swap)*</th><td>6.79–7.05 GiB</td><td>13.40–13.85 GiB</td></tr>
+          <tr><th scope="row">New code</th><td>27–32 tok/s</td><td>32 tok/s</td></tr>
+          <tr><th scope="row">Full-file edits</th><td>85–94 tok/s</td><td>109–110 tok/s</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2><p>One good open model, small add-ons for the job at hand, and a way to check the result.</p></div>
+    <ol class="steps">
+      <li>
+        <svg viewBox="0 0 320 112" aria-hidden="true"><rect x="1" y="16" width="318" height="80" rx="10" fill="#f1f0eb" stroke="#d6d4cb"/><rect x="13" y="28" width="152" height="56" rx="6" fill="#121417"/><text x="89" y="61" text-anchor="middle" fill="#fff" font-size="14" font-weight="600" font-family="system-ui,sans-serif">Base model</text><text x="242" y="61" text-anchor="middle" fill="#50565e" font-size="13" font-family="system-ui,sans-serif">Free for your apps</text></svg>
+        <h3>One open model stays warm in RAM</h3>
+        <p>Qwen3.5-9B on Nano, or Gemma 4 26B-A4B on Bolt. It loads once in single-slot mode with capped working memory to keep footprints predictable on laptops and GPUs.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 320 112" aria-hidden="true" font-family="system-ui,sans-serif" font-size="13" font-weight="600"><rect x="1" y="66" width="318" height="38" rx="8" fill="#121417"/><text x="160" y="90" text-anchor="middle" fill="#fff">Base model</text><rect x="1" y="16" width="72" height="34" rx="6" fill="#f1f0eb" stroke="#d6d4cb"/><text x="37" y="38" text-anchor="middle" fill="#50565e">SQL</text><path d="M119 10v15m-5-5 5 5 5-5" fill="none" stroke="#b93a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="83" y="32" width="72" height="34" rx="6" fill="#e84c14"/><text x="119" y="54" text-anchor="middle" fill="#121417">Edits</text><rect x="165" y="16" width="72" height="34" rx="6" fill="#f1f0eb" stroke="#d6d4cb"/><text x="201" y="38" text-anchor="middle" fill="#50565e">Zig</text><rect x="247" y="16" width="72" height="34" rx="6" fill="#f1f0eb" stroke="#d6d4cb"/><text x="283" y="38" text-anchor="middle" fill="#50565e">Tools</text></svg>
+        <h3>Small specializations snap in</h3>
+        <p>Lightweight coding profiles (37–50 MB each) snap in on demand for tuned tasks—surgical edits, tool use, Zig, proofs, Java (Nano), and SQLite (Bolt)—without reloading the base model. Python, TypeScript, Rust, Go, and C++ run the stock base model cleanly.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 320 112" aria-hidden="true" font-family="system-ui,sans-serif" font-size="13" font-weight="600"><g fill="#f1f0eb" stroke="#d6d4cb"><rect x="1" y="26" width="82" height="42" rx="8"/><rect x="119" y="26" width="82" height="42" rx="8"/></g><rect x="237" y="26" width="82" height="42" rx="8" fill="#dcf3e4" stroke="#8fcfa6"/><g text-anchor="middle" fill="#121417"><text x="42" y="52">Draft</text><text x="160" y="52">Write</text><text x="278" y="52" fill="#126b33">Test</text></g><g fill="none" stroke="#50565e" stroke-width="1.6"><path d="M87 47h26m-6-5 6 5-6 5M205 47h26m-6-5 6 5-6 5"/><path d="M278 72v22H160V74m-5 6 5-6 5 6"/></g></svg>
+        <h3>Draft ahead, then check the work</h3>
+        <p>On Nano, a 533 MB (508 MiB) drafter guesses the next words and the main model confirms them, for edits up to 94 tok/s on M5. Sidekick repairs then verify in offline sandboxes against local compilers and tests.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="harnesses">
+  <div class="wrap">
+    <div class="head"><h2>Works with your harness</h2><p><code>knurl up</code> runs one gateway on <code>http://127.0.0.1:8080</code>, reachable only from your machine. It serves both ways of working at once.</p></div>
+    <div class="ways">
+      <div><h3>On its own</h3><p>Point a coding agent at <code>/v1/chat/completions</code> and work offline. Knurl picks a matching specialization per request (or stock base when none fits) and reports it in <code>X-Knurl-Bit</code> — or pin any adapter directly with model alias <code>knurl-bolt:&lt;bit&gt;</code> / <code>knurl-nano:&lt;bit&gt;</code> (for example <code>knurl-bolt:hermes</code> or <code>knurl-bolt:diff</code>).</p></div>
+      <div><h3>Beside a frontier model</h3><p>Keep architecture in Claude Code, Cursor or Codex. Hand single-file repairs and test-fix loops to Knurl, so your laptop writes those attempts. The MCP tool calls <code>/v1/repair</code> on the same port. Start <code>knurl up</code> in the same repo, or pass <code>--root</code>.</p></div>
+    </div>
+    <div class="pick"><span id="pick-l">Show snippets for</span><div class="pills" role="group" aria-labelledby="pick-l" id="model"><button type="button" data-m="nano" aria-pressed="true">Nano</button><button type="button" data-m="bolt" aria-pressed="false">Bolt</button></div></div>
+    <div class="hx">
+      <div role="tablist" aria-label="Harness" aria-orientation="vertical" id="htabs" data-tabs></div>
+      <div id="hpanels"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="wrap two">
+    <div>
+      <div class="head"><h2>Install and start</h2><p>Knurl reads your memory, picks Nano or Bolt, and starts one local gateway for your coding agent and your sidekick.</p></div>
+      <div class="code"><div class="code-top"><span>Terminal</span><button class="copy" type="button" data-copy="c-inst" data-shell aria-label="Copy install commands">Copy</button></div><pre tabindex="0" id="c-inst"># Prerequisite: llama.cpp (macOS: brew; Linux: build w/ CUDA, ROCm, or Vulkan)
+brew install llama.cpp
+
+# Install Knurl CLI (macOS Apple Silicon or Linux x86_64/arm64, Python 3.11+)
+curl -fsSL https://knurl.build/install.sh | sh
+export PATH="$HOME/.local/share/knurl/bin:$PATH"
+
+# Check hardware &amp; llama-server flags, then pull verified weights &amp; start
+knurl doctor --json
+knurl up --pull</pre></div>
+      <p class="note">Prefer source install? <code>git clone https://github.com/mavaladezt/knurl.git &amp;&amp; cd knurl &amp;&amp; pip install -e .</code> (or <code>uv sync</code>). On Linux, Sidekick sandboxing also uses <code>bubblewrap</code> (not required for standalone <code>/v1</code>).</p>
+      <div class="code later"><div class="code-top"><span>Later, and options</span></div><pre tabindex="0">knurl up                                       # Every run after the first
+knurl verify --smoke --json                    # Run in a 2nd terminal to verify wiring
+knurl up --root ~/code/my-app --allow-edits    # Enable Sidekick edits for a repo
+knurl up --tier nano --no-draft                # Turn off the speed drafter
+knurl up --tier bolt                           # Force Knurl Bolt (~13.5 GiB in use)</pre></div>
+    </div>
+    <div class="faq">
+      <h2>Questions</h2>
+      <details open><summary>Can I use it with OMP, OpenCode, Cline, Aider or Zed?</summary><p>Yes. Knurl serves the standard OpenAI <code>/v1</code> API, and tools that support model discovery can find it through <code>/v1/models</code>.</p></details>
+      <details><summary>How does Nano’s 0.8B speed drafter work, and can I turn it off?</summary><p>A tiny model guesses a few words ahead and the 9B model accepts or rejects them. It adds about 0.6 GiB of RAM and helps full-file edits finish up to 3.8× faster than stock. Drafting is designed to preserve output quality and only changes speed — the coding accuracy gains and token reductions come from Knurl’s coding specializations. Pass <code>--no-draft</code> to turn it off. Bolt doesn’t need it: only about 4B of its parameters are active per word, and it speeds up edits by reusing text already in the file.</p></details>
+      <details><summary>Why two different base models?</summary><p>They were the best fit we measured at each memory size. Qwen3.5-9B with a drafter leaves room to work on a 16 GB laptop. Gemma 4 26B-A4B has the depth of a 26B model but only runs about 4B parameters at a time, so it stays quick on 24 GB.</p></details>
+      <details><summary>How does sidekick mode work with cloud coding agents?</summary><p><code>knurl init</code> registers a local MCP tool that talks to the gateway <code>knurl up</code> is already running. Claude Code, Cursor or Codex can then offload single-file repair attempts and compiler loops to your laptop instead of generating every attempt in the cloud. Checks run in an offline sandbox (macOS <code>sandbox-exec</code> or Linux <code>bubblewrap</code>) using your project’s <code>.venv</code> when present; Python repos without tests fall back to <code>py_compile</code> syntax checks, and missing third-party dependencies return <code>unavailable</code> rather than a false failure.</p></details>
+      <details><summary>Is anything sent to the cloud?</summary><p>Not by Knurl. It listens on <code>127.0.0.1</code>, has no telemetry, and is Apache 2.0. In sidekick mode, your frontier tool still talks to its own provider as usual.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap">
+    <div class="head"><h2>Request a model for your hardware</h2><p>Have a 12 GB NVIDIA GPU, a 32–128 GB Mac Studio, or an AMD Linux workstation? Tell us what you run and we’ll know what to tune next.</p></div>
+    <form class="form" id="req">
+      <fieldset><legend>Memory (RAM or VRAM)</legend><div class="pills" id="mem">
+        <button type="button" aria-pressed="false">8 GB</button><button type="button" aria-pressed="true">12 GB</button><button type="button" aria-pressed="false">16 GB</button><button type="button" aria-pressed="false">24 GB</button><button type="button" aria-pressed="false">32 GB</button><button type="button" aria-pressed="false">48 GB</button><button type="button" aria-pressed="false">64 GB</button><button type="button" aria-pressed="false">96 GB</button><button type="button" aria-pressed="false">128 GB+</button></div></fieldset>
+      <div class="row">
+        <div><label for="chip">Hardware</label><select id="chip"><option>NVIDIA GPU</option><option>Apple Silicon</option><option>AMD GPU</option><option>Intel GPU</option><option>CPU only</option></select></div>
+        <div><label for="os">Operating system</label><select id="os"><option>Linux</option><option>macOS</option><option>Windows</option><option>Windows (WSL)</option></select></div>
+        <div><label for="har">Preferred harness</label><select id="har"><option>Pi / OMP</option><option>OpenCode</option><option>Claude Code</option><option>Cursor</option><option>Codex</option><option>Cline / Roo Code</option><option>Zed</option><option>Aider</option><option>Goose</option><option>Hermes</option><option>OpenClaw</option><option>Other</option></select></div>
+      </div>
+      <div class="send"><p>Your request: <strong id="req-sum"></strong>. You can edit it on GitHub before posting.</p><a class="btn" id="req-link" target="_blank" rel="noopener" href="https://github.com/mavaladezt/knurl/issues/new">Open request on GitHub ↗</a></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 35 34" fill="currentColor" aria-hidden="true"><path d="M0 1h8v32H0zM10 14 20 1h10L18 17l12 16H20L10 20zM22 17 34 1v12l-3 4 3 4v12z"/></svg>Knurl</a><span>Free and open source under Apache 2.0. No telemetry.</span><a href="/AGENT_AUDIT.md">Technical audit</a><a href="/benchmarks.json">Benchmarks</a><a href="/release.json">Release</a><a href="/install.sh">Install</a><a href="https://github.com/mavaladezt/knurl/blob/main/SECURITY.md">Security</a><a href="https://github.com/mavaladezt/knurl">GitHub</a></div></footer>
+
+<script id="m4-traces" type="application/json">{"bolt_itsdangerous_diff":{"title":"pallets/itsdangerous \u2014 Surgical Wire-Format Fix (297 pytest tests)","tier":"bolt","hardware":"Apple M4 \u00b7 24 GB unified memory \u00b7 0 MB swap","left":{"label":"m4_stock_gemma4_26b_diff","model":"gemma-4-26b-a4b","task_id":"itsdangerous-surgical_diff","repo":"itsdangerous","sha":"672971d66a2ef9f85151e53283113f33d642dabd","mode":"surgical_diff","tests":[{"ok":false,"pass_count":296,"exit_code":1,"failed":["tests/test_itsdangerous/test_encoding.py::test_int_bytes[0-]"],"stdout":".....F...................................................................................................................................................................................................................................................................................................\n=================================== FAILURES ===================================\n______________________________ test_int_bytes[0-] ______________________________\ntests/test_itsdangerous/test_encoding.py:35: in test_int_bytes\n    assert enc == expect\nE   AssertionError: assert b'\\x00' == b''\nE     \nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED tests/test_itsdangerous/test_encoding.py::test_int_bytes[0-] - Asserti...\n1 failed, 296 passed in 0.31s\n","stderr":"","wall_ms":511},{"ok":true,"pass_count":297,"exit_code":0,"failed":[],"stdout":".........................................................................................................................................................................................................................................................................................................\n297 passed in 0.30s\n","stderr":"","wall_ms":500}],"passed":true,"pass_at_1":false,"repair_at_2":true,"steps":null,"wall_ms":21902,"ttft_ms":1589.0,"decode_tok_s":25.76,"completion_tokens":443,"peak_rss_gb":13.34,"peak_phys_gb":0.87,"swap_mb":0.0,"events":[{"t":25,"r":"user","x":"The compact integer wire format gained an extra byte for zero. Restore canonical representation while preserving nonzero round trips. Fix this regression with a surgical SEARCH/REPLACE edit or a complete fenced replacement file."},{"t":25,"r":"status","x":"Attempt 1"},{"t":1615,"r":"assistant","x":"<<<<<<< SEARCH\ndef int_to_bytes(num: int) -> bytes:\n"},{"t":2336,"r":"assistant","x":"    return _int_to_bytes(num).lstrip(b\"\\x00"},{"t":3055,"r":"assistant","x":"\") or b\"\\x00\"\n\n\ndef bytes_to_int(bytestr"},{"t":3773,"r":"assistant","x":": bytes) -> int:\n    return _bytes_to_int(bytestr"},{"t":4493,"r":"assistant","x":".rjust(8, b\"\\x00\"))[0]\n=======\ndef int"},{"t":5212,"r":"assistant","x":"_to_bytes(num: int) -> bytes:\n    if num == 0"},{"t":5933,"r":"assistant","x":":\n        return b\"\\x00\"\n    return _int_to_bytes"},{"t":6657,"r":"assistant","x":"(num).lstrip(b\"\\x00\")\n\n\ndef bytes_to_int"},{"t":7378,"r":"assistant","x":"(bytestr: bytes) -> int:\n    if bytestr == b\"\\"},{"t":8103,"r":"assistant","x":"x00\":\n        return 0\n    return _bytes_to_int("},{"t":8827,"r":"assistant","x":"bytestr.rjust(8, b\"\\x0"},{"t":9625,"r":"assistant","x":"0\"))[0]\n>>>>>>> REPLACE"},{"t":9969,"r":"status","x":"Running upstream tests"},{"t":10480,"r":"tests","x":"FAIL tests/test_itsdangerous/test_encoding.py::test_int_bytes[0-]"},{"t":10481,"r":"status","x":"Attempt 2"},{"t":12553,"r":"assistant","x":"<<<<<<< SEARCH\ndef int_to_bytes(num: int) -> bytes:\n"},{"t":13282,"r":"assistant","x":"    if num == 0:\n        return b\"\\x00\"\n    return"},{"t":14008,"r":"assistant","x":" _int_to_bytes(num).lstrip(b\"\\x00\")\n\n\n"},{"t":14737,"r":"assistant","x":"def bytes_to_int(bytestr: bytes) -> int:\n    if"},{"t":15466,"r":"assistant","x":" bytestr == b\"\\x00\":\n        return 0\n    return _"},{"t":16195,"r":"assistant","x":"bytes_to_int(bytestr.rjust(8, b\"\\x00"},{"t":16925,"r":"assistant","x":"\"))[0]\n=======\ndef int_to_bytes(num: int) ->"},{"t":17655,"r":"assistant","x":" bytes:\n    if num == 0:\n        return b\"\"\n    return _"},{"t":18388,"r":"assistant","x":"int_to_bytes(num).lstrip(b\"\\x00\")\n\n\ndef"},{"t":19119,"r":"assistant","x":" bytes_to_int(bytestr: bytes) -> int:\n    if not"},{"t":19855,"r":"assistant","x":" bytestr:\n        return 0\n    return _bytes_to_int("},{"t":20588,"r":"assistant","x":"bytestr.rjust(8, b\"\\x00\"))[0]\n>>>>"},{"t":21322,"r":"assistant","x":">>> REPLACE"},{"t":21399,"r":"status","x":"Running upstream tests"},{"t":21899,"r":"tests","x":"PASS"},{"t":21902,"r":"status","x":"Passed"}]},"right":{"label":"m4_knurl_bolt_diff","model":"knurl-bolt","task_id":"itsdangerous-surgical_diff","repo":"itsdangerous","sha":"672971d66a2ef9f85151e53283113f33d642dabd","mode":"surgical_diff","tests":[{"ok":true,"pass_count":297,"exit_code":0,"failed":[],"stdout":".........................................................................................................................................................................................................................................................................................................\n297 passed in 0.32s\n","stderr":"","wall_ms":514}],"passed":true,"pass_at_1":true,"repair_at_2":false,"steps":null,"wall_ms":4040,"ttft_ms":1705.0,"decode_tok_s":50.09,"completion_tokens":89,"peak_rss_gb":13.57,"peak_phys_gb":0.84,"swap_mb":0.0,"events":[{"t":21,"r":"user","x":"The compact integer wire format gained an extra byte for zero. Restore canonical representation while preserving nonzero round trips. Fix this regression with a surgical SEARCH/REPLACE edit or a complete fenced replacement file."},{"t":21,"r":"status","x":"Attempt 1"},{"t":1727,"r":"assistant","x":"<<<<<<< SEARCH\ndef int_to_bytes(num: int) ->"},{"t":2590,"r":"assistant","x":" bytes:\n    return _int_to_bytes(num).lstrip(b\"\\x00\") or b\"\\x00\"\n=======\ndef int_to_bytes(num: int)"},{"t":3361,"r":"assistant","x":" -> bytes:\n    return _int_to_bytes(num).lstrip(b\"\\x00\")\n>>>>>>> REPLACE"},{"t":3523,"r":"status","x":"Running upstream tests"},{"t":4037,"r":"tests","x":"PASS"},{"t":4040,"r":"status","x":"Passed"}]}},"bolt_ms_diff":{"title":"vercel/ms \u2014 Surgical Month-Duration Fix (167 Node tests)","tier":"bolt","hardware":"Apple M4 \u00b7 24 GB unified memory \u00b7 0 MB swap","left":{"label":"m4_stock_gemma4_26b_diff","model":"gemma-4-26b-a4b","task_id":"ms-surgical_diff","repo":"ms","sha":"4ff48cec099f0514c3e9bbca18706c9c21122bfb","mode":"surgical_diff","tests":[{"ok":true,"pass_count":167,"exit_code":0,"failed":[],"stdout":"s)\n  \u2714 should throw an error, when parseStrict([]) (0.421458ms)\n  \u2714 should throw an error, when parseStrict({}) (0.051084ms)\n  \u2714 should throw an error, when parseStrict(NaN) (0.07ms)\n  \u2714 should throw an error, when parseStrict(Infinity) (0.052208ms)\n  \u2714 should throw an error, when parseStrict(-Infinity) (0.186083ms)\n\u2714 parseStrict(invalid inputs) (2.880833ms)\n\u25b6 parse(string)\n  \u2714 should not throw an error (1.1925ms)\n  \u2714 should preserve ms (0.317708ms)\n  \u2714 should convert from m to ms (0.215958ms)\n  \u2714 should convert from h to ms (0.257709ms)\n  \u2714 should convert d to ms (0.166167ms)\n  \u2714 should convert w to ms (0.05825ms)\n  \u2714 should convert s to ms (0.176208ms)\n  \u2714 should convert ms to ms (1.244583ms)\n  \u2714 should convert y to ms (0.193334ms)\n  \u2714 should work with ms (0.134084ms)\n  \u2714 should work with multiple spaces (0.0865ms)\n  \u2714 should return NaN if invalid (0.395792ms)\n  \u2714 should be case-insensitive (0.13175ms)\n  \u2714 should work with numbers starting with . (0.040625ms)\n  \u2714 should work with negative integers (0.03975ms)\n  \u2714 should work with negative decimals (0.042625ms)\n  \u2714 should work with negative decimals starting with \".\" (0.033334ms)\n\u2714 parse(string) (6.48ms)\n\u25b6 parse(long string)\n  \u2714 should not throw an error (0.20375ms)\n  \u2714 should convert milliseconds to ms (0.035667ms)\n  \u2714 should convert msecs to ms (0.076375ms)\n  \u2714 should convert sec to ms (0.066958ms)\n  \u2714 should convert from min to ms (0.034125ms)\n  \u2714 should convert from hr to ms (0.024208ms)\n  \u2714 should convert days to ms (0.043708ms)\n  \u2714 should convert weeks to ms (0.030334ms)\n  \u2714 should convert months to ms (0.02725ms)\n  \u2714 should convert years to ms (0.026084ms)\n  \u2714 should work with decimals (0.043292ms)\n  \u2714 should work with negative integers (0.060583ms)\n  \u2714 should work with negative decimals (0.0785ms)\n  \u2714 should work with negative decimals starting with \".\" (0.10775ms)\n\u2714 parse(long string) (1.097209ms)\n\u25b6 parse(invalid inputs)\n  \u2714 should throw an error, when parse(\"\") (0.474167ms)\n  \u2714 should throw an error, when parseStrict(\"...>100 length string...\") (0.044334ms)\n  \u2714 should throw an error, when parse(undefined) (0.031792ms)\n  \u2714 should throw an error, when parse(null) (0.028375ms)\n  \u2714 should throw an error, when parse([]) (0.034ms)\n  \u2714 should throw an error, when parse({}) (0.152084ms)\n  \u2714 should throw an error, when parse(NaN) (0.041708ms)\n  \u2714 should throw an error, when parse(Infinity) (0.044167ms)\n  \u2714 should throw an error, when parse(-Infinity) (0.128875ms)\n\u2714 parse(invalid inputs) (1.896208ms)\n\u2139 tests 167\n\u2139 suites 14\n\u2139 pass 167\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 179.431708\n","stderr":"","wall_ms":358}],"passed":true,"pass_at_1":true,"repair_at_2":false,"steps":null,"wall_ms":9040,"ttft_ms":5899.0,"decode_tok_s":26.06,"completion_tokens":72,"peak_rss_gb":13.66,"peak_phys_gb":1.2,"swap_mb":0.0,"events":[{"t":18,"r":"user","x":"Month durations are being interpreted like minutes. Restore all month spellings without changing minute conversion. Fix this regression with a surgical SEARCH/REPLACE edit or a complete fenced replacement file."},{"t":18,"r":"status","x":"Attempt 1"},{"t":5917,"r":"assistant","x":"<<<<<<< SEARCH\n    case 'months':\n    case 'month':\n    case"},{"t":6620,"r":"assistant","x":" 'mo':\n      return n * m;\n    case 'weeks':\n======="},{"t":7321,"r":"assistant","x":"\n    case 'months':\n    case 'month':\n    case 'mo':\n"},{"t":8059,"r":"assistant","x":"      return n * mo;\n    case 'weeks':\n>>>>>>> REPLACE"},{"t":8680,"r":"status","x":"Running upstream tests"},{"t":9038,"r":"tests","x":"PASS"},{"t":9040,"r":"status","x":"Passed"}]},"right":{"label":"m4_knurl_bolt_diff","model":"knurl-bolt","task_id":"ms-surgical_diff","repo":"ms","sha":"4ff48cec099f0514c3e9bbca18706c9c21122bfb","mode":"surgical_diff","tests":[{"ok":true,"pass_count":167,"exit_code":0,"failed":[],"stdout":" throw an error, when parseStrict([]) (0.035042ms)\n  \u2714 should throw an error, when parseStrict({}) (0.027917ms)\n  \u2714 should throw an error, when parseStrict(NaN) (0.031417ms)\n  \u2714 should throw an error, when parseStrict(Infinity) (0.951958ms)\n  \u2714 should throw an error, when parseStrict(-Infinity) (0.085708ms)\n\u2714 parseStrict(invalid inputs) (1.439834ms)\n\u25b6 parse(string)\n  \u2714 should not throw an error (0.620667ms)\n  \u2714 should preserve ms (0.144875ms)\n  \u2714 should convert from m to ms (0.042083ms)\n  \u2714 should convert from h to ms (0.046917ms)\n  \u2714 should convert d to ms (0.04575ms)\n  \u2714 should convert w to ms (0.0385ms)\n  \u2714 should convert s to ms (0.039875ms)\n  \u2714 should convert ms to ms (0.045458ms)\n  \u2714 should convert y to ms (0.05125ms)\n  \u2714 should work with ms (0.080958ms)\n  \u2714 should work with multiple spaces (0.043125ms)\n  \u2714 should return NaN if invalid (0.111625ms)\n  \u2714 should be case-insensitive (0.041417ms)\n  \u2714 should work with numbers starting with . (0.024375ms)\n  \u2714 should work with negative integers (0.028917ms)\n  \u2714 should work with negative decimals (0.028875ms)\n  \u2714 should work with negative decimals starting with \".\" (0.023625ms)\n\u2714 parse(string) (2.149333ms)\n\u25b6 parse(long string)\n  \u2714 should not throw an error (0.075542ms)\n  \u2714 should convert milliseconds to ms (0.033166ms)\n  \u2714 should convert msecs to ms (0.020334ms)\n  \u2714 should convert sec to ms (0.021292ms)\n  \u2714 should convert from min to ms (0.0215ms)\n  \u2714 should convert from hr to ms (0.018833ms)\n  \u2714 should convert days to ms (0.018542ms)\n  \u2714 should convert weeks to ms (0.018375ms)\n  \u2714 should convert months to ms (0.020084ms)\n  \u2714 should convert years to ms (0.018916ms)\n  \u2714 should work with decimals (0.081667ms)\n  \u2714 should work with negative integers (0.036208ms)\n  \u2714 should work with negative decimals (0.022584ms)\n  \u2714 should work with negative decimals starting with \".\" (0.020625ms)\n\u2714 parse(long string) (0.555666ms)\n\u25b6 parse(invalid inputs)\n  \u2714 should throw an error, when parse(\"\") (0.103541ms)\n  \u2714 should throw an error, when parseStrict(\"...>100 length string...\") (0.036791ms)\n  \u2714 should throw an error, when parse(undefined) (0.029166ms)\n  \u2714 should throw an error, when parse(null) (0.028292ms)\n  \u2714 should throw an error, when parse([]) (0.030875ms)\n  \u2714 should throw an error, when parse({}) (0.0335ms)\n  \u2714 should throw an error, when parse(NaN) (0.902833ms)\n  \u2714 should throw an error, when parse(Infinity) (0.04125ms)\n  \u2714 should throw an error, when parse(-Infinity) (0.031375ms)\n\u2714 parse(invalid inputs) (1.30575ms)\n\u2139 tests 167\n\u2139 suites 14\n\u2139 pass 167\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 142.111084\n","stderr":"","wall_ms":201}],"passed":true,"pass_at_1":true,"repair_at_2":false,"steps":null,"wall_ms":8088,"ttft_ms":5973.0,"decode_tok_s":31.81,"completion_tokens":60,"peak_rss_gb":13.85,"peak_phys_gb":1.13,"swap_mb":0.0,"events":[{"t":17,"r":"user","x":"Month durations are being interpreted like minutes. Restore all month spellings without changing minute conversion. Fix this regression with a surgical SEARCH/REPLACE edit or a complete fenced replacement file."},{"t":17,"r":"status","x":"Attempt 1"},{"t":5990,"r":"assistant","x":"<<<<<<< SEARCH\n    case 'months':\n    case 'month':"},{"t":6833,"r":"assistant","x":"\n    case 'mo':\n      return n * m;\n=======\n    case 'months':\n    case 'month':"},{"t":7637,"r":"assistant","x":"\n    case 'mo':\n      return n * mo;\n>>>>>>> REPLACE"},{"t":7886,"r":"status","x":"Running upstream tests"},{"t":8087,"r":"tests","x":"PASS"},{"t":8088,"r":"status","x":"Passed"}]}},"nano_itsdangerous_agent":{"title":"pallets/itsdangerous \u2014 Multi-Step Agent Debug (297 pytest tests)","tier":"nano","hardware":"Apple M4 \u00b7 16 GB tier (+ 0.8B draft) \u00b7 0 MB swap","left":{"label":"m4_stock_qwen35_9b_agent","model":"qwen3.5-9b","task_id":"itsdangerous-agent_debug","repo":"itsdangerous","sha":"672971d66a2ef9f85151e53283113f33d642dabd","mode":"agent_debug","tests":[{"ok":false,"pass_count":296,"exit_code":1,"failed":["tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed"],"stdout":"................................................................................................................................................F........................................................................................................................................................\n=================================== FAILURES ===================================\n________________ TestTimestampSigner.test_sig_error_date_signed ________________\ntests/test_itsdangerous/test_timed.py:93: in test_sig_error_date_signed\n    assert isinstance(exc_info.value.date_signed, datetime)\nE   assert False\nE    +  where False = isinstance(None, datetime)\nE    +    where None = BadTimeSignature(\"Signature b'YR7LeXge8QKe4WGdzO8Qpdl20Yc' does not match\").date_signed\nE    +      where BadTimeSignature(\"Signature b'YR7LeXge8QKe4WGdzO8Qpdl20Yc' does not match\") = <ExceptionInfo BadTimeSignature(\"Signature b'YR7LeXge8QKe4WGdzO8Qpdl20Yc' does not match\") tblen=2>.value\n=========================== short test summary info ============================\nFAILED tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed\n1 failed, 296 passed in 0.31s\n","stderr":"","wall_ms":462}],"passed":false,"pass_at_1":false,"repair_at_2":false,"steps":8,"wall_ms":113763,"ttft_ms":4114.0,"decode_tok_s":18.71,"completion_tokens":1221,"peak_rss_gb":6.21,"peak_phys_gb":0.98,"swap_mb":0.0,"events":[{"t":20,"r":"user","x":"Consumers lost signing-time diagnostics for tampered timed messages. Preserve rejection and malformed-input behavior. Investigate with read_file/search_files, reproduce with run_tests, fix production code with edit_file and rerun the full suite."},{"t":4135,"r":"tool_call","x":"read_file{\"path\":\"src/itsdangerous/t"},{"t":4841,"r":"tool_call","x":"imed.py\"}"},{"t":5490,"r":"status","x":"read_file"},{"t":5491,"r":"tool","x":"from __future__ import annotations\n\nimport collections.abc as cabc\nimport time\nimport typing as t\nfrom datetime import datetime\nfrom datetime import timezone\n\nfrom .encoding import base64_decode\nfrom .encoding import base64_encode\nfrom .encoding import bytes_to_int\nfrom .encoding import int_to_bytes\nfrom .encoding import want_bytes\nfrom .exc import BadSignat"},{"t":14855,"r":"tool_call","x":"read_file{\"path\":\"src/itsdangerous/sign"},{"t":15560,"r":"tool_call","x":"er.py\"}"},{"t":16213,"r":"status","x":"read_file"},{"t":16213,"r":"tool","x":"from __future__ import annotations\n\nimport collections.abc as cabc\nimport hashlib\nimport hmac\nimport typing as t\n\nfrom .encoding import _base64_alphabet\nfrom .encoding import base64_decode\nfrom .encoding import base64_encode\nfrom .encoding import want_bytes\nfrom .exc import BadSignature\n\n\nclass SigningAlgorithm:\n    \"\"\"Subclasses must implement :meth:`get_si"},{"t":28007,"r":"tool_call","x":"run_tests{}"},{"t":28392,"r":"status","x":"run_tests"},{"t":28392,"r":"status","x":"Running upstream tests"},{"t":28855,"r":"tests","x":"FAIL tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed"},{"t":28855,"r":"tool","x":"{\"ok\": false, \"pass_count\": 296, \"exit_code\": 1, \"failed\": [\"tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed\"], \"stdout\": \"................................................................................................................................................F....................................................."},{"t":31006,"r":"tool_call","x":"read_file{\"path\":\"tests/test_itsdangerous"},{"t":31721,"r":"tool_call","x":"/test_timed.py\"}"},{"t":32500,"r":"status","x":"read_file"},{"t":32500,"r":"tool","x":"from datetime import datetime\nfrom datetime import timedelta\nfrom datetime import timezone\nfrom functools import partial\n\nimport pytest\nfrom freezegun import freeze_time\n\nfrom itsdangerous.exc import BadTimeSignature\nfrom itsdangerous.exc import SignatureExpired\nfrom itsdangerous.signer import Signer\nfrom itsdangerous.timed import TimedSerializer\nfrom itsdan"},{"t":37303,"r":"assistant","x":"The test `test_sig_error_date_signed` expects that when a"},{"t":38027,"r":"assistant","x":" signature error occurs (tampered message), the `date_signed`"},{"t":38758,"r":"assistant","x":" attribute should be a `datetime` object. Looking at the `"},{"t":39477,"r":"assistant","x":"timed.py` code, when there's a signature error (`"},{"t":40200,"r":"assistant","x":"sig_error`), it raises `BadTimeSignature(str(sig_error"},{"t":40922,"r":"assistant","x":"), payload=value)` without setting `date_signed`.\n\nLet me"},{"t":41641,"r":"assistant","x":" check the `exc.py` to see how `BadTimeSignature"},{"t":42361,"r":"assistant","x":"` is defined:"},{"t":42971,"r":"tool_call","x":"read_file{\"path\":\"src/itsdangerous/ex"},{"t":43692,"r":"tool_call","x":"c.py\"}"},{"t":44357,"r":"status","x":"read_file"},{"t":44357,"r":"tool","x":"from __future__ import annotations\n\nimport typing as t\nfrom datetime import datetime\n\n\nclass BadData(Exception):\n    \"\"\"Raised if bad data of any sort was encountered. This is the base\n    for all exceptions that ItsDangerous defines.\n\n    .. versionadded:: 0.15\n    \"\"\"\n\n    def __init__(self, message: str):\n        super().__init__(message)\n        self.mes"},{"t":48454,"r":"assistant","x":"Now I understand the issue. The `BadTimeSignature` exception"},{"t":49178,"r":"assistant","x":" has a `date_signed` parameter, but in `timed"},{"t":49905,"r":"assistant","x":".py`, when there's a signature error (`sig_error`),"},{"t":50628,"r":"assistant","x":" the code raises `BadTimeSignature(str(sig_error), payload=value"},{"t":51350,"r":"assistant","x":")` without passing `date_signed`.\n\nLooking at the test,"},{"t":52073,"r":"assistant","x":" it expects `date_signed` to be a `datetime` object"},{"t":52796,"r":"assistant","x":" when there's a signature error. The timestamp was successfully decoded ("},{"t":53519,"r":"assistant","x":"since we got past the `ts_int` check), so we"},{"t":54243,"r":"assistant","x":" should include it.\n\nLet me look at the relevant section in"},{"t":54968,"r":"assistant","x":" `timed.py` again:\n\n```python\n# Signature"},{"t":55697,"r":"assistant","x":" is *not* okay. Raise a proper error now that we"},{"t":56422,"r":"assistant","x":" have\n# split the value and the timestamp.\nif sig"},{"t":57146,"r":"assistant","x":"_error is not None:\n    if ts_int is not None"},{"t":57870,"r":"assistant","x":":\n        try:\n            ts_dt = self.timestamp_to"},{"t":58595,"r":"assistant","x":"_datetime(ts_int)\n        except (ValueError, OSError,"},{"t":59317,"r":"assistant","x":" OverflowError) as exc:\n            # Windows raises OSError"},{"t":60039,"r":"assistant","x":"\n            # 32-bit raises OverflowError\n            raise Bad"},{"t":60766,"r":"assistant","x":"TimeSignature(\n                \"Malformed timestamp\", payload=value"},{"t":61491,"r":"assistant","x":"\n            ) from exc\n\n    raise BadTimeSignature(str(sig_error"},{"t":62217,"r":"assistant","x":"), payload=value)\n```\n\nThe issue is that when `"},{"t":62945,"r":"assistant","x":"ts_int is not None`, we successfully decode the timestamp to `"},{"t":63668,"r":"assistant","x":"ts_dt`, but then we raise `BadTimeSignature(str(sig"},{"t":64391,"r":"assistant","x":"_error), payload=value)` without passing `date_signed=ts_dt"},{"t":65116,"r":"assistant","x":"`.\n\nThe fix should be to pass `date_signed=ts"},{"t":65844,"r":"assistant","x":"_dt` when raising the exception."},{"t":66679,"r":"tool_call","x":"edit_file{\"path\":\"src/itsdangerous/t"},{"t":67404,"r":"tool_call","x":"imed.py\",\"old_text\":"},{"t":68182,"r":"tool_call","x":"\"    # Signature is *not* okay. Raise a proper error"},{"t":68907,"r":"tool_call","x":" now that we have\\n    # split the value and the timestamp"},{"t":69632,"r":"tool_call","x":".\\n        if sig_error is not None:\\n            if"},{"t":70359,"r":"tool_call","x":" ts_int is not None:\\n                try:\\n                    ts"},{"t":71085,"r":"tool_call","x":"_dt = self.timestamp_to_datetime(ts_int)\\n                except ("},{"t":71810,"r":"tool_call","x":"ValueError, OSError, OverflowError) as exc:\\n                   "},{"t":72534,"r":"tool_call","x":" # Windows raises OSError\\n                    # 32-bit raises Overflow"},{"t":73258,"r":"tool_call","x":"Error\\n                    raise BadTimeSignature(\\n                        \\\"Malformed"},{"t":73982,"r":"tool_call","x":" timestamp\\\", payload=value\\n                    ) from exc\\n\\n            raise Bad"},{"t":74707,"r":"tool_call","x":"TimeSignature(str(sig_error), payload=value)"},{"t":75432,"r":"tool_call","x":"\",\"new_text\":\"    # Signature is *not"},{"t":76156,"r":"tool_call","x":"* okay. Raise a proper error now that we have\\n   "},{"t":76883,"r":"tool_call","x":" # split the value and the timestamp.\\n        if sig_error"},{"t":77608,"r":"tool_call","x":" is not None:\\n            if ts_int is not None:"},{"t":78390,"r":"tool_call","x":"\\n                try:\\n                    ts_dt = self.timestamp_to_datetime(ts"},{"t":79117,"r":"tool_call","x":"_int)\\n                except (ValueError, OSError, OverflowError"},{"t":79840,"r":"tool_call","x":") as exc:\\n                    # Windows raises OSError\\n                    #"},{"t":80567,"r":"tool_call","x":" 32-bit raises OverflowError\\n                    raise BadTimeSignature"},{"t":81293,"r":"tool_call","x":"(\\n                        \\\"Malformed timestamp\\\", payload=value\\n                    )"},{"t":82020,"r":"tool_call","x":" from exc\\n\\n            raise BadTimeSignature(str(sig_error), payload"},{"t":82745,"r":"tool_call","x":"=value, date_signed=ts_dt)\""},{"t":83637,"r":"tool_call","x":"}"},{"t":83750,"r":"status","x":"edit_file"},{"t":83750,"r":"tool","x":"Tool error: Search must match exactly once. Check whitespace and include more context."},{"t":84370,"r":"tool_call","x":"read_file{\"path\":\"src/itsdangerous/t"},{"t":85096,"r":"tool_call","x":"imed.py\"}"},{"t":85810,"r":"status","x":"read_file"},{"t":85811,"r":"tool","x":"from __future__ import annotations\n\nimport collections.abc as cabc\nimport time\nimport typing as t\nfrom datetime import datetime\nfrom datetime import timezone\n\nfrom .encoding import base64_decode\nfrom .encoding import base64_encode\nfrom .encoding import bytes_to_int\nfrom .encoding import int_to_bytes\nfrom .encoding import want_bytes\nfrom .exc import BadSignat"},{"t":96401,"r":"tool_call","x":"edit_file{\"path\":\"src/itsdangerous/t"},{"t":97135,"r":"tool_call","x":"imed.py\",\"old_text\":"},{"t":97927,"r":"tool_call","x":"\"        # Signature is *not* okay. Raise a proper error"},{"t":98662,"r":"tool_call","x":" now that we have\\n        # split the value and the timestamp"},{"t":99397,"r":"tool_call","x":".\\n        if sig_error is not None:\\n            if"},{"t":100134,"r":"tool_call","x":" ts_int is not None:\\n                try:\\n                    ts"},{"t":100871,"r":"tool_call","x":"_dt = self.timestamp_to_datetime(ts_int)\\n                except ("},{"t":101608,"r":"tool_call","x":"ValueError, OSError, OverflowError) as exc:\\n                   "},{"t":102344,"r":"tool_call","x":" # Windows raises OSError\\n                    # 32-bit raises Overflow"},{"t":103082,"r":"tool_call","x":"Error\\n                    raise BadTimeSignature(\\n                        \\\"Malformed"},{"t":103817,"r":"tool_call","x":" timestamp\\\", payload=value\\n                    ) from exc\\n\\n            raise Bad"},{"t":104554,"r":"tool_call","x":"TimeSignature(str(sig_error), payload=value)"},{"t":105307,"r":"tool_call","x":"\",\"new_text\":\"        # Signature is *not"},{"t":106044,"r":"tool_call","x":"* okay. Raise a proper error now that we have\\n       "},{"t":106781,"r":"tool_call","x":" # split the value and the timestamp.\\n        if sig_error"},{"t":107518,"r":"tool_call","x":" is not None:\\n            if ts_int is not None:"},{"t":108312,"r":"tool_call","x":"\\n                try:\\n                    ts_dt = self.timestamp_to_datetime(ts"},{"t":109049,"r":"tool_call","x":"_int)\\n                except (ValueError, OSError, OverflowError"},{"t":109787,"r":"tool_call","x":") as exc:\\n                    # Windows raises OSError\\n                    #"},{"t":110524,"r":"tool_call","x":" 32-bit raises OverflowError\\n                    raise BadTimeSignature"},{"t":111260,"r":"tool_call","x":"(\\n                        \\\"Malformed timestamp\\\", payload=value\\n                    )"},{"t":111998,"r":"tool_call","x":" from exc\\n\\n            raise BadTimeSignature(str(sig_error), payload"},{"t":112735,"r":"tool_call","x":"=value, date_signed=ts_dt)\""},{"t":113643,"r":"tool_call","x":"}"},{"t":113757,"r":"status","x":"edit_file"},{"t":113758,"r":"tool","x":"Edited. Run tests."},{"t":113763,"r":"status","x":"Failed"}]},"right":{"label":"m4_knurl_nano_agent","model":"knurl-nano","task_id":"itsdangerous-agent_debug","repo":"itsdangerous","sha":"672971d66a2ef9f85151e53283113f33d642dabd","mode":"agent_debug","tests":[{"ok":false,"pass_count":296,"exit_code":1,"failed":["tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed"],"stdout":"................................................................................................................................................F........................................................................................................................................................\n=================================== FAILURES ===================================\n________________ TestTimestampSigner.test_sig_error_date_signed ________________\ntests/test_itsdangerous/test_timed.py:93: in test_sig_error_date_signed\n    assert isinstance(exc_info.value.date_signed, datetime)\nE   assert False\nE    +  where False = isinstance(None, datetime)\nE    +    where None = BadTimeSignature(\"Signature b'YR7LeXge8QKe4WGdzO8Qpdl20Yc' does not match\").date_signed\nE    +      where BadTimeSignature(\"Signature b'YR7LeXge8QKe4WGdzO8Qpdl20Yc' does not match\") = <ExceptionInfo BadTimeSignature(\"Signature b'YR7LeXge8QKe4WGdzO8Qpdl20Yc' does not match\") tblen=2>.value\n=========================== short test summary info ============================\nFAILED tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed\n1 failed, 296 passed in 0.31s\n","stderr":"","wall_ms":451},{"ok":true,"pass_count":297,"exit_code":0,"failed":[],"stdout":".........................................................................................................................................................................................................................................................................................................\n297 passed in 0.30s\n","stderr":"","wall_ms":444}],"passed":true,"pass_at_1":true,"repair_at_2":false,"steps":7,"wall_ms":55255,"ttft_ms":4784.0,"decode_tok_s":50.56,"completion_tokens":246,"peak_rss_gb":7.05,"peak_phys_gb":1.24,"swap_mb":0.0,"events":[{"t":20,"r":"user","x":"Consumers lost signing-time diagnostics for tampered timed messages. Preserve rejection and malformed-input behavior. Investigate with read_file/search_files, reproduce with run_tests, fix production code with edit_file and rerun the full suite."},{"t":4805,"r":"tool_call","x":"read_file{\"path\":\"src/itsdangerous/timed.py\"}"},{"t":5388,"r":"status","x":"read_file"},{"t":5388,"r":"tool","x":"from __future__ import annotations\n\nimport collections.abc as cabc\nimport time\nimport typing as t\nfrom datetime import datetime\nfrom datetime import timezone\n\nfrom .encoding import base64_decode\nfrom .encoding import base64_encode\nfrom .encoding import bytes_to_int\nfrom .encoding import int_to_bytes\nfrom .encoding import want_bytes\nfrom .exc import BadSignat"},{"t":17365,"r":"tool_call","x":"read_file{\"path\":\"src/itsdangerous/signer.py\"}"},{"t":17727,"r":"status","x":"read_file"},{"t":17727,"r":"tool","x":"from __future__ import annotations\n\nimport collections.abc as cabc\nimport hashlib\nimport hmac\nimport typing as t\n\nfrom .encoding import _base64_alphabet\nfrom .encoding import base64_decode\nfrom .encoding import base64_encode\nfrom .encoding import want_bytes\nfrom .exc import BadSignature\n\n\nclass SigningAlgorithm:\n    \"\"\"Subclasses must implement :meth:`get_si"},{"t":32495,"r":"tool_call","x":"read_file{\"path\":\"src/itsdangerous/exc.py\"}"},{"t":32998,"r":"status","x":"read_file"},{"t":32998,"r":"tool","x":"from __future__ import annotations\n\nimport typing as t\nfrom datetime import datetime\n\n\nclass BadData(Exception):\n    \"\"\"Raised if bad data of any sort was encountered. This is the base\n    for all exceptions that ItsDangerous defines.\n\n    .. versionadded:: 0.15\n    \"\"\"\n\n    def __init__(self, message: str):\n        super().__init__(message)\n        self.mes"},{"t":38726,"r":"tool_call","x":"run_tests{}"},{"t":38858,"r":"status","x":"run_tests"},{"t":38858,"r":"status","x":"Running upstream tests"},{"t":39310,"r":"tests","x":"FAIL tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed"},{"t":39310,"r":"tool","x":"{\"ok\": false, \"pass_count\": 296, \"exit_code\": 1, \"failed\": [\"tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed\"], \"stdout\": \"................................................................................................................................................F....................................................."},{"t":42749,"r":"tool_call","x":"read_file{\"path\":\"tests/test_itsdangerous/test_timed.py\"}"},{"t":43295,"r":"status","x":"read_file"},{"t":43295,"r":"tool","x":"from datetime import datetime\nfrom datetime import timedelta\nfrom datetime import timezone\nfrom functools import partial\n\nimport pytest\nfrom freezegun import freeze_time\n\nfrom itsdangerous.exc import BadTimeSignature\nfrom itsdangerous.exc import SignatureExpired\nfrom itsdangerous.signer import Signer\nfrom itsdangerous.timed import TimedSerializer\nfrom itsdan"},{"t":50093,"r":"tool_call","x":"edit_file{\"path\":\"src/itsdangerous/timed"},{"t":50948,"r":"tool_call","x":".py\",\"old_text\":\"            raise BadTimeSignature(str(sig_error), payload=value)"},{"t":51765,"r":"tool_call","x":"\",\"new_text\":\"            raise BadTimeSignature(str(sig_error), payload"},{"t":52535,"r":"tool_call","x":"=value, date_signed=ts_dt)\"}"},{"t":53257,"r":"status","x":"edit_file"},{"t":53257,"r":"tool","x":"Edited. Run tests."},{"t":54808,"r":"tool_call","x":"run_tests{}"},{"t":54808,"r":"status","x":"run_tests"},{"t":54808,"r":"status","x":"Running upstream tests"},{"t":55252,"r":"tests","x":"PASS"},{"t":55255,"r":"status","x":"Passed"}]}},"nano_ms_agent":{"title":"vercel/ms \u2014 Multi-Step Agent Debug (167 Node tests)","tier":"nano","hardware":"Apple M4 \u00b7 16 GB tier (+ 0.8B draft) \u00b7 0 MB swap","left":{"label":"m4_stock_qwen35_9b_agent","model":"qwen3.5-9b","task_id":"ms-agent_debug","repo":"ms","sha":"4ff48cec099f0514c3e9bbca18706c9c21122bfb","mode":"agent_debug","tests":[{"ok":false,"pass_count":165,"exit_code":1,"failed":["format(number, { long: true }) / should support weeks","ms(number, { long: true }) / should support weeks"],"stdout":"025583ms)\n  \u2714 should work with negative decimals (0.018791ms)\n  \u2714 should work with negative decimals starting with \".\" (0.019416ms)\n\u2714 parse(long string) (0.483333ms)\n\u25b6 parse(invalid inputs)\n  \u2714 should throw an error, when parse(\"\") (0.107625ms)\n  \u2714 should throw an error, when parseStrict(\"...>100 length string...\") (0.032791ms)\n  \u2714 should throw an error, when parse(undefined) (0.024709ms)\n  \u2714 should throw an error, when parse(null) (0.023833ms)\n  \u2714 should throw an error, when parse([]) (0.026958ms)\n  \u2714 should throw an error, when parse({}) (0.028125ms)\n  \u2714 should throw an error, when parse(NaN) (0.024417ms)\n  \u2714 should throw an error, when parse(Infinity) (0.023208ms)\n  \u2714 should throw an error, when parse(-Infinity) (0.083125ms)\n\u2714 parse(invalid inputs) (1.115ms)\n\u2139 tests 167\n\u2139 suites 14\n\u2139 pass 165\n\u2139 fail 2\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 151.058458\n\n\u2716 failing tests:\n\ntest at src/format.test.ts:61:3\n\u2716 should support weeks (0.637625ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  '7 days' !== '1 week'\n  \n      at Object.toBe (file://<gauntlet>/ms_adapter.mjs:8:30)\n      at TestContext.<anonymous> (file://./src/format.test.ts:62:65)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)\n      at Test.postRun (node:internal/test_runner/test:1330:19)\n      at Test.run (node:internal/test_runner/test:1258:12)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '7 days',\n    expected: '1 week',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at src/index.test.ts:195:3\n\u2716 should support weeks (1.3655ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  '7 days' !== '1 week'\n  \n      at Object.toBe (file://<gauntlet>/ms_adapter.mjs:8:30)\n      at TestContext.<anonymous> (file://./src/index.test.ts:196:61)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)\n      at Test.postRun (node:internal/test_runner/test:1330:19)\n      at Test.run (node:internal/test_runner/test:1258:12)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '7 days',\n    expected: '1 week',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n","stderr":"","wall_ms":223},{"ok":true,"pass_count":167,"exit_code":0,"failed":[],"stdout":"\u2714 should throw an error, when parseStrict([]) (0.038ms)\n  \u2714 should throw an error, when parseStrict({}) (0.026334ms)\n  \u2714 should throw an error, when parseStrict(NaN) (0.029125ms)\n  \u2714 should throw an error, when parseStrict(Infinity) (0.0275ms)\n  \u2714 should throw an error, when parseStrict(-Infinity) (0.033583ms)\n\u2714 parseStrict(invalid inputs) (1.036208ms)\n\u25b6 parse(string)\n  \u2714 should not throw an error (0.839458ms)\n  \u2714 should preserve ms (0.162041ms)\n  \u2714 should convert from m to ms (0.046125ms)\n  \u2714 should convert from h to ms (0.050542ms)\n  \u2714 should convert d to ms (0.04125ms)\n  \u2714 should convert w to ms (0.034208ms)\n  \u2714 should convert s to ms (0.038959ms)\n  \u2714 should convert ms to ms (0.037708ms)\n  \u2714 should convert y to ms (0.047083ms)\n  \u2714 should work with ms (0.08075ms)\n  \u2714 should work with multiple spaces (0.045ms)\n  \u2714 should return NaN if invalid (0.115917ms)\n  \u2714 should be case-insensitive (0.040166ms)\n  \u2714 should work with numbers starting with . (0.026708ms)\n  \u2714 should work with negative integers (0.027334ms)\n  \u2714 should work with negative decimals (0.052625ms)\n  \u2714 should work with negative decimals starting with \".\" (0.032167ms)\n\u2714 parse(string) (2.827958ms)\n\u25b6 parse(long string)\n  \u2714 should not throw an error (0.08025ms)\n  \u2714 should convert milliseconds to ms (0.03075ms)\n  \u2714 should convert msecs to ms (0.031708ms)\n  \u2714 should convert sec to ms (0.021291ms)\n  \u2714 should convert from min to ms (0.021084ms)\n  \u2714 should convert from hr to ms (0.021917ms)\n  \u2714 should convert days to ms (0.019375ms)\n  \u2714 should convert weeks to ms (0.019417ms)\n  \u2714 should convert months to ms (0.020208ms)\n  \u2714 should convert years to ms (0.025792ms)\n  \u2714 should work with decimals (0.023291ms)\n  \u2714 should work with negative integers (0.026ms)\n  \u2714 should work with negative decimals (0.019916ms)\n  \u2714 should work with negative decimals starting with \".\" (0.018917ms)\n\u2714 parse(long string) (0.503209ms)\n\u25b6 parse(invalid inputs)\n  \u2714 should throw an error, when parse(\"\") (0.133625ms)\n  \u2714 should throw an error, when parseStrict(\"...>100 length string...\") (0.0385ms)\n  \u2714 should throw an error, when parse(undefined) (0.029417ms)\n  \u2714 should throw an error, when parse(null) (0.027959ms)\n  \u2714 should throw an error, when parse([]) (0.029292ms)\n  \u2714 should throw an error, when parse({}) (0.82325ms)\n  \u2714 should throw an error, when parse(NaN) (0.066541ms)\n  \u2714 should throw an error, when parse(Infinity) (0.040666ms)\n  \u2714 should throw an error, when parse(-Infinity) (0.038875ms)\n\u2714 parse(invalid inputs) (1.316875ms)\n\u2139 tests 167\n\u2139 suites 14\n\u2139 pass 167\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 146.042833\n","stderr":"","wall_ms":207}],"passed":true,"pass_at_1":true,"repair_at_2":false,"steps":6,"wall_ms":60784,"ttft_ms":3696.0,"decode_tok_s":19.7,"completion_tokens":415,"peak_rss_gb":6.21,"peak_phys_gb":0.98,"swap_mb":0.0,"events":[{"t":17,"r":"user","x":"Verbose durations sometimes disagree with compact formatting on the unit at a calendar boundary. Preserve negative duration behavior. Investigate with read_file/search_files, reproduce with run_tests, fix production code with edit_file and rerun the full suite."},{"t":3713,"r":"tool_call","x":"read_file{\"path\":\"src/index.ts"},{"t":4473,"r":"tool_call","x":"\"}"},{"t":4800,"r":"status","x":"read_file"},{"t":4800,"r":"tool","x":"const s = 1000;\nconst m = s * 60;\nconst h = m * 60;\nconst d = h * 24;\nconst w = d * 7;\nconst y = d * 365.25;\nconst mo = y / 12;\n\ntype Years = 'years' | 'year' | 'yrs' | 'yr' | 'y';\ntype Months = 'months' | 'month' | 'mo';\ntype Weeks = 'weeks' | 'week' | 'w';\ntype Days = 'days' | 'day' | 'd';\ntype Hours = 'hours' | 'hour' | 'hrs' | 'hr' | 'h';\ntype Minutes = "},{"t":14984,"r":"tool_call","x":"read_file{\"path\":\"src/format.test.ts"},{"t":15804,"r":"tool_call","x":"\"}"},{"t":16131,"r":"status","x":"read_file"},{"t":16131,"r":"tool","x":"import { describe, expect, it } from '@jest/globals';\nimport { format } from './index';\n\n// numbers\n\ndescribe('format(number, { long: true })', () => {\n  it('should not throw an error', () => {\n    expect(() => {\n      format(500, { long: true });\n    }).not.toThrow();\n  });\n\n  it('should support milliseconds', () => {\n    expect(format(500, { long: true }))"},{"t":34005,"r":"tool_call","x":"run_tests{}"},{"t":34396,"r":"status","x":"run_tests"},{"t":34396,"r":"status","x":"Running upstream tests"},{"t":34619,"r":"tests","x":"FAIL format(number, { long: true }) / should support weeks, ms(number, { long: true }) / should support weeks"},{"t":34619,"r":"tool","x":"{\"ok\": false, \"pass_count\": 165, \"exit_code\": 1, \"failed\": [\"format(number, { long: true }) / should support weeks\", \"ms(number, { long: true }) / should support weeks\"], \"stdout\": \"025583ms)\\n  \\u2714 should work with negative decimals (0.018791ms)\\n  \\u2714 should work with negative decimals starting with \\\".\\\" (0.019416ms)\\n\\u2714 parse(long string) (0.48"},{"t":40790,"r":"assistant","x":"The tests reveal an issue with week formatting. The test expects `"},{"t":41522,"r":"assistant","x":"format(1 * 7 * 24 * 6"},{"t":42250,"r":"assistant","x":"0 * 60 * 1000, {"},{"t":42978,"r":"assistant","x":" long: true })` to return `'1 week'`, but"},{"t":43707,"r":"assistant","x":" it's returning `'7 days'`. This is because in `"},{"t":44434,"r":"assistant","x":"fmtLong`, the condition `if (msAbs > w)`"},{"t":45161,"r":"assistant","x":" uses `>` instead of `>=`, which means exactly 1"},{"t":45891,"r":"assistant","x":" week (7 days) falls through to the days check."},{"t":46620,"r":"assistant","x":"\n\nLet me search for similar issues in the code to understand the pattern"},{"t":47348,"r":"assistant","x":" better."},{"t":47852,"r":"tool_call","x":"search_files{\"query\":\"msAbs > w"},{"t":48694,"r":"tool_call","x":"\"}"},{"t":49031,"r":"status","x":"search_files"},{"t":49033,"r":"tool","x":"src/index.ts:200:   if (msAbs > w) {"},{"t":49310,"r":"assistant","x":"The issue is clear: in `fmtLong`, the condition for"},{"t":50042,"r":"assistant","x":" weeks uses `>` instead of `>=`, which causes exactly "},{"t":50773,"r":"assistant","x":"1 week (7 days) to be formatted as \"7 days"},{"t":51502,"r":"assistant","x":"\" instead of \"1 week\". This is inconsistent with how other"},{"t":52231,"r":"assistant","x":" units work (they use `>=`).\n\nLet me fix this"},{"t":52962,"r":"assistant","x":" by changing `>` to `>=` in the weeks condition:"},{"t":54143,"r":"tool_call","x":"edit_file{\"path\":\"src/index.ts"},{"t":54928,"r":"tool_call","x":"\",\"old_text\":\"  if (msAbs"},{"t":55660,"r":"tool_call","x":" > w) {\\n    return plural(ms, msAbs,"},{"t":56390,"r":"tool_call","x":" w, 'week');\\n  }\""},{"t":57347,"r":"tool_call","x":",\"new_text\":\"  if (msAbs >= w) {\\n   "},{"t":58076,"r":"tool_call","x":" return plural(ms, msAbs, w, 'week');"},{"t":58807,"r":"tool_call","x":"\\n  }\"}"},{"t":59481,"r":"status","x":"edit_file"},{"t":59482,"r":"tool","x":"Edited. Run tests."},{"t":60181,"r":"tool_call","x":"run_tests{}"},{"t":60576,"r":"status","x":"run_tests"},{"t":60576,"r":"status","x":"Running upstream tests"},{"t":60783,"r":"tests","x":"PASS"},{"t":60784,"r":"status","x":"Passed"}]},"right":{"label":"m4_knurl_nano_agent","model":"knurl-nano","task_id":"ms-agent_debug","repo":"ms","sha":"4ff48cec099f0514c3e9bbca18706c9c21122bfb","mode":"agent_debug","tests":[{"ok":false,"pass_count":165,"exit_code":1,"failed":["format(number, { long: true }) / should support weeks","ms(number, { long: true }) / should support weeks"],"stdout":"032166ms)\n  \u2714 should work with negative decimals (0.0185ms)\n  \u2714 should work with negative decimals starting with \".\" (0.018167ms)\n\u2714 parse(long string) (0.483417ms)\n\u25b6 parse(invalid inputs)\n  \u2714 should throw an error, when parse(\"\") (0.109084ms)\n  \u2714 should throw an error, when parseStrict(\"...>100 length string...\") (0.037833ms)\n  \u2714 should throw an error, when parse(undefined) (0.028417ms)\n  \u2714 should throw an error, when parse(null) (0.027416ms)\n  \u2714 should throw an error, when parse([]) (0.031ms)\n  \u2714 should throw an error, when parse({}) (0.033084ms)\n  \u2714 should throw an error, when parse(NaN) (0.030416ms)\n  \u2714 should throw an error, when parse(Infinity) (0.027541ms)\n  \u2714 should throw an error, when parse(-Infinity) (0.038417ms)\n\u2714 parse(invalid inputs) (1.261167ms)\n\u2139 tests 167\n\u2139 suites 14\n\u2139 pass 165\n\u2139 fail 2\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 141.837167\n\n\u2716 failing tests:\n\ntest at src/format.test.ts:61:3\n\u2716 should support weeks (0.678833ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  '7 days' !== '1 week'\n  \n      at Object.toBe (file://<gauntlet>/ms_adapter.mjs:8:30)\n      at TestContext.<anonymous> (file://./src/format.test.ts:62:65)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)\n      at Test.postRun (node:internal/test_runner/test:1330:19)\n      at Test.run (node:internal/test_runner/test:1258:12)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '7 days',\n    expected: '1 week',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at src/index.test.ts:195:3\n\u2716 should support weeks (0.799792ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  '7 days' !== '1 week'\n  \n      at Object.toBe (file://<gauntlet>/ms_adapter.mjs:8:30)\n      at TestContext.<anonymous> (file://./src/index.test.ts:196:61)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)\n      at Test.postRun (node:internal/test_runner/test:1330:19)\n      at Test.run (node:internal/test_runner/test:1258:12)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '7 days',\n    expected: '1 week',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n","stderr":"","wall_ms":207},{"ok":true,"pass_count":167,"exit_code":0,"failed":[],"stdout":")\n  \u2714 should throw an error, when parseStrict([]) (0.03425ms)\n  \u2714 should throw an error, when parseStrict({}) (0.026916ms)\n  \u2714 should throw an error, when parseStrict(NaN) (0.032916ms)\n  \u2714 should throw an error, when parseStrict(Infinity) (0.03575ms)\n  \u2714 should throw an error, when parseStrict(-Infinity) (0.027583ms)\n\u2714 parseStrict(invalid inputs) (1.055459ms)\n\u25b6 parse(string)\n  \u2714 should not throw an error (0.61175ms)\n  \u2714 should preserve ms (0.139ms)\n  \u2714 should convert from m to ms (0.043333ms)\n  \u2714 should convert from h to ms (0.047042ms)\n  \u2714 should convert d to ms (0.047667ms)\n  \u2714 should convert w to ms (0.037125ms)\n  \u2714 should convert s to ms (0.038833ms)\n  \u2714 should convert ms to ms (0.036708ms)\n  \u2714 should convert y to ms (0.048667ms)\n  \u2714 should work with ms (0.082792ms)\n  \u2714 should work with multiple spaces (0.046333ms)\n  \u2714 should return NaN if invalid (0.125ms)\n  \u2714 should be case-insensitive (0.043958ms)\n  \u2714 should work with numbers starting with . (0.025459ms)\n  \u2714 should work with negative integers (0.028917ms)\n  \u2714 should work with negative decimals (0.026625ms)\n  \u2714 should work with negative decimals starting with \".\" (0.024791ms)\n\u2714 parse(string) (2.131833ms)\n\u25b6 parse(long string)\n  \u2714 should not throw an error (0.074166ms)\n  \u2714 should convert milliseconds to ms (0.021917ms)\n  \u2714 should convert msecs to ms (0.0205ms)\n  \u2714 should convert sec to ms (0.018791ms)\n  \u2714 should convert from min to ms (0.020125ms)\n  \u2714 should convert from hr to ms (0.018667ms)\n  \u2714 should convert days to ms (0.018125ms)\n  \u2714 should convert weeks to ms (0.017958ms)\n  \u2714 should convert months to ms (0.018166ms)\n  \u2714 should convert years to ms (0.019166ms)\n  \u2714 should work with decimals (0.0395ms)\n  \u2714 should work with negative integers (0.035334ms)\n  \u2714 should work with negative decimals (0.022042ms)\n  \u2714 should work with negative decimals starting with \".\" (0.020167ms)\n\u2714 parse(long string) (0.503875ms)\n\u25b6 parse(invalid inputs)\n  \u2714 should throw an error, when parse(\"\") (0.098375ms)\n  \u2714 should throw an error, when parseStrict(\"...>100 length string...\") (0.036125ms)\n  \u2714 should throw an error, when parse(undefined) (0.029ms)\n  \u2714 should throw an error, when parse(null) (0.02825ms)\n  \u2714 should throw an error, when parse([]) (0.031ms)\n  \u2714 should throw an error, when parse({}) (0.031833ms)\n  \u2714 should throw an error, when parse(NaN) (0.031208ms)\n  \u2714 should throw an error, when parse(Infinity) (0.02875ms)\n  \u2714 should throw an error, when parse(-Infinity) (0.89425ms)\n\u2714 parse(invalid inputs) (1.300041ms)\n\u2139 tests 167\n\u2139 suites 14\n\u2139 pass 167\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 133.175333\n","stderr":"","wall_ms":189}],"passed":true,"pass_at_1":true,"repair_at_2":false,"steps":5,"wall_ms":52728,"ttft_ms":4340.0,"decode_tok_s":39.21,"completion_tokens":186,"peak_rss_gb":7.05,"peak_phys_gb":1.24,"swap_mb":0.0,"events":[{"t":16,"r":"user","x":"Verbose durations sometimes disagree with compact formatting on the unit at a calendar boundary. Preserve negative duration behavior. Investigate with read_file/search_files, reproduce with run_tests, fix production code with edit_file and rerun the full suite."},{"t":4356,"r":"tool_call","x":"read_file{\"path\":\"src/index.ts\"}"},{"t":4910,"r":"status","x":"read_file"},{"t":4910,"r":"tool","x":"const s = 1000;\nconst m = s * 60;\nconst h = m * 60;\nconst d = h * 24;\nconst w = d * 7;\nconst y = d * 365.25;\nconst mo = y / 12;\n\ntype Years = 'years' | 'year' | 'yrs' | 'yr' | 'y';\ntype Months = 'months' | 'month' | 'mo';\ntype Weeks = 'weeks' | 'week' | 'w';\ntype Days = 'days' | 'day' | 'd';\ntype Hours = 'hours' | 'hour' | 'hrs' | 'hr' | 'h';\ntype Minutes = "},{"t":17242,"r":"tool_call","x":"read_file{\"path\":\"src/format.test.ts\"}"},{"t":17601,"r":"status","x":"read_file"},{"t":17602,"r":"tool","x":"import { describe, expect, it } from '@jest/globals';\nimport { format } from './index';\n\n// numbers\n\ndescribe('format(number, { long: true })', () => {\n  it('should not throw an error', () => {\n    expect(() => {\n      format(500, { long: true });\n    }).not.toThrow();\n  });\n\n  it('should support milliseconds', () => {\n    expect(format(500, { long: true }))"},{"t":38870,"r":"tool_call","x":"run_tests{}"},{"t":39004,"r":"status","x":"run_tests"},{"t":39004,"r":"status","x":"Running upstream tests"},{"t":39211,"r":"tests","x":"FAIL format(number, { long: true }) / should support weeks, ms(number, { long: true }) / should support weeks"},{"t":39211,"r":"tool","x":"{\"ok\": false, \"pass_count\": 165, \"exit_code\": 1, \"failed\": [\"format(number, { long: true }) / should support weeks\", \"ms(number, { long: true }) / should support weeks\"], \"stdout\": \"032166ms)\\n  \\u2714 should work with negative decimals (0.0185ms)\\n  \\u2714 should work with negative decimals starting with \\\".\\\" (0.018167ms)\\n\\u2714 parse(long string) (0.4834"},{"t":47208,"r":"tool_call","x":"edit_file{\"path\":\"src/index.ts"},{"t":48045,"r":"tool_call","x":"\",\"old_text\":\"if (msAbs > w) {\\n    return"},{"t":48773,"r":"tool_call","x":" plural(ms, msAbs, w, 'week');\\n  }"},{"t":49552,"r":"tool_call","x":"\",\"new_text\":\"if (msAbs >= w) {\\n    return plural(ms, msAbs, w, '"},{"t":50836,"r":"tool_call","x":"week');\\n  }\"}"},{"t":50985,"r":"status","x":"edit_file"},{"t":50985,"r":"tool","x":"Edited. Run tests."},{"t":52537,"r":"tool_call","x":"run_tests{}"},{"t":52537,"r":"status","x":"run_tests"},{"t":52537,"r":"status","x":"Running upstream tests"},{"t":52727,"r":"tests","x":"PASS"},{"t":52728,"r":"status","x":"Passed"}]}}}</script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const press = (group, btn) => $$('button', group).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+
+/* ---------- tabs with arrow keys ---------- */
+function wireTabs(list, onSelect) {
+  const tabs = $$('[role=tab]', list);
+  const pick = (t, focus) => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', String(x === t)); x.tabIndex = x === t ? 0 : -1; });
+    if (focus) t.focus();
+    onSelect(t, tabs);
+  };
+  list.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) pick(t); });
+  list.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true);
+  });
+}
+const showPanel = (t, tabs) => tabs.forEach(x => { document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t; });
+
+/* ---------- copy ---------- */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) {
+    const a = el('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} a.remove(); return ok;
+  }
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  let text = document.getElementById(b.dataset.copy).textContent;
+  /* zsh passes pasted "# ..." comments to the command, so shell blocks copy without them. */
+  if ('shell' in b.dataset) text = text.replace(/^#.*\n|[ \t]+#.*$/gm, '').replace(/\n{2,}/g, '\n');
+  const ok = await copyText(text);
+  b.focus(); b.textContent = ok ? 'Copied' : 'Press ⌘C'; $('#live').textContent = ok ? 'Copied to clipboard' : 'Copy failed';
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+});
+
+/* ---------- live demo ---------- */
+const DATA = JSON.parse($('#m4-traces').textContent);
+const SCEN = [
+  { k: 'bolt_itsdangerous_diff', repo: 'pallets/itsdangerous', kind: 'Surgical fix, 297 tests' },
+  { k: 'nano_itsdangerous_agent', repo: 'pallets/itsdangerous', kind: 'Multi-step debug, 297 tests' },
+  { k: 'bolt_ms_diff', repo: 'vercel/ms', kind: 'Surgical fix, 167 tests' },
+  { k: 'nano_ms_agent', repo: 'vercel/ms', kind: 'Multi-step debug, 167 tests' }
+];
+const TIER = { bolt: { name: 'Knurl Bolt', size: 'Knurl Bolt', stock: 'Gemma 4 26B-A4B', knurl: 'Tuned Gemma 4 26B-A4B' },
+               nano: { name: 'Knurl Nano', size: 'Knurl Nano', stock: 'Qwen3.5-9B', knurl: 'Tuned Qwen3.5-9B + 0.8B draft' } };
+/* Combined decode speeds are the recorder's token-weighted two-repo summaries. */
+const COMBINED_DECODE = { bolt: [25.8, 40.7], nano: [18.95, 44.95] };
+const tok = v => (Math.round(v * 10 + 1e-6) / 10).toFixed(1) + ' tok/s';
+const secs = ms => (ms / 1000).toFixed(1);
+const plus = ms => '+' + secs(ms) + ' s slower';
+const isText = e => e.r === 'assistant' || e.r === 'tool_call';
+const clockText = ms => (ms / 1000).toFixed(1).padStart(4, '0') + 's';
+
+class Pane {
+  constructor(root, twin) {
+    this.root = root; this.twin = twin; this.log = $('.log', root); this.busy = el('div', 'busy');
+    this.clocks = [$('.clock', root), $('.clock', twin)]; this.badges = [$('.badge', root), $('.badge', twin)];
+  }
+  load(run, other) {
+    this.run = run;
+    this.result = !run.passed ? (run.steps ? ['out', `Out of steps (${run.steps}/${run.steps} — edit untested)`] : ['lose', '✗ FAILED'])
+      : other.passed && other.wall_ms < run.wall_ms ? ['slow', 'Passed ' + plus(run.wall_ms - other.wall_ms)] : ['win', '✓ WINNER · PASSED'];
+    /* When each saved batch starts typing. Batches end exactly at their recorded time; long gaps before one are
+       prompt reading, so typing is limited to the time the batch needs at the run's own writing speed. */
+    this.starts = run.events.map((e, i) => {
+      const prev = i ? run.events[i - 1] : { t: 0 }, gap = e.t - prev.t;
+      if (!isText(e)) return e.t;
+      return e.t - (prev.r === e.r && gap < 1500 ? gap : Math.min(gap, Math.max(250, e.x.length / 3.5 / run.decode_tok_s * 1000)));
+    });
+    this.reset();
+  }
+  reset() { this.i = 0; this.shown = 0; this.block = null; this.testN = 0; this.phase = 'Ready'; this.done = false; this.log.replaceChildren(); [this.root, this.twin].forEach(n => n.classList.remove('win', 'slow', 'out', 'lose')); this.paint(0); }
+  open(r) { if (!this.block || this.block.r !== r) this.block = { r, raw: '', n: this.add(r === 'tool_call' ? 'call' : 'say') }; this.phase = 'Writing'; return this.block; }
+  add(cls, text) { const n = el('div', cls, text); this.log.append(n); return n; }
+  event(e) {
+    const agent = this.run.mode === 'agent_debug';
+    if (isText(e)) { const b = this.open(e.r); b.raw += e.x; this.write(b, b.raw); return; }
+    this.block = null;
+    if (e.r === 'user') { this.add('task', e.x); this.phase = 'Reading'; }
+    else if (e.r === 'tool') { if (!e.x.startsWith('{"ok"')) this.add('out', e.x.split('\n').slice(0, 3).join('\n')); this.phase = 'Reading'; }
+    else if (e.r === 'tests') {
+      const t = this.run.tests[this.testN++] || {};
+      if (e.x === 'PASS') { this.add('good', '✓ ' + t.pass_count + ' tests passed'); }
+      else { this.add('bad', '✗ ' + (t.failed ? t.failed.length : 1) + ' failed, ' + t.pass_count + ' passed\n' + e.x.replace(/^FAIL /, '')); this.phase = agent ? 'Bug reproduced' : 'Fix failed, retrying'; }
+    }
+    else if (/^Attempt/.test(e.x)) { this.add('st', e.x); if (e.x === 'Attempt 1') this.phase = 'Reading'; }
+    else if (e.x === 'Running upstream tests') { this.add('st', 'Running the project’s tests'); this.phase = 'Testing'; }
+  }
+  write(b, raw) {
+    if (b.r === 'tool_call') {
+      const text = raw.replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\$/, '');
+      if (b.n.textContent !== text) b.n.textContent = text;
+      return;
+    }
+    const isDiff = raw.startsWith('<<') || raw.includes('<<<<<<< SEARCH');
+    if (!isDiff) { if (b.n.textContent !== raw) b.n.textContent = raw; return; }
+    let mode = '';
+    const lines = raw.split('\n');
+    const kids = b.n.children;
+    if (!kids.length && b.n.textContent) b.n.textContent = '';
+    for (let idx = 0; idx < lines.length; idx++) {
+      const line = lines[idx];
+      let c = mode;
+      if (/^<{2,7}(?: SEARCH)?$/.test(line) || line.startsWith('<<<<')) { c = 'mk'; mode = 'del'; }
+      else if (/^={2,7}$/.test(line) || line.startsWith('====')) { c = 'mk'; mode = 'add'; }
+      else if (/^>{2,7}(?: REPLACE)?$/.test(line) || line.startsWith('>>>>')) { c = 'mk'; mode = ''; }
+      const val = line || ' ';
+      let span = kids[idx];
+      if (!span) { span = el('span', c, val); b.n.append(span); }
+      else {
+        if (span.className !== c) span.className = c;
+        if (span.textContent !== val) span.textContent = val;
+      }
+    }
+    while (kids.length > lines.length) b.n.lastChild.remove();
+  }
+  paint(ms) {
+    if (ms < this.last) { this.last = 0; this.reset(); }
+    this.last = ms;
+    const ev = this.run.events, log = this.log, stick = log.scrollHeight - log.scrollTop - log.clientHeight < 40; let moved = false;
+    while (this.i < ev.length && ev[this.i].t <= ms) { this.event(ev[this.i++]); this.shown = 0; moved = true; }
+    const end = ms >= this.run.wall_ms, e = ev[this.i], from = this.starts[this.i]; let wait = '';
+    if (!end && e && isText(e)) {
+      if (ms >= from) {
+        const n = Math.floor(e.x.length * (ms - from) / (e.t - from));
+        if (n > this.shown) { const b = this.open(e.r); this.shown = n; this.write(b, b.raw + e.x.slice(0, n)); moved = true; }
+      } else if (this.i && from - ms > 120) wait = isText(ev[this.i - 1]) ? 'preparing the next step…' : 'reading repo & evaluating prompt…';
+    }
+    if (wait) { if (this.busy.textContent !== wait) this.busy.textContent = wait; if (log.lastChild !== this.busy) { log.append(this.busy); moved = true; } }
+    else if (this.busy.parentNode) this.busy.remove();
+    if (moved && (stick || end || !playing)) log.scrollTop = log.scrollHeight;
+    const ct = clockText(Math.min(ms, this.run.wall_ms));
+    this.clocks.forEach(c => { if (c.textContent !== ct) c.textContent = ct; });
+    if (end && !this.done) { this.done = true; [this.root, this.twin].forEach(n => n.classList.add(this.result[0])); }
+    const bt = end ? this.result[1] : this.phase;
+    this.badges.forEach(b => { if (b.textContent !== bt) b.textContent = bt; });
+  }
+}
+let playing = false;
+const L = new Pane($('#pane-left'), $('.tw')), R = new Pane($('#pane-right'), $('.tw:last-child'));
+const playBtn = $('#play'), scrub = $('#scrub'), lead = $('#lead'), live = $('#live');
+let cur, tier, now = 0, max = 1, rate = 1, ratePicked = false, prev = 0, scope = 'run', said = '';
+
+function announce() {
+  const l = cur.left, r = cur.right, gap = l.wall_ms - r.wall_ms; let msg = '', say = '';
+  if (R.done && L.done) {
+    msg = !l.passed ? `${(l.wall_ms / r.wall_ms).toFixed(2)}× faster · ${Math.round(l.completion_tokens / r.completion_tokens)}× fewer tokens · verified green (${r.tests.at(-1).pass_count}/${r.tests.at(-1).pass_count} tests)`
+      : `Knurl finished ${secs(gap)} s sooner, ${(l.wall_ms / r.wall_ms).toFixed(2)}× faster.` + (l.pass_at_1 ? '' : ' Stock needed a second attempt.');
+    say = msg;
+  } else if (R.done) { msg = `Knurl is done. Stock is still working, ${secs(now - r.wall_ms)} s later.`; say = 'Knurl passed in ' + secs(r.wall_ms) + ' seconds.'; }
+  if (lead.textContent !== msg) lead.textContent = msg;
+  if (say && say !== said) live.textContent = say;
+  said = say;
+}
+function paint() {
+  L.paint(now); R.paint(now);
+  const sv = String(Math.round(now / max * 1000));
+  if (scrub.value !== sv) { scrub.value = sv; scrub.setAttribute('aria-valuetext', secs(now) + ' of ' + secs(max) + ' seconds'); }
+  announce();
+}
+let raf = 0;
+function setPlaying(p) {
+  playing = p; playBtn.textContent = p ? '❚❚ Pause' : '▶ Play';
+  cancelAnimationFrame(raf); raf = 0;
+  if (p) { prev = performance.now(); raf = requestAnimationFrame(tick); }
+}
+function tick(t) {
+  if (!playing) return;
+  raf = 0;
+  now = Math.min(max, now + Math.max(0, t - prev) * rate); prev = t; paint();
+  if (now >= max) setPlaying(false); else raf = requestAnimationFrame(tick);
+}
+/* A hidden tab pauses the replay instead of skipping ahead. */
+document.addEventListener('visibilitychange', () => { prev = performance.now(); });
+playBtn.onclick = () => { if (!playing && now >= max) now = 0; setPlaying(!playing); };
+$('#replay').onclick = () => { now = 0; paint(); setPlaying(true); };
+$('#finish').onclick = () => { setPlaying(false); now = max; paint(); };
+scrub.oninput = () => { setPlaying(false); now = scrub.value / 1000 * max; paint(); };
+$('#speed').onclick = e => { const b = e.target.closest('button'); if (b) { ratePicked = true; setRate(+b.dataset.x); } };
+function setRate(x) { rate = x; press($('#speed'), $(`[data-x="${x}"]`, $('#speed'))); }
+$('#scope').onclick = e => { const b = e.target.closest('button'); if (b) { scope = b.dataset.s; press($('#scope'), b); receipt(); } };
+
+function receipt() {
+  const sum = (a, k) => a.reduce((n, r) => n + r[k], 0), both = scope === 'both';
+  const runs = both ? SCEN.map(s => DATA[s.k]).filter(d => d.tier === tier) : [cur];
+  const l = runs.map(d => d.left), r = runs.map(d => d.right), n = runs.length, count = (a, k) => a.filter(x => x[k]).length;
+  const dl = both ? COMBINED_DECODE[tier][0] : l[0].decode_tok_s, dr = both ? COMBINED_DECODE[tier][1] : r[0].decode_tok_s;
+  const tl = sum(l, 'wall_ms'), tr = sum(r, 'wall_ms'), kl = sum(l, 'completion_tokens'), kr = sum(r, 'completion_tokens');
+  const ram = a => Math.max(...a.map(x => x.peak_rss_gb)), d = both ? 2 : 1, tests = r.reduce((s, x) => s + x.tests.at(-1).pass_count, 0);
+  const rows = [];
+  if (tier === 'bolt') rows.push(['Fixed on first try', both ? `${count(l, 'pass_at_1')} of ${n}` : l[0].pass_at_1 ? 'Yes' : 'No, on retry', both ? `${count(r, 'pass_at_1')} of ${n}` : r[0].pass_at_1 ? 'Yes' : 'No', both ? '50% → 100%' : l[0].pass_at_1 === r[0].pass_at_1 ? 'Same' : 'No retry needed']);
+  rows.push(['Total time', secs(tl) + ' s', secs(tr) + ' s', (tl / tr).toFixed(2) + '× faster']);
+  rows.push(['Tokens written', kl.toLocaleString('en-US'), kr.toLocaleString('en-US'), (kl / kr).toFixed(d) + '× fewer']);
+  if (tier === 'nano') rows.push(['Verified green', both ? `${count(l, 'passed')} of ${n} (other untested)` : l[0].passed ? 'Yes' : L.result[1], both ? `${count(r, 'passed')} of ${n}` : 'Yes', both || !l[0].passed ? `${tests}/${tests} tests pass` : 'Same']);
+  rows.push(['Writing speed', tok(dl), tok(dr), (dr / dl).toFixed(d) + '×']);
+  rows.push(['Peak memory', ram(l).toFixed(2) + ' GiB', ram(r).toFixed(2) + ' GiB', '0 MB swap']);
+  $('#rec-title').textContent = both ? `${TIER[tier].name}: itsdangerous + ms` : `${TIER[tier].name}: ${cur.left.repo}`;
+  $('#rec-k').textContent = TIER[tier].name;
+  $('#rec-body').replaceChildren(...rows.map(c => { const tr = el('tr'); tr.setAttribute('role', 'row'); c.forEach((x, i) => { const cell = el(i ? 'td' : 'th', '', x); cell.setAttribute('role', i ? 'cell' : 'rowheader'); if (!i) cell.scope = 'row'; if (i === 1 || i === 2) cell.dataset.l = i === 1 ? 'Stock base' : TIER[tier].name; tr.append(cell); }); return tr; }));
+}
+function load(i) {
+  setPlaying(false); cur = DATA[SCEN[i].k]; tier = cur.tier; now = 0; said = ''; live.textContent = '';
+  max = Math.max(cur.left.wall_ms, cur.right.wall_ms);
+  if (!ratePicked) setRate(tier === 'nano' ? 2 : 1);
+  L.load(cur.left, cur.right); R.load(cur.right, cur.left);
+  $('.model', L.root).textContent = TIER[tier].stock; $('.model', R.root).textContent = TIER[tier].knurl; $('h3', R.root).textContent = $('b', R.twin).textContent = TIER[tier].name;
+  $('#player').setAttribute('aria-labelledby', 's-' + i);
+  receipt(); paint();
+}
+const scen = $('#scen');
+SCEN.forEach((s, i) => {
+  const b = el('button'); b.type = 'button'; b.id = 's-' + i; b.dataset.i = i; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'player'); b.setAttribute('aria-selected', String(!i)); b.tabIndex = i ? -1 : 0;
+  b.append(el('b', '', TIER[DATA[s.k].tier].size + ' · ' + s.repo), el('span', '', s.kind)); scen.append(b);
+});
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+wireTabs(scen, t => { load(+t.dataset.i); if (calm) { now = max; paint(); } else setPlaying(true); });
+load(0);
+if (calm) { now = max; paint(); }
+else if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (now === 0 && !playing) setPlaying(true); } }, { threshold: .6 });
+  io.observe($('#pane-right .phead'));
+}
+
+/* ---------- headline gains ---------- */
+const GAINS = [
+  ['Surgical code edits', 'Change the right lines and leave the rest alone. With stock Bolt’s broken headers repaired, it still reaches only 15%.', [['Bolt', 0, 71.7], ['Nano', 3.3, 46.7]]],
+  ['Java and backend', 'Nano also answers 5.6× faster: 1.26 s instead of 7.03 s.', [['Nano', 60, 90]]],
+  ['Zig 0.14 systems code', 'A language most small models get wrong. Nano is 3.5× faster too.', [['Bolt', 40, 92], ['Nano', 72, 82]]],
+  ['Multi-step agent work', 'Bolt: repo repair. Nano: unseen OpenClaw and Pi tasks, where malformed tool calls fell from 3.6% to 0.4%.', [['Bolt', 40, 80], ['Nano', 36.7, 56.7]]],
+  ['Formal proofs', 'Rattle proofs checked by the prover, with one retry allowed.', [['Bolt', 41.3, 86], ['Nano', 19.3, 56]]]
+];
+$('#gains').append(...GAINS.map(([h, p, ms]) => {
+  const g = el('div', 'gain'), a = el('div'), m = el('div', 'meas'); a.append(el('h3', '', h), el('p', '', p));
+  ms.forEach(([n, x, y]) => {
+    const r = el('div', 'm'), t = el('div', 'tracks'), v = el('span', 'v', x.toFixed(1) + '% → '); t.setAttribute('aria-hidden', 'true');
+    [x, y].forEach(z => { const i = el('i'); i.style.setProperty('--v', z); t.append(i); });
+    v.append(el('strong', '', y.toFixed(1) + '%')); r.append(el('b', '', n), t, v); m.append(r);
+  });
+  g.append(a, m); return g;
+}));
+wireTabs($('[aria-label="Benchmark tables"]'), showPanel);
+const SPEED_MAC = {
+  m5: {
+    hero: { memLabel: 'memory in use (M4 ref.)', nanoMem: '~6.95 GiB', boltMem: '~13.85 GiB', spdLabel: 'full-file edits, on M5', nanoSpd: '21 → 94 tok/s', boltSpd: '33 → 110 tok/s' },
+    note: 'Speeds measured live on a 24 GB Apple M5. *Memory recorded on a dedicated 24 GB Apple M4 with 0 MB swap (extrapolated ~9 GiB free on a 16 GB laptop). Full-file edits run 3.3–4.5× faster than stock (speculation off); new-code generation stays near stock.',
+    rows: [
+      ['Memory in use (0 MB swap)*', '6.79–7.05 GiB', '13.40–13.85 GiB'],
+      ['New code', '27–32 tok/s', '32 tok/s'],
+      ['Full-file edits', '85–94 tok/s', '109–110 tok/s']
+    ]
+  },
+  m4: {
+    hero: { memLabel: 'memory in use', nanoMem: '~6.95 GiB', boltMem: '~13.85 GiB', spdLabel: 'full-file edits, on M4', nanoSpd: '17 → 72 tok/s', boltSpd: '27 → 80 tok/s' },
+    note: 'Measured live on a dedicated 24 GB Apple M4 with 0 MB swap. At 6.79–7.05 GiB, Nano leaves an estimated ~9 GiB free on a 16 GB laptop, writes new code 1.3–1.6× faster than stock (17 tok/s), and finishes full-file edits 2.9–4.2× faster than stock (speculation off).',
+    rows: [
+      ['Memory in use (0 MB swap)', '6.79–7.05 GiB', '13.40–13.85 GiB'],
+      ['New code', '22–27 tok/s', '26–27 tok/s'],
+      ['Full-file edits', '67–72 tok/s', '77–80 tok/s']
+    ]
+  },
+  rtx5070ti: {
+    hero: { memLabel: 'VRAM in use', nanoMem: '5.96 GiB', boltMem: '13.31 GiB', spdLabel: 'full-file edits, RTX 5070 Ti', nanoSpd: 'Up to 331 tok/s', boltSpd: '132 → 440 tok/s' },
+    note: 'Measured live on an NVIDIA GeForce RTX 5070 Ti (16 GB VRAM, CUDA 12.8, 16K context, full GPU offload) on the exact same coding prompts as Apple M5. Both Nano and Bolt fit entirely in 16 GB VRAM with zero CPU offload (note: Bolt defaults to 32K context on launch).',
+    rows: [
+      ['Peak VRAM (16 GB GPU)', '5.96 GiB', '13.31 GiB'],
+      ['New code', '76–84 tok/s', '131–133 tok/s'],
+      ['Full-file edits', '317–331 tok/s', '421–440 tok/s']
+    ]
+  },
+  rx6900xt: {
+    hero: { memLabel: 'VRAM in use', nanoMem: '6.08 GiB', boltMem: '13.42 GiB', spdLabel: 'full-file edits, RX 6900 XT', nanoSpd: '65 → 201 tok/s', boltSpd: '72 → 238 tok/s' },
+    note: 'Measured live on an AMD Radeon RX 6900 XT (16 GB VRAM, ROCm HIP, 16K context, full GPU offload) on the exact same coding prompts as Apple M5. Both Nano and Bolt fit entirely in 16 GB VRAM with zero CPU offload (note: Bolt defaults to 32K context on launch).',
+    rows: [
+      ['Peak VRAM (16 GB GPU)', '6.08 GiB', '13.42 GiB'],
+      ['New code', '48–58 tok/s', '73 tok/s'],
+      ['Full-file edits', '200–201 tok/s', '235–238 tok/s']
+    ]
+  }
+};
+function paintSpeed(chip) {
+  const s = SPEED_MAC[chip], h = s.hero;
+  $('#hero-nano-mem-l').textContent = $('#hero-bolt-mem-l').textContent = h.memLabel;
+  $('#hero-nano-mem').textContent = h.nanoMem;
+  $('#hero-bolt-mem').textContent = h.boltMem;
+  $('#hero-nano-spd-l').textContent = $('#hero-bolt-spd-l').textContent = h.spdLabel;
+  $('#hero-nano-spd').textContent = h.nanoSpd;
+  $('#hero-bolt-spd').textContent = h.boltSpd;
+  $('#speed-note').textContent = s.note;
+  $('#speed-body').replaceChildren(...s.rows.map(([k, a, b]) => {
+    const tr = el('tr'), th = el('th', '', k); th.scope = 'row';
+    tr.append(th, el('td', '', a), el('td', '', b)); return tr;
+  }));
+  for (const grp of [$('#mac'), $('#hero-mac')]) {
+    const target = $(`[data-c="${chip}"]`, grp);
+    if (target) press(grp, target);
+  }
+  live.textContent = `Showing ${chip.toUpperCase()} metrics: Nano ${h.nanoSpd}, Bolt ${h.boltSpd}.`;
+}
+for (const grp of [$('#mac'), $('#hero-mac')]) {
+  grp.onclick = e => { const b = e.target.closest('button'); if (b) paintSpeed(b.dataset.c); };
+}
+
+/* ---------- harness snippets ---------- */
+const URL_ = 'http://127.0.0.1:8080/v1';
+const settings = m => `Base URL   ${URL_}\nAPI key    local\nModel ID   ${m.id}`;
+const HARNESS = [
+  { n: 'Pi / OMP', s: 'oh-my-pi', d: 'OMP discovers the running model by itself. Pi uses its own file and needs the model named.', b: m => [
+    ['~/.omp/agent/models.yml', `providers:\n  knurl:\n    baseUrl: ${URL_}\n    api: openai-completions\n    auth: none\n    discovery: { type: openai-models-list }`],
+    ['~/.pi/agent/models.json', JSON.stringify({ providers: { knurl: { baseUrl: URL_, api: 'openai-completions', apiKey: 'local', models: [{ id: m.id }] } } }, null, 2)]] },
+  { n: 'OpenCode', s: 'Custom provider', d: 'Add this to your project or global config, then choose Knurl with /models.', b: m => [
+    ['opencode.json', JSON.stringify({ $schema: 'https://opencode.ai/config.json', provider: { knurl: { npm: '@ai-sdk/openai-compatible', name: 'Knurl (local)', options: { baseURL: URL_ }, models: { [m.id]: { name: m.name } } } } }, null, 2)]] },
+  { n: 'Claude Code / Cursor / Codex', s: 'Frontier sidekick via MCP', d: 'Inside your project, register your client once. Then keep the gateway running in the same folder, or pass --root.', b: () => [
+    ['Claude Code', 'knurl init --client claude --allow-edits'],
+    ['Cursor', 'knurl init --client cursor --allow-edits'],
+    ['Codex', 'knurl init --client codex --allow-edits'],
+    ['Then start the gateway', 'knurl up']] },
+  { n: 'Cline / Roo Code / Zed', s: 'OpenAI-compatible', d: 'Choose the OpenAI-compatible provider in your editor’s model settings and enter these values.', b: m => [
+    ['Cline: OpenAI Compatible', settings(m)], ['Roo Code: OpenAI Compatible', settings(m)], ['Zed: add an OpenAI-compatible provider', settings(m)]] },
+  { n: 'Aider / Goose', s: 'Environment variables', d: 'Start either one from your project folder.', b: m => [
+    ['Aider', `OPENAI_API_BASE=${URL_} OPENAI_API_KEY=local aider --model openai/${m.id}`],
+    ['Goose', `GOOSE_PROVIDER=openai GOOSE_MODEL=${m.id} OPENAI_HOST=http://127.0.0.1:8080 OPENAI_API_KEY=local goose session`]] },
+  { n: 'Hermes / OpenClaw', s: 'Native tool loop', d: 'Add Knurl as a custom OpenAI-compatible endpoint. Pin knurl-bolt:hermes or knurl-nano:hermes for Hermes-specific tool formatting, or use 8192 contextWindow on 8 GB Nano GPUs.', b: m => [
+    ['Hermes: custom endpoint (explicit Hermes adapter)', `Base URL   ${URL_}\nAPI key    local\nModel ID   ${m.id}:hermes`],
+    ['OpenClaw: ~/.openclaw/openclaw.json', JSON.stringify({ agents: { defaults: { model: { primary: 'knurl/' + m.id } } }, models: { mode: 'merge', providers: { knurl: { baseUrl: URL_, apiKey: 'local', api: 'openai-completions', models: [{ id: m.id, name: m.name, reasoning: false, input: ['text'], contextWindow: m.ctx, maxTokens: 4096 }] } } } }, null, 2)]] }
+];
+const MODEL = { nano: { id: 'knurl-nano', name: 'Knurl Nano', ctx: 16384 }, bolt: { id: 'knurl-bolt', name: 'Knurl Bolt', ctx: 32768 } };
+let model = 'nano';
+const htabs = $('#htabs'), hp = $('#hpanels');
+HARNESS.forEach((h, i) => {
+  const b = el('button', '', h.n); b.type = 'button'; b.id = 'h-' + i; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'hp-' + i); b.setAttribute('aria-selected', String(!i)); b.tabIndex = i ? -1 : 0; b.append(el('small', '', h.s)); htabs.append(b);
+  const p = el('div'); p.id = 'hp-' + i; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.hidden = !!i; hp.append(p);
+});
+function snippets() {
+  HARNESS.forEach((h, i) => {
+    const p = $('#hp-' + i); p.replaceChildren(el('p', 'say', h.d));
+    h.b(MODEL[model]).forEach(([label, code], j) => {
+      const box = el('div', 'code'), top = el('div', 'code-top'), c = el('button', 'copy', 'Copy'), pre = el('pre', '', code);
+      pre.id = `hc-${i}-${j}`; pre.tabIndex = 0; c.type = 'button'; c.dataset.copy = pre.id; c.setAttribute('aria-label', 'Copy ' + label); top.append(el('span', '', label), c); box.append(top, pre); p.append(box);
+    });
+  });
+}
+snippets(); wireTabs(htabs, showPanel);
+$('#model').onclick = e => { const b = e.target.closest('button'); if (b) { model = b.dataset.m; press($('#model'), b); snippets(); } };
+
+/* ---------- hardware request ---------- */
+let mem = '12 GB';
+function request() {
+  const chip = $('#chip').value, os = $('#os').value, har = $('#har').value;
+  const title = `Model request: ${mem} ${chip} on ${os}`;
+  const body = `### My hardware\n- Memory (RAM or VRAM): ${mem}\n- Hardware: ${chip}\n- OS: ${os}\n- Preferred harness: ${har}\n\n### What I would use it for\n(languages, repo size, typical tasks)\n`;
+  $('#req-sum').textContent = `${mem} ${chip}, ${os}, ${har}`;
+  $('#req-link').href = 'https://github.com/mavaladezt/knurl/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+$('#mem').onclick = e => { const b = e.target.closest('button'); if (b) { mem = b.textContent; press($('#mem'), b); request(); } };
+$('#req').addEventListener('change', request); $('#req').addEventListener('submit', e => e.preventDefault());
+request();
+})();
+</script>
+</body>
+</html>

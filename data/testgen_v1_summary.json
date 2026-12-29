@@ -1,0 +1,42 @@
+{
+  "eval_overlap": {
+    "task_id": 0,
+    "family_id": 0,
+    "base_family": 0,
+    "exact": 0,
+    "skeleton": 0,
+    "formula_semantics": 0
+  },
+  "val_overlap": {
+    "task_id": 0,
+    "family_id": 0,
+    "base_family": 0,
+    "exact": 0,
+    "skeleton": 0,
+    "formula_semantics": 0
+  },
+  "eval": 40,
+  "families": 420,
+  "base_families": 105,
+  "recovery": 200,
+  "train": {
+    "count": 952,
+    "languages": {
+      "python": 238,
+      "go": 238,
+      "typescript": 238,
+      "rust": 238
+    },
+    "families": 396
+  },
+  "val": {
+    "count": 48,
+    "languages": {
+      "rust": 12,
+      "python": 12,
+      "typescript": 12,
+      "go": 12
+    },
+    "families": 24
+  }
+}

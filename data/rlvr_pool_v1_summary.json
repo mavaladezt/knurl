@@ -1,0 +1,92 @@
+{
+  "input_path": "data/rlvr_pool_v1.jsonl",
+  "total_loaded": 400,
+  "dropped_incomplete": 0,
+  "dropped_family_cap": 0,
+  "max_per_family": 0,
+  "disjoint_grpo_ratio": 0.0,
+  "sft_train_count": 380,
+  "grpo_train_count": 380,
+  "sft_unique_families": 380,
+  "grpo_unique_families": 380,
+  "sft_grpo_family_overlap": 0,
+  "train_count": 380,
+  "val_count": 20,
+  "val_ratio": 0.05,
+  "seed": 42,
+  "sft_category_counts": {
+    "hard_rust_patterns": 152,
+    "serde_error_crates": 95,
+    "tokio_async": 133
+  },
+  "grpo_category_counts": {
+    "hard_rust_patterns": 152,
+    "serde_error_crates": 95,
+    "tokio_async": 133
+  },
+  "train_category_counts": {
+    "hard_rust_patterns": 152,
+    "serde_error_crates": 95,
+    "tokio_async": 133
+  },
+  "val_category_counts": {
+    "hard_rust_patterns": 8,
+    "serde_error_crates": 5,
+    "tokio_async": 7
+  },
+  "est_prompt_tokens": {
+    "min": 458,
+    "p50": 644,
+    "p95": 1014,
+    "p99": 1330,
+    "max": 1359
+  },
+  "est_total_sft_tokens": {
+    "min": 509,
+    "p50": 720,
+    "p95": 1119,
+    "p99": 1448,
+    "max": 1477
+  },
+  "leakage_audit": {
+    "checked_eval_files": [
+      "data/eval_rust_v1.jsonl",
+      "data/eval_rust_v2.jsonl",
+      "data/train_rust_v2.jsonl"
+    ],
+    "eval_tasks_checked": 3841,
+    "id_overlaps": [],
+    "broken_code_overlaps": [],
+    "test_code_overlaps": [],
+    "zero_leakage": true
+  },
+  "outputs": {
+    "sft_train": "data/rlvr_pool_v1_fmt/sft_train.jsonl",
+    "sft_val": "data/rlvr_pool_v1_fmt/sft_val.jsonl",
+    "grpo_train": "data/rlvr_pool_v1_fmt/grpo_train.jsonl",
+    "grpo_val": "data/rlvr_pool_v1_fmt/grpo_val.jsonl"
+  },
+  "colab_bundle": {
+    "bundle_path": "dist/knurl_rlvr_pool_v1.tar.gz",
+    "size_mb": 0.4,
+    "files_included": [
+      "configs/models.yaml",
+      "configs/rust_rewards.yaml",
+      "verifier/__init__.py",
+      "verifier/rust_sandbox.py",
+      "verifier/parallel.py",
+      "verifier/warm_cache.py",
+      "training/__init__.py",
+      "training/prepare_sft_data.py",
+      "training/grpo_reward.py",
+      "training/export_gguf_mlx.py",
+      "data/train_rust_v1_audit.json",
+      "verifier/cargo_cache/Cargo.lock",
+      "data/eval_rust_v2.jsonl",
+      "data/sft_train.jsonl",
+      "data/sft_val.jsonl",
+      "data/grpo_train.jsonl",
+      "data/grpo_val.jsonl"
+    ]
+  }
+}

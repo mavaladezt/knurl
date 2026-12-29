@@ -1,0 +1,38 @@
+{
+  "bundle": "knurl_rust_full_9b_bundle.tar.gz",
+  "train_rows": 1586,
+  "val_rows": 120,
+  "quarantined_pre_balance": {
+    "v1_train": 132,
+    "v1_val": 47,
+    "v12_train": 0,
+    "v12_val": 0
+  },
+  "train_by_bucket": {
+    "parametric_train": 275,
+    "train_rust_v1_1_hard.jsonl": 260,
+    "mined_real_crates": 215,
+    "train_rust_v1_2_extra.jsonl": 200,
+    "multiturn_repair": 180,
+    "rlvr_pool_v1": 180,
+    "knurl_multifile_v2_disjoint": 144,
+    "phase2_multifile_train_v1": 87,
+    "parametric_train_v2": 45
+  },
+  "val_by_bucket": {
+    "parametric_train": 44,
+    "train_rust_v1_1_hard.jsonl": 23,
+    "knurl_multifile_v2_disjoint": 20,
+    "mined_real_crates": 10,
+    "multiturn_repair": 10,
+    "train_rust_v1_2_extra.jsonl": 7,
+    "rlvr_pool_v1": 6
+  },
+  "eval_suites_audited": [
+    "eval_rust_v1.jsonl",
+    "eval_rust_v2.jsonl",
+    "eval_rust_multifile_v1.jsonl",
+    "eval_humaneval_rust.jsonl"
+  ],
+  "post_build_overlap_count": 0
+}

@@ -1,0 +1,81 @@
+{
+  "input_path": "data/train_rust_v1.jsonl",
+  "total_loaded": 3196,
+  "dropped_incomplete": 0,
+  "train_count": 3037,
+  "val_count": 159,
+  "val_ratio": 0.05,
+  "seed": 42,
+  "train_category_counts": {
+    "async_traits": 348,
+    "hard_rust_patterns": 275,
+    "lifetimes": 368,
+    "ownership_borrow": 888,
+    "serde_error_crates": 320,
+    "tokio_async": 411,
+    "type_ergonomics": 427
+  },
+  "val_category_counts": {
+    "async_traits": 18,
+    "hard_rust_patterns": 14,
+    "lifetimes": 19,
+    "ownership_borrow": 47,
+    "serde_error_crates": 17,
+    "tokio_async": 22,
+    "type_ergonomics": 22
+  },
+  "est_prompt_tokens": {
+    "min": 390,
+    "p50": 657,
+    "p95": 1428,
+    "p99": 2017,
+    "max": 7540
+  },
+  "est_total_sft_tokens": {
+    "min": 426,
+    "p50": 771,
+    "p95": 2206,
+    "p99": 3285,
+    "max": 8354
+  },
+  "leakage_audit": {
+    "checked_eval_files": [
+      "data/eval_rust_v1.jsonl",
+      "data/eval_rust_v2.jsonl"
+    ],
+    "eval_tasks_checked": 165,
+    "id_overlaps": [],
+    "broken_code_overlaps": [],
+    "test_code_overlaps": [],
+    "zero_leakage": true
+  },
+  "outputs": {
+    "sft_train": "data/sft_train.jsonl",
+    "sft_val": "data/sft_val.jsonl",
+    "grpo_train": "data/grpo_train.jsonl",
+    "grpo_val": "data/grpo_val.jsonl"
+  },
+  "colab_bundle": {
+    "bundle_path": "dist/knurl_colab_bundle.tar.gz",
+    "size_mb": 3.78,
+    "files_included": [
+      "configs/models.yaml",
+      "configs/rust_rewards.yaml",
+      "verifier/__init__.py",
+      "verifier/rust_sandbox.py",
+      "verifier/parallel.py",
+      "verifier/warm_cache.py",
+      "training/__init__.py",
+      "training/prepare_sft_data.py",
+      "training/grpo_reward.py",
+      "training/export_gguf_mlx.py",
+      "data/train_rust_v1_audit.json",
+      "verifier/cargo_cache/Cargo.lock",
+      "data/eval_rust_v2.jsonl",
+      "data/sft_train.jsonl",
+      "data/sft_val.jsonl",
+      "data/grpo_train.jsonl",
+      "data/grpo_val.jsonl"
+    ]
+  }
+}

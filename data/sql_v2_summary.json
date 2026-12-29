@@ -1,0 +1,149 @@
+{
+  "greenfield_rows": 304,
+  "greenfield_ratio": 0.2,
+  "bad_greenfield": 0,
+  "long_context_rows": 122,
+  "long_context_ratio": 0.08,
+  "max_tokens_est": 5656,
+  "p95_tokens_est": 5059,
+  "input_rows": {
+    "train_sql_v1.jsonl": 1200,
+    "train_sql_v2_extra.jsonl": 400
+  },
+  "by_source": {
+    "train_sql_v1.jsonl": {
+      "rows": 1200,
+      "target_tokens_est": 56122.75
+    },
+    "train_sql_v2_extra.jsonl": {
+      "rows": 400,
+      "target_tokens_est": 17889.5
+    }
+  },
+  "leakage_audit": {
+    "eval_counts": {
+      "eval_sql_v1.jsonl": 60
+    },
+    "overlaps": 0,
+    "hits": {},
+    "natural_upgrades_without_reference": 0
+  },
+  "excluded_replay_overlaps": 0,
+  "total_rows": 1600,
+  "family_cap": 40,
+  "by_mode": {
+    "reference": 1296,
+    "greenfield": 304
+  },
+  "train_rows": 1520,
+  "train_by_source": {
+    "train_sql_v1.jsonl": {
+      "rows": 1120,
+      "target_tokens_est": 51871.25
+    },
+    "train_sql_v2_extra.jsonl": {
+      "rows": 400,
+      "target_tokens_est": 17889.5
+    }
+  },
+  "train_by_family": {
+    "sql_train_fragile": 20,
+    "sql_train_tag_list": 20,
+    "sql_train_other_sum": 20,
+    "sql_train_fold_label": 20,
+    "sql_train_fallback": 20,
+    "sql_train_core_suffix": 16,
+    "sql_train_unique_tags": 20,
+    "sql_train_peer_count": 20,
+    "sql_train_minimum": 20,
+    "sql_train_tiles": 20,
+    "sql_train_splice_trails": 16,
+    "sql_train_splice_waves": 16,
+    "sql_train_spread": 20,
+    "sql_train_runner": 20,
+    "sql_train_queue_prefix": 20,
+    "sql_train_midnight": 20,
+    "sql_train_kiln_cool": 16,
+    "sql_train_inactive": 20,
+    "sql_train_kiln_refresh": 16,
+    "sql_train_splice_loss": 16,
+    "sql_train_pulse_marker": 16,
+    "sql_train_splice_load": 16,
+    "sql_train_core_position": 16,
+    "sql_train_canonical": 20,
+    "sql_train_rollover": 20,
+    "sql_train_priority_bucket": 20,
+    "sql_train_floor": 20,
+    "sql_train_sunday": 20,
+    "sql_train_status": 20,
+    "sql_train_threshold": 20,
+    "sql_train_invoice": 20,
+    "sql_train_weighted": 20,
+    "sql_train_nest_visits": 16,
+    "sql_train_has_a": 20,
+    "sql_train_active_queue": 20,
+    "sql_train_pulse_integral": 16,
+    "sql_train_pulse_delta": 16,
+    "sql_train_no_fragile": 20,
+    "sql_train_core_rank": 16,
+    "sql_train_kiln_weight": 16,
+    "sql_train_discount": 20,
+    "sql_train_span": 20,
+    "sql_train_core_sort": 16,
+    "sql_train_unpriced": 20,
+    "sql_train_core_leap": 16,
+    "sql_train_odd_month": 20,
+    "sql_train_freight": 20,
+    "sql_train_expiry": 20,
+    "sql_train_local_peak": 20,
+    "sql_train_cap": 20,
+    "sql_train_splice_ascent": 16,
+    "sql_train_no_load": 20,
+    "sql_train_heavy": 20,
+    "sql_train_average_fee": 20,
+    "sql_train_splice_checksum": 16,
+    "sql_train_maximum": 20,
+    "sql_train_lifetime": 20,
+    "sql_train_future_delta": 20,
+    "sql_train_unknown_flag": 20,
+    "sql_train_cdf": 20,
+    "sql_train_closing": 20,
+    "sql_train_team_ref": 20,
+    "sql_train_even_total": 20,
+    "sql_train_label_key": 20,
+    "sql_train_agent_name": 20,
+    "sql_train_region": 20,
+    "sql_train_core_release": 16,
+    "sql_train_revision_fee": 20,
+    "sql_train_active_limit": 20,
+    "sql_train_nest_blank": 16,
+    "sql_train_core_default": 16,
+    "sql_train_delta": 20,
+    "sql_train_lag_delta": 20,
+    "sql_train_pulse_prior": 16,
+    "sql_train_core_calendar": 16,
+    "sql_train_serial": 20,
+    "sql_train_guard": 20,
+    "sql_train_pulse_interval": 16,
+    "sql_train_mix": 20,
+    "sql_train_credit": 20,
+    "sql_train_pulse_tiles": 16
+  },
+  "val_rows": 80,
+  "val_by_source": {
+    "train_sql_v1.jsonl": {
+      "rows": 80,
+      "target_tokens_est": 4251.5
+    },
+    "train_sql_v2_extra.jsonl": {
+      "rows": 0,
+      "target_tokens_est": 0.0
+    }
+  },
+  "val_by_family": {
+    "sql_train_debit": 20,
+    "sql_train_first_high": 20,
+    "sql_train_compound": 20,
+    "sql_train_percent": 20
+  }
+}

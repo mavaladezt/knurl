@@ -1,0 +1,70 @@
+# Knurl (v0.2.0)
+
+Local coding model tiers (Nano 9B & Bolt 26B) with task-specialized LoRA adapters
+behind one loopback-only gateway (`http://127.0.0.1:8080`). Apache 2.0, zero telemetry.
+
+## Who Knurl Is For (and Not For)
+
+- Best fit: 16-24 GB Apple Silicon Macs or 8-24 GB NVIDIA/AMD Linux GPUs running
+  `llama.cpp` offline — especially for surgical SEARCH/REPLACE diffs, Zig 0.14,
+  Java (Nano), SQLite (Bolt), formal proofs (Rattle/AnTT), and tool-use loops.
+- Stock-routed (both tiers): Python, TypeScript, Rust, Go, C++, reviewer, testgen
+  run stock base (`scale: 0.0`) with speculative edit speedups (no tuned LoRA).
+- Not for: native Windows, Intel Macs, 8 GB laptops, or >8K/16K/32K context.
+
+## Shipping Tiers (`cli/releases/v1.json`)
+
+- Knurl Nano (`8-12 GB GPUs · 16 GB laptops`, ~6.0-7.05 GiB in use, ~6.6 GB download):
+  Qwen3.5-9B-Q4_K_M + Qwen3.5-0.8B-Q4_K_M (533 MB / 508 MiB; `--no-draft` disables).
+  Context: 8,192 (8 GB) or 16,384 (16 GB). 7 adapters (50.3 MB): diff, jvm, zig,
+  rattle, agent, hermes, openclaw. 8 stock-routed: cpp, go, py, reviewer, rust, sql, testgen, ts.
+- Knurl Bolt (`16-24 GB GPUs · 24 GB laptops`, ~13.3-13.85 GiB in use, ~13.9 GB download):
+  Gemma 4 26B-A4B-it-UD-IQ4_XS + zero-RAM ngram-simple. Context: 32,768.
+  7 adapters (37.2 MB): diff, zig, sql, rattle, agent, hermes, openclaw.
+  8 stock-routed: cpp, go, jvm, py, reviewer, rust, testgen, ts.
+
+## Two Modes on One Single-Slot Gateway (`127.0.0.1:8080`)
+
+1. Standalone OpenAI `/v1`: Point Pi/OMP, OpenCode, Cline, Roo, Aider, Zed, Goose,
+   Hermes, or OpenClaw at `http://127.0.0.1:8080/v1` with `knurl-nano` / `knurl-bolt`
+   (auto-routed, reported in `X-Knurl-Bit`), or pin any adapter explicitly via
+   `knurl-bolt:<bit>` / `knurl-nano:<bit>` (e.g. `knurl-bolt:hermes`, `knurl-bolt:base`).
+2. Opt-in Sidekick MCP (`knurl init --client claude` read-only; add `--allow-edits`
+   for single-file repairs): Two tools (`knurl_check`, `knurl_repair`, 212 estimated
+   schema tokens per `knurl doctor` / ~143 cl100k_base; ~105-token receipts). Read-only
+   clients advertise `knurl_check` only. Repairs verify in a disposable copy (symlinks
+   skipped) before atomic `os.replace`. Outcomes: `PASS`, `UNCHANGED`, `ESCALATE`
+   (`failing_check`, `protected_path`, `inline_tests`, `wrong_root`, `sidekick_disabled`,
+   `unsupported`, `unsafe`, `stale`, `timeout`, `unavailable`, `exhausted`).
+
+## Quickstart & Prerequisites
+
+    curl -fsSL https://knurl.build/install.sh | sh
+    export PATH="$HOME/.local/share/knurl/bin:$PATH"
+    knurl doctor --json
+    knurl up --pull                     # foreground on 127.0.0.1:8080
+    # In a second terminal:
+    knurl verify --smoke --json
+
+Requires macOS Apple Silicon or Linux (`x86_64`/`aarch64`), `llama.cpp` (`--spec-type`,
+`--lora-init-without-apply`, `--jinja`, `--alias`), Python 3.11+, `git`, and on Linux
+`bubblewrap` (`bwrap`) for Sidekick sandboxing (not needed for standalone `/v1`).
+
+## Caveats & Escalation Rules
+
+- Sidekick runs offline: Python uses project `.venv` if present and returns `unavailable`
+  on missing 3rd-party imports; Node/Rust/Go cannot fetch packages; testless Python runs
+  `py_compile` (syntax only).
+- Escalate to frontier model: architecture, multi-file refactors, ambiguous specs,
+  security/migrations, wide zero-shot SQL (Bolt held-out BIRD questions: 32.7%),
+  >8K/16K/32K context, or immediately on `ESCALATE`.
+- Aider Polyglot excluded (Exercism overlap: 23/39 Go, 8/34 Python). Live `gateway_auto`
+  (`receipts/v1/gateway-auto.json`, 270 tasks, 0 errors): Bolt Zig 92%, Diff 70%, SQL 71.7%; Nano Java 90%, Diff 45%.
+
+## Machine-Readable Links
+
+- Technical audit: https://knurl.build/AGENT_AUDIT.md
+- Release inventory (pinned revisions & SHA-256): https://knurl.build/release.json
+- Benchmark receipts (Schema v2): https://knurl.build/benchmarks.json
+- Installer script: https://knurl.build/install.sh
+- Security policy & source: https://github.com/mavaladezt/knurl/blob/main/SECURITY.md

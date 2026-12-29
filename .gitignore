@@ -1,0 +1,54 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Heavy build caches & artifacts
+verifier/cargo_cache/
+verifier/ts_cache/
+target/
+data/raw/
+data/train_*.jsonl
+data/sft_*.jsonl
+data/grpo_*.jsonl
+data/*_train.jsonl
+data/*_val.jsonl
+dist/
+models/
+checkpoints/
+data/rlvr_pool_*.jsonl
+*.tar.gz
+*.gguf
+*.safetensors
+*.bin
+*.pt
+
+# Local run outputs (keep curated v1_release JSON reports tracked for reproducibility)
+eval/results/**/*.json
+eval/results/**/*.jsonl
+eval/results/**/*.log
+eval/results/*.json
+eval/results/*.jsonl
+eval/results/*.log
+eval/results/phase*/
+scratch/
+!eval/results/v1_release/
+!eval/results/v1_release/**/
+!eval/results/v1_release/**/*.json
+
+# Private docs & local tooling state
+docs/private/
+data/external/
+data/*sealed*
+*.progress.json
+.wrangler/
+
+# Secrets / local env
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+*.swp

@@ -1,0 +1,107 @@
+{
+  "input_path": "data/train_rust_v2.jsonl",
+  "total_loaded": 3676,
+  "dropped_incomplete": 0,
+  "dropped_family_cap": 1425,
+  "max_per_family": 25,
+  "disjoint_grpo_ratio": 0.5,
+  "sft_train_count": 1030,
+  "grpo_train_count": 1109,
+  "sft_unique_families": 199,
+  "grpo_unique_families": 76,
+  "sft_grpo_family_overlap": 0,
+  "train_count": 2139,
+  "val_count": 112,
+  "val_ratio": 0.05,
+  "seed": 42,
+  "sft_category_counts": {
+    "async_traits": 67,
+    "hard_rust_patterns": 153,
+    "lifetimes": 70,
+    "ownership_borrow": 306,
+    "serde_error_crates": 137,
+    "tokio_async": 155,
+    "type_ergonomics": 142
+  },
+  "grpo_category_counts": {
+    "async_traits": 103,
+    "hard_rust_patterns": 156,
+    "lifetimes": 98,
+    "ownership_borrow": 314,
+    "serde_error_crates": 139,
+    "tokio_async": 168,
+    "type_ergonomics": 131
+  },
+  "train_category_counts": {
+    "async_traits": 170,
+    "hard_rust_patterns": 309,
+    "lifetimes": 168,
+    "ownership_borrow": 620,
+    "serde_error_crates": 276,
+    "tokio_async": 323,
+    "type_ergonomics": 273
+  },
+  "val_category_counts": {
+    "async_traits": 9,
+    "hard_rust_patterns": 16,
+    "lifetimes": 9,
+    "ownership_borrow": 33,
+    "serde_error_crates": 14,
+    "tokio_async": 17,
+    "type_ergonomics": 14
+  },
+  "est_prompt_tokens": {
+    "min": 390,
+    "p50": 678,
+    "p95": 1723,
+    "p99": 2100,
+    "max": 5027
+  },
+  "est_total_sft_tokens": {
+    "min": 510,
+    "p50": 835,
+    "p95": 2534,
+    "p99": 3667,
+    "max": 8354
+  },
+  "leakage_audit": {
+    "checked_eval_files": [
+      "data/eval_rust_v1.jsonl",
+      "data/eval_rust_v2.jsonl"
+    ],
+    "eval_tasks_checked": 165,
+    "id_overlaps": [],
+    "broken_code_overlaps": [],
+    "test_code_overlaps": [],
+    "zero_leakage": true
+  },
+  "outputs": {
+    "sft_train": "data/v2_splits/sft_train.jsonl",
+    "sft_val": "data/v2_splits/sft_val.jsonl",
+    "grpo_train": "data/v2_splits/grpo_train.jsonl",
+    "grpo_val": "data/v2_splits/grpo_val.jsonl"
+  },
+  "colab_bundle": {
+    "bundle_path": "dist/knurl_colab_bundle_v2.tar.gz",
+    "size_mb": 1.58,
+    "files_included": [
+      "configs/models.yaml",
+      "configs/rust_rewards.yaml",
+      "verifier/__init__.py",
+      "verifier/rust_sandbox.py",
+      "verifier/parallel.py",
+      "verifier/warm_cache.py",
+      "training/__init__.py",
+      "training/prepare_sft_data.py",
+      "training/grpo_reward.py",
+      "training/export_gguf_mlx.py",
+      "data/train_rust_v1_audit.json",
+      "verifier/cargo_cache/Cargo.lock",
+      "data/eval_rust_v2.jsonl",
+      "data/sft_train.jsonl",
+      "data/sft_val.jsonl",
+      "data/grpo_train.jsonl",
+      "data/grpo_val.jsonl"
+    ]
+  }
+}

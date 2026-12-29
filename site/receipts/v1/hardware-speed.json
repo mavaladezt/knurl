@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "hardware-speed",
+  "platforms": {
+    "m5": {
+      "label": "Apple M5",
+      "memory_note": "Speeds measured live on a 24 GB Apple M5; memory footprints recorded on a dedicated 24 GB Apple M4 (0 MB swap).",
+      "nano": {
+        "memory_gib": "6.79-7.05",
+        "base_tok_s": 21,
+        "new_code_tok_s": "27-32",
+        "full_edit_tok_s": "85-94",
+        "headline_lift": "21 → 94 tok/s"
+      },
+      "bolt": {
+        "memory_gib": "13.40-13.85",
+        "base_tok_s": 33,
+        "new_code_tok_s": "32",
+        "full_edit_tok_s": "109-110",
+        "headline_lift": "33 → 110 tok/s"
+      }
+    },
+    "m4": {
+      "label": "Apple M4",
+      "memory_note": "24 GB Apple M4, 0 MB swap.",
+      "nano": {
+        "memory_gib": "6.79-7.05",
+        "base_tok_s": 17,
+        "new_code_tok_s": "22-27",
+        "full_edit_tok_s": "67-72",
+        "headline_lift": "17 → 72 tok/s"
+      },
+      "bolt": {
+        "memory_gib": "13.40-13.85",
+        "base_tok_s": 27,
+        "new_code_tok_s": "26-27",
+        "full_edit_tok_s": "77-80",
+        "headline_lift": "27 → 80 tok/s"
+      }
+    },
+    "rtx5070ti": {
+      "label": "NVIDIA RTX 5070 Ti",
+      "memory_note": "16 GB GDDR7 VRAM, CUDA 12.8.",
+      "nano": {
+        "memory_gib": "5.96",
+        "base_tok_s": null,
+        "new_code_tok_s": "76-84",
+        "full_edit_tok_s": "317-331",
+        "headline_lift": "Up to 331 tok/s"
+      },
+      "bolt": {
+        "memory_gib": "13.31",
+        "base_tok_s": 132,
+        "new_code_tok_s": "131-133",
+        "full_edit_tok_s": "421-440",
+        "headline_lift": "132 → 440 tok/s"
+      }
+    },
+    "rx6900xt": {
+      "label": "AMD RX 6900 XT",
+      "memory_note": "16 GB GDDR6 VRAM, Ubuntu ROCm HIP.",
+      "nano": {
+        "memory_gib": "6.08",
+        "base_tok_s": 65,
+        "new_code_tok_s": "48-58",
+        "full_edit_tok_s": "200-201",
+        "headline_lift": "65 → 201 tok/s"
+      },
+      "bolt": {
+        "memory_gib": "13.42",
+        "base_tok_s": 72,
+        "new_code_tok_s": "73",
+        "full_edit_tok_s": "235-238",
+        "headline_lift": "72 → 238 tok/s"
+      }
+    }
+  }
+}

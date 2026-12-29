@@ -1,0 +1,63 @@
+{
+  "bundle_path": "dist/knurl_rust_v3_r2_bundle.tar.gz",
+  "bundle_size_bytes": 745234,
+  "train_rows": 1600,
+  "val_rows": 160,
+  "train_breakdown": {
+    "replay": 640,
+    "r2_synthesis": 480,
+    "r2_semantic_repair": 288,
+    "r2_ownership_behavior": 192
+  },
+  "val_breakdown": {
+    "r2_synthesis": 80,
+    "r2_semantic_repair": 48,
+    "r2_ownership_behavior": 32
+  },
+  "replay_category_allocation": {
+    "async": 15,
+    "async_traits": 13,
+    "contracts": 13,
+    "cross_file_async_tokio": 27,
+    "cross_file_errors_serde": 12,
+    "cross_file_generics": 12,
+    "cross_file_lifetimes": 20,
+    "cross_file_ownership": 19,
+    "cross_file_traits": 14,
+    "hard_rust_patterns": 79,
+    "lifetime": 29,
+    "lifetimes": 19,
+    "multiturn_async_traits": 10,
+    "multiturn_hard_rust_patterns": 17,
+    "multiturn_ownership_borrow": 17,
+    "multiturn_serde_error_crates": 11,
+    "multiturn_tokio_async": 16,
+    "ownership": 21,
+    "ownership_borrow": 81,
+    "serde_error_crates": 61,
+    "tokio_async": 76,
+    "traits": 23,
+    "type_ergonomics": 35
+  },
+  "clean_room_families": {
+    "train_families": 120,
+    "val_families": 20,
+    "shared_families": 0
+  },
+  "all_families_disjoint": true,
+  "new_system_prompt_variants": 6,
+  "static_exclusion_overlap": 0,
+  "max_row_chars": {
+    "train": 11894,
+    "val": 5094,
+    "limit": 12000
+  },
+  "remote_verification": {
+    "solutions_compiled_and_passed": 1120,
+    "solutions_expected": 1120,
+    "semantic_buggy_compiled_and_failed_tests": 336,
+    "semantic_buggy_expected": 336,
+    "ownership_broken_failed_compile_with_real_rustc": 224,
+    "ownership_broken_expected": 224
+  }
+}

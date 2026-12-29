@@ -1,0 +1,43 @@
+{
+  "train_rows": 2611,
+  "val_rows": 109,
+  "components": {
+    "rlvr_pool_single": 400,
+    "mined_v2_single": 500,
+    "train_v2_replay": 700,
+    "multiturn_recovery": 400,
+    "multifile_workspace_2x": 720
+  },
+  "category_counts": {
+    "async_traits": 101,
+    "cross_file_async_tokio": 160,
+    "cross_file_errors_serde": 120,
+    "cross_file_generics": 40,
+    "cross_file_lifetimes": 120,
+    "cross_file_ownership": 120,
+    "cross_file_traits": 160,
+    "hard_rust_patterns": 260,
+    "lifetimes": 84,
+    "multiturn_async_traits": 41,
+    "multiturn_hard_rust_patterns": 91,
+    "multiturn_ownership_borrow": 147,
+    "multiturn_serde_error_crates": 49,
+    "multiturn_tokio_async": 72,
+    "ownership_borrow": 511,
+    "serde_error_crates": 206,
+    "tokio_async": 272,
+    "type_ergonomics": 166
+  },
+  "leakage_audit": {
+    "checked_eval_files": [
+      "data/eval_rust_v1.jsonl",
+      "data/eval_rust_v2.jsonl"
+    ],
+    "eval_tasks_checked": 165,
+    "id_overlaps": [],
+    "broken_code_overlaps": [],
+    "test_code_overlaps": [],
+    "zero_leakage": true
+  },
+  "bundle_size_mb": 1.53
+}

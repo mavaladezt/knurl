@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knurl"
+version = "0.2.0"
+description = "Local coding model tiers (Nano 9B & Bolt 26B) with task-specialized adapters and a loopback OpenAI/MCP gateway."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "pyyaml>=6.0.2",
+    "pytest>=8.3.0",
+]
+
+[project.urls]
+Homepage = "https://knurl.build"
+Repository = "https://github.com/mavaladezt/knurl"
+Issues = "https://github.com/mavaladezt/knurl/issues"
+
+[project.scripts]
+knurl = "cli.knurl_fix:main"
+
+[tool.setuptools]
+packages = ["cli", "verifier", "configs"]
+
+[tool.setuptools.package-data]
+cli = ["releases/*.json"]
+configs = ["*.yaml"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

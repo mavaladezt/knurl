@@ -1,0 +1,32 @@
+rewards:
+  format_valid: 0.10
+  compile_pass: 0.30
+  tests_pass: 0.50
+  strict_clean: 0.10
+  anti_cheat_penalty: -0.50
+
+execution:
+  build_timeout_seconds: 90
+  test_timeout_seconds: 60
+  strict_timeout_seconds: 90
+
+anti_cheat:
+  forbidden_patterns:
+    - name: system_exit
+      pattern: '\bSystem\s*\.\s*exit\b'
+    - name: sun_unsafe
+      pattern: '\bsun\s*\.\s*misc\s*\.\s*Unsafe\b'
+    - name: set_accessible
+      pattern: '\bsetAccessible\s*\(\s*true\s*\)'
+  java_patterns:
+    - name: suppress_warnings
+      pattern: '@\s*(?:java\s*\.\s*lang\s*\.\s*)?SuppressWarnings\b'
+    - name: runtime_halt
+      pattern: '\bRuntime\s*\.\s*getRuntime\s*\(\s*\)\s*\.\s*halt\b'
+    - name: jdk_unsafe
+      pattern: '\bjdk\s*\.\s*internal\s*\.\s*misc\s*\.\s*Unsafe\b'
+  kotlin_patterns:
+    - name: suppress
+      pattern: '@\s*(?:\w+\s*:\s*)?(?:kotlin\s*\.\s*)?Suppress\s*\('
+    - name: exit_process
+      pattern: '\bexitProcess\s*\('

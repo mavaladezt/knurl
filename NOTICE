@@ -1,0 +1,20 @@
+Knurl
+Copyright 2026 Knurl Contributors
+
+This product includes software developed under the Apache License, Version 2.0.
+
+Third-Party Evaluation Datasets and Benchmarks
+----------------------------------------------
+This repository includes evaluation task files and generators derived from or
+referencing the following third-party open-source projects:
+
+- Exercism (https://exercism.org/) — exercise definitions and test suites
+  licensed under the MIT License.
+- HumanEval-Rust (https://github.com/nuprl/MultiPL-E / OpenAI HumanEval) —
+  licensed under the MIT License.
+- BIRD Mini-Dev SQL benchmark (https://bird-bench.github.io/) — referenced by
+  `eval/run_bird_minidev.py` (data downloaded separately by the user; not
+  redistributed in this repository).
+- Upstream base and draft GGUF weights (Qwen3.5-9B, Qwen3.5-0.8B, Gemma 4
+  26B-A4B) are downloaded separately from Hugging Face under their upstream
+  Apache-2.0 licenses and are not redistributed in this repository.

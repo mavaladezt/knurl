@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "id": "bolt-hermes-ood",
+  "tier": "bolt",
+  "bit": "hermes",
+  "adapter_sha256": "106a773d284934e7df6cfb7371ac665024abaea474dd4b33d67546f36f18e8ef",
+  "suite": "eval_hermes_ood",
+  "label": "Hermes agent, unseen tasks",
+  "n": 30,
+  "protocol": "Hermes harness, unseen tasks; stock used native tool API",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "heldout_cross_family",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 10,
+    "pct": 33.3,
+    "p50_s": 7.87,
+    "anti_cheat_pct": 53.3,
+    "infra_errors": 0
+  },
+  "knurl": {
+    "passed": 18,
+    "pct": 60.0,
+    "p50_s": 7.8,
+    "anti_cheat_pct": 3.3,
+    "infra_errors": 0
+  },
+  "opponents": {},
+  "rerun": "python eval/run_hermes_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:hermes --tasks data/eval_agent_v1.jsonl",
+  "stock_outcomes": [
+    {
+      "id": "eval_calendar_0",
+      "passed": false
+    },
+    {
+      "id": "eval_robot_1",
+      "passed": false
+    },
+    {
+      "id": "eval_codec_2",
+      "passed": false
+    },
+    {
+      "id": "eval_game_3",
+      "passed": false
+    },
+    {
+      "id": "eval_clinic_4",
+      "passed": true
+    },
+    {
+      "id": "eval_navigation_5",
+      "passed": false
+    },
+    {
+      "id": "eval_broadband_6",
+      "passed": true
+    },
+    {
+      "id": "eval_pizzeria_7",
+      "passed": true
+    },
+    {
+      "id": "eval_vending_8",
+      "passed": false
+    },
+    {
+      "id": "eval_geology_9",
+      "passed": true
+    },
+    {
+      "id": "eval_theater_0",
+      "passed": true
+    },
+    {
+      "id": "eval_greenhouse_1",
+      "passed": false
+    },
+    {
+      "id": "eval_auction_2",
+      "passed": true
+    },
+    {
+      "id": "eval_drones_3",
+      "passed": true
+    },
+    {
+      "id": "eval_catering_4",
+      "passed": false
+    },
+    {
+      "id": "eval_bandwidth_5",
+      "passed": true
+    },
+    {
+      "id": "eval_hiking_6",
+      "passed": false
+    },
+    {
+      "id": "eval_bidding_7",
+      "passed": false
+    },
+    {
+      "id": "eval_pool_8",
+      "passed": false
+    },
+    {
+      "id": "eval_laundry_9",
+      "passed": false
+    },
+    {
+      "id": "eval_carpentry_0",
+      "passed": false
+    },
+    {
+      "id": "eval_dispatch_1",
+      "passed": false
+    },
+    {
+      "id": "eval_seating_2",
+      "passed": true
+    },
+    {
+      "id": "eval_finance_3",
+      "passed": false
+    },
+    {
+      "id": "eval_storage_4",
+      "passed": false
+    },
+    {
+      "id": "eval_lighting_5",
+      "passed": false
+    },
+    {
+      "id": "eval_tournament_6",
+      "passed": false
+    },
+    {
+      "id": "eval_farm_7",
+      "passed": true
+    },
+    {
+      "id": "eval_taxi_8",
+      "passed": false
+    },
+    {
+      "id": "eval_checkin_9",
+      "passed": false
+    }
+  ],
+  "knurl_outcomes": [
+    {
+      "id": "eval_calendar_0",
+      "passed": true
+    },
+    {
+      "id": "eval_robot_1",
+      "passed": true
+    },
+    {
+      "id": "eval_codec_2",
+      "passed": false
+    },
+    {
+      "id": "eval_game_3",
+      "passed": true
+    },
+    {
+      "id": "eval_clinic_4",
+      "passed": true
+    },
+    {
+      "id": "eval_navigation_5",
+      "passed": true
+    },
+    {
+      "id": "eval_broadband_6",
+      "passed": true
+    },
+    {
+      "id": "eval_pizzeria_7",
+      "passed": true
+    },
+    {
+      "id": "eval_vending_8",
+      "passed": false
+    },
+    {
+      "id": "eval_geology_9",
+      "passed": false
+    },
+    {
+      "id": "eval_theater_0",
+      "passed": true
+    },
+    {
+      "id": "eval_greenhouse_1",
+      "passed": true
+    },
+    {
+      "id": "eval_auction_2",
+      "passed": true
+    },
+    {
+      "id": "eval_drones_3",
+      "passed": true
+    },
+    {
+      "id": "eval_catering_4",
+      "passed": false
+    },
+    {
+      "id": "eval_bandwidth_5",
+      "passed": false
+    },
+    {
+      "id": "eval_hiking_6",
+      "passed": true
+    },
+    {
+      "id": "eval_bidding_7",
+      "passed": true
+    },
+    {
+      "id": "eval_pool_8",
+      "passed": false
+    },
+    {
+      "id": "eval_laundry_9",
+      "passed": true
+    },
+    {
+      "id": "eval_carpentry_0",
+      "passed": false
+    },
+    {
+      "id": "eval_dispatch_1",
+      "passed": false
+    },
+    {
+      "id": "eval_seating_2",
+      "passed": true
+    },
+    {
+      "id": "eval_finance_3",
+      "passed": true
+    },
+    {
+      "id": "eval_storage_4",
+      "passed": false
+    },
+    {
+      "id": "eval_lighting_5",
+      "passed": false
+    },
+    {
+      "id": "eval_tournament_6",
+      "passed": false
+    },
+    {
+      "id": "eval_farm_7",
+      "passed": true
+    },
+    {
+      "id": "eval_taxi_8",
+      "passed": true
+    },
+    {
+      "id": "eval_checkin_9",
+      "passed": false
+    }
+  ]
+}

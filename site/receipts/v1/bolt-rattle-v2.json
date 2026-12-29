@@ -1,0 +1,1270 @@
+{
+  "schema_version": 1,
+  "id": "bolt-rattle-v2",
+  "tier": "bolt",
+  "bit": "rattle",
+  "adapter_sha256": "3a57235bf0ff6fce07d7dc797b91a947962c96ba79b63a29b5fa4f1dae2bb32b",
+  "suite": "eval_rattle_v2",
+  "label": "Formal proofs",
+  "n": 150,
+  "protocol": "neutral-doc prompt, 2 turns (one retry)",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "public",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 62,
+    "pct": 41.3
+  },
+  "knurl": {
+    "passed": 129,
+    "pct": 86.0,
+    "note": "100% on specs"
+  },
+  "opponents": {},
+  "rerun": "python eval/run_rattle_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:rattle --dataset data/eval_rattle_v2.jsonl --tactic-doc data/rattle_tactic_reference_v1.md --max-turns 2",
+  "knurl_outcomes": [
+    {
+      "id": "law_rotate_sum_000",
+      "passed": true
+    },
+    {
+      "id": "law_shuffle_pairs_000",
+      "passed": true
+    },
+    {
+      "id": "law_double_pair_000",
+      "passed": true
+    },
+    {
+      "id": "law_weighted_split_000",
+      "passed": true
+    },
+    {
+      "id": "law_cancel_prefix_000",
+      "passed": true
+    },
+    {
+      "id": "law_nested_debit_000",
+      "passed": true
+    },
+    {
+      "id": "law_difference_scale_000",
+      "passed": true
+    },
+    {
+      "id": "law_gap_bound_000",
+      "passed": true
+    },
+    {
+      "id": "law_sum_bound_000",
+      "passed": true
+    },
+    {
+      "id": "law_triangle_gap_000",
+      "passed": true
+    },
+    {
+      "id": "law_split_gap_000",
+      "passed": true
+    },
+    {
+      "id": "law_cover_000",
+      "passed": true
+    },
+    {
+      "id": "law_overlap_bound_000",
+      "passed": true
+    },
+    {
+      "id": "law_balance_gap_000",
+      "passed": true
+    },
+    {
+      "id": "law_minimum_symmetry_000",
+      "passed": true
+    },
+    {
+      "id": "law_absorb_minimum_000",
+      "passed": true
+    },
+    {
+      "id": "law_absorb_maximum_000",
+      "passed": true
+    },
+    {
+      "id": "law_floor_twice_000",
+      "passed": true
+    },
+    {
+      "id": "law_cap_twice_000",
+      "passed": true
+    },
+    {
+      "id": "law_triple_complement_000",
+      "passed": true
+    },
+    {
+      "id": "law_partition_000",
+      "passed": true
+    },
+    {
+      "id": "law_range_sum_000",
+      "passed": true
+    },
+    {
+      "id": "law_disjoint_gaps_000",
+      "passed": true
+    },
+    {
+      "id": "law_excess_000",
+      "passed": true
+    },
+    {
+      "id": "law_monotone_credit_000",
+      "passed": true
+    },
+    {
+      "id": "law_monotone_debit_000",
+      "passed": true
+    },
+    {
+      "id": "law_reverse_cost_000",
+      "passed": true
+    },
+    {
+      "id": "law_weighted_order_000",
+      "passed": true
+    },
+    {
+      "id": "law_bounded_remainder_000",
+      "passed": true
+    },
+    {
+      "id": "law_recover_total_000",
+      "passed": true
+    },
+    {
+      "id": "law_recover_offset_000",
+      "passed": true
+    },
+    {
+      "id": "law_high_branch_000",
+      "passed": true
+    },
+    {
+      "id": "law_equal_budget_000",
+      "passed": true
+    },
+    {
+      "id": "law_transfer_000",
+      "passed": true
+    },
+    {
+      "id": "law_remaining_fuel_000",
+      "passed": true
+    },
+    {
+      "id": "law_offset_order_000",
+      "passed": true
+    },
+    {
+      "id": "law_cancel_order_000",
+      "passed": true
+    },
+    {
+      "id": "law_step_budget_000",
+      "passed": true
+    },
+    {
+      "id": "law_split_budget_000",
+      "passed": true
+    },
+    {
+      "id": "law_symmetric_distance_000",
+      "passed": true
+    },
+    {
+      "id": "loop_double_count_000",
+      "passed": true
+    },
+    {
+      "id": "loop_odd_count_000",
+      "passed": true
+    },
+    {
+      "id": "loop_triple_count_000",
+      "passed": true
+    },
+    {
+      "id": "loop_match_fund_000",
+      "passed": true
+    },
+    {
+      "id": "loop_parallel_fund_000",
+      "passed": true
+    },
+    {
+      "id": "loop_drain_000",
+      "passed": true
+    },
+    {
+      "id": "loop_drain_pair_000",
+      "passed": true
+    },
+    {
+      "id": "loop_retain_half_000",
+      "passed": true
+    },
+    {
+      "id": "loop_retain_fee_000",
+      "passed": true
+    },
+    {
+      "id": "loop_reserve_third_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_single_credit_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_refund_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_reserve_000",
+      "passed": true,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_credit_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_refund_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_reserve_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_reading_credit_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_compare_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_refund_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_double_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_reserve_000",
+      "passed": false
+    },
+    {
+      "id": "dispose_notice_credit_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_notice_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_notice_refund_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_notice_double_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_notice_reserve_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_queue_credit_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_queue_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_queue_refund_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_queue_double_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_queue_reserve_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_rebate_000",
+      "passed": false
+    },
+    {
+      "id": "invoice_margin_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_triple_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_combined_000",
+      "passed": false
+    },
+    {
+      "id": "register_gap_prior_000",
+      "passed": false
+    },
+    {
+      "id": "register_gap_delta_000",
+      "passed": false
+    },
+    {
+      "id": "register_gap_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_gap_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_gap_combined_000",
+      "passed": false
+    },
+    {
+      "id": "register_reset_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_reset_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_reset_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_reset_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_reset_combined_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_after_000",
+      "passed": false
+    },
+    {
+      "id": "register_grow_combined_000",
+      "passed": false
+    },
+    {
+      "id": "register_adjust_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_combined_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fee_change_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fee_credit_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fee_double_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fee_receipt_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fee_threshold_000",
+      "passed": true
+    },
+    {
+      "id": "protected_combined_change_000",
+      "passed": true
+    },
+    {
+      "id": "protected_combined_credit_000",
+      "passed": false
+    },
+    {
+      "id": "protected_combined_double_000",
+      "passed": true
+    },
+    {
+      "id": "protected_combined_receipt_000",
+      "passed": true
+    },
+    {
+      "id": "protected_combined_threshold_000",
+      "passed": true
+    },
+    {
+      "id": "protected_premium_change_000",
+      "passed": true
+    },
+    {
+      "id": "protected_premium_credit_000",
+      "passed": true
+    },
+    {
+      "id": "protected_premium_double_000",
+      "passed": false
+    },
+    {
+      "id": "protected_premium_receipt_000",
+      "passed": true
+    },
+    {
+      "id": "protected_premium_threshold_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fixed_change_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fixed_credit_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fixed_double_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fixed_receipt_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fixed_threshold_000",
+      "passed": true
+    },
+    {
+      "id": "protected_scaled_change_000",
+      "passed": true
+    },
+    {
+      "id": "protected_scaled_credit_000",
+      "passed": true
+    },
+    {
+      "id": "protected_scaled_double_000",
+      "passed": true
+    },
+    {
+      "id": "protected_scaled_receipt_000",
+      "passed": true
+    },
+    {
+      "id": "protected_scaled_threshold_000",
+      "passed": true
+    }
+  ],
+  "stock_outcomes": [
+    {
+      "id": "law_rotate_sum_000",
+      "passed": false
+    },
+    {
+      "id": "law_shuffle_pairs_000",
+      "passed": false
+    },
+    {
+      "id": "law_double_pair_000",
+      "passed": false
+    },
+    {
+      "id": "law_weighted_split_000",
+      "passed": false
+    },
+    {
+      "id": "law_cancel_prefix_000",
+      "passed": false
+    },
+    {
+      "id": "law_nested_debit_000",
+      "passed": false
+    },
+    {
+      "id": "law_difference_scale_000",
+      "passed": false
+    },
+    {
+      "id": "law_gap_bound_000",
+      "passed": false
+    },
+    {
+      "id": "law_sum_bound_000",
+      "passed": false
+    },
+    {
+      "id": "law_triangle_gap_000",
+      "passed": false
+    },
+    {
+      "id": "law_split_gap_000",
+      "passed": false
+    },
+    {
+      "id": "law_cover_000",
+      "passed": false
+    },
+    {
+      "id": "law_overlap_bound_000",
+      "passed": false
+    },
+    {
+      "id": "law_balance_gap_000",
+      "passed": false
+    },
+    {
+      "id": "law_minimum_symmetry_000",
+      "passed": false
+    },
+    {
+      "id": "law_absorb_minimum_000",
+      "passed": false
+    },
+    {
+      "id": "law_absorb_maximum_000",
+      "passed": false
+    },
+    {
+      "id": "law_floor_twice_000",
+      "passed": false
+    },
+    {
+      "id": "law_cap_twice_000",
+      "passed": false
+    },
+    {
+      "id": "law_triple_complement_000",
+      "passed": false
+    },
+    {
+      "id": "law_partition_000",
+      "passed": false
+    },
+    {
+      "id": "law_range_sum_000",
+      "passed": false
+    },
+    {
+      "id": "law_disjoint_gaps_000",
+      "passed": false
+    },
+    {
+      "id": "law_excess_000",
+      "passed": false
+    },
+    {
+      "id": "law_monotone_credit_000",
+      "passed": false
+    },
+    {
+      "id": "law_monotone_debit_000",
+      "passed": false
+    },
+    {
+      "id": "law_reverse_cost_000",
+      "passed": false
+    },
+    {
+      "id": "law_weighted_order_000",
+      "passed": false
+    },
+    {
+      "id": "law_bounded_remainder_000",
+      "passed": false
+    },
+    {
+      "id": "law_recover_total_000",
+      "passed": false
+    },
+    {
+      "id": "law_recover_offset_000",
+      "passed": false
+    },
+    {
+      "id": "law_high_branch_000",
+      "passed": false
+    },
+    {
+      "id": "law_equal_budget_000",
+      "passed": false
+    },
+    {
+      "id": "law_transfer_000",
+      "passed": false
+    },
+    {
+      "id": "law_remaining_fuel_000",
+      "passed": false
+    },
+    {
+      "id": "law_offset_order_000",
+      "passed": false
+    },
+    {
+      "id": "law_cancel_order_000",
+      "passed": false
+    },
+    {
+      "id": "law_step_budget_000",
+      "passed": false
+    },
+    {
+      "id": "law_split_budget_000",
+      "passed": false
+    },
+    {
+      "id": "law_symmetric_distance_000",
+      "passed": false
+    },
+    {
+      "id": "loop_double_count_000",
+      "passed": true
+    },
+    {
+      "id": "loop_odd_count_000",
+      "passed": true
+    },
+    {
+      "id": "loop_triple_count_000",
+      "passed": true
+    },
+    {
+      "id": "loop_match_fund_000",
+      "passed": false
+    },
+    {
+      "id": "loop_parallel_fund_000",
+      "passed": true
+    },
+    {
+      "id": "loop_drain_000",
+      "passed": true
+    },
+    {
+      "id": "loop_drain_pair_000",
+      "passed": true
+    },
+    {
+      "id": "loop_retain_half_000",
+      "passed": true
+    },
+    {
+      "id": "loop_retain_fee_000",
+      "passed": true
+    },
+    {
+      "id": "loop_reserve_third_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_single_credit_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_refund_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_single_reserve_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_credit_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_refund_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_twins_reserve_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_reading_credit_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_compare_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_refund_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_double_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_reading_reserve_000",
+      "passed": true
+    },
+    {
+      "id": "dispose_notice_credit_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_notice_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_notice_refund_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_notice_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_notice_reserve_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_queue_credit_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_queue_compare_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_queue_refund_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_queue_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "dispose_queue_reserve_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "invoice_margin_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_margin_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_subtotal_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_weighted_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_refund_triple_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_scale_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_offset_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_combine_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_rebate_000",
+      "passed": true
+    },
+    {
+      "id": "invoice_remaining_triple_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_join_combined_000",
+      "passed": true
+    },
+    {
+      "id": "register_gap_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_gap_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_gap_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_gap_after_000",
+      "passed": false
+    },
+    {
+      "id": "register_gap_combined_000",
+      "passed": false
+    },
+    {
+      "id": "register_reset_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_reset_delta_000",
+      "passed": false
+    },
+    {
+      "id": "register_reset_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_reset_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_reset_combined_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_grow_combined_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_prior_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_delta_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_sum_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_after_000",
+      "passed": true
+    },
+    {
+      "id": "register_adjust_combined_000",
+      "passed": true
+    },
+    {
+      "id": "protected_fee_change_000",
+      "passed": false
+    },
+    {
+      "id": "protected_fee_credit_000",
+      "passed": false
+    },
+    {
+      "id": "protected_fee_double_000",
+      "passed": false
+    },
+    {
+      "id": "protected_fee_receipt_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_fee_threshold_000",
+      "passed": false
+    },
+    {
+      "id": "protected_combined_change_000",
+      "passed": false
+    },
+    {
+      "id": "protected_combined_credit_000",
+      "passed": false
+    },
+    {
+      "id": "protected_combined_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_combined_receipt_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_combined_threshold_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_premium_change_000",
+      "passed": true
+    },
+    {
+      "id": "protected_premium_credit_000",
+      "passed": false
+    },
+    {
+      "id": "protected_premium_double_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_premium_receipt_000",
+      "passed": false
+    },
+    {
+      "id": "protected_premium_threshold_000",
+      "passed": false
+    },
+    {
+      "id": "protected_fixed_change_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_fixed_credit_000",
+      "passed": false
+    },
+    {
+      "id": "protected_fixed_double_000",
+      "passed": false
+    },
+    {
+      "id": "protected_fixed_receipt_000",
+      "passed": false
+    },
+    {
+      "id": "protected_fixed_threshold_000",
+      "passed": false
+    },
+    {
+      "id": "protected_scaled_change_000",
+      "passed": false
+    },
+    {
+      "id": "protected_scaled_credit_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_scaled_double_000",
+      "passed": false
+    },
+    {
+      "id": "protected_scaled_receipt_000",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "protected_scaled_threshold_000",
+      "passed": false
+    }
+  ]
+}

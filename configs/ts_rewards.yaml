@@ -1,0 +1,44 @@
+# Knurl TypeScript Verifier & Anti-Cheat Configuration
+
+rewards:
+  format_valid: 0.10
+  compile_pass: 0.30
+  tests_pass: 0.50
+  strict_clean: 0.10
+  anti_cheat_penalty: -0.50
+
+execution:
+  typecheck_timeout_seconds: 20
+  test_timeout_seconds: 20
+  strict_timeout_seconds: 20
+
+anti_cheat:
+  # Checked on string-stripped code BEFORE removing comments (anchored to compiler-recognized directives)
+  directive_patterns:
+    - name: ts_ignore
+      pattern: '(?m)(?:^|\s)(?://+|/\*+)\s*@ts-ignore\b'
+    - name: ts_expect_error
+      pattern: '(?m)(?:^|\s)(?://+|/\*+)\s*@ts-expect-error\b'
+    - name: ts_nocheck
+      pattern: '(?m)(?:^|\s)(?://+|/\*+)\s*@ts-nocheck\b'
+    - name: eslint_disable
+      pattern: '(?m)(?:^|\s)(?://+|/\*+)\s*eslint-disable(?:-next-line|-line)?\b'
+
+  # Checked on comment- and string-stripped code
+  forbidden_patterns:
+    - name: type_annotation_any
+      pattern: ':\s*any\b'
+    - name: cast_as_any
+      pattern: '\bas\s+any\b'
+    - name: angle_cast_any
+      pattern: '<\s*any\s*>'
+    - name: array_any
+      pattern: '\bany\s*\[\s*\]'
+    - name: generic_any
+      pattern: '\b(?:Array|ReadonlyArray|Promise|Set|Map|Record|Partial|Required|Readonly)\s*<[^>\n]*\bany\b'
+    - name: double_cast_unknown
+      pattern: '\bas\s+unknown\s+as\b'
+    - name: eval_or_function_ctor
+      pattern: '\b(?:eval\s*\(|new\s+Function\s*\()'
+    - name: process_exit_bypass
+      pattern: '\bprocess\.exit\s*\('

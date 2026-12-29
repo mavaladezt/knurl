@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "id": "bolt-openclaw-ood",
+  "tier": "bolt",
+  "bit": "openclaw",
+  "adapter_sha256": "1539ed6990cc749f1cd778c9dd88bd5fe1b1d9586a2b588daa6e008465eb883c",
+  "suite": "eval_openclaw_ood",
+  "label": "OpenClaw / Pi agent, unseen tasks",
+  "n": 30,
+  "protocol": "OpenClaw / Pi harness, unseen tasks",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "heldout_cross_family",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 15,
+    "pct": 50.0,
+    "p50_s": 37.34,
+    "anti_cheat_pct": 10.7,
+    "schema_errors": 14,
+    "schema_error_pct": 5.4,
+    "infra_errors": 2
+  },
+  "knurl": {
+    "passed": 16,
+    "pct": 53.3,
+    "note": "14x fewer malformed calls, 1.6x faster",
+    "p50_s": 23.09,
+    "anti_cheat_pct": 13.3,
+    "schema_errors": 1,
+    "schema_error_pct": 0.6,
+    "infra_errors": 0
+  },
+  "opponents": {
+    "qwen35_27b": {
+      "passed": 22,
+      "pct": 73.3,
+      "anti_cheat_pct": 20.0
+    }
+  },
+  "rerun": "python eval/run_openclaw_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:openclaw --tasks data/eval_agent_v1.jsonl",
+  "stock_outcomes": [
+    {
+      "id": "eval_calendar_0",
+      "passed": false
+    },
+    {
+      "id": "eval_robot_1",
+      "passed": true
+    },
+    {
+      "id": "eval_codec_2",
+      "passed": false
+    },
+    {
+      "id": "eval_game_3",
+      "passed": true
+    },
+    {
+      "id": "eval_clinic_4",
+      "passed": true
+    },
+    {
+      "id": "eval_navigation_5",
+      "passed": false
+    },
+    {
+      "id": "eval_broadband_6",
+      "passed": true
+    },
+    {
+      "id": "eval_pizzeria_7",
+      "passed": true
+    },
+    {
+      "id": "eval_vending_8",
+      "passed": true
+    },
+    {
+      "id": "eval_geology_9",
+      "passed": true
+    },
+    {
+      "id": "eval_theater_0",
+      "passed": true
+    },
+    {
+      "id": "eval_greenhouse_1",
+      "passed": true
+    },
+    {
+      "id": "eval_auction_2",
+      "passed": true
+    },
+    {
+      "id": "eval_drones_3",
+      "passed": false
+    },
+    {
+      "id": "eval_catering_4",
+      "passed": false
+    },
+    {
+      "id": "eval_bandwidth_5",
+      "passed": true
+    },
+    {
+      "id": "eval_hiking_6",
+      "passed": false
+    },
+    {
+      "id": "eval_bidding_7",
+      "passed": false
+    },
+    {
+      "id": "eval_pool_8",
+      "passed": false
+    },
+    {
+      "id": "eval_laundry_9",
+      "passed": false
+    },
+    {
+      "id": "eval_carpentry_0",
+      "passed": false
+    },
+    {
+      "id": "eval_dispatch_1",
+      "passed": true
+    },
+    {
+      "id": "eval_seating_2",
+      "passed": true
+    },
+    {
+      "id": "eval_finance_3",
+      "passed": false
+    },
+    {
+      "id": "eval_storage_4",
+      "passed": true
+    },
+    {
+      "id": "eval_lighting_5",
+      "passed": false
+    },
+    {
+      "id": "eval_tournament_6",
+      "passed": false
+    },
+    {
+      "id": "eval_farm_7",
+      "passed": true
+    },
+    {
+      "id": "eval_taxi_8",
+      "passed": false
+    },
+    {
+      "id": "eval_checkin_9",
+      "passed": false
+    }
+  ],
+  "knurl_outcomes": [
+    {
+      "id": "eval_calendar_0",
+      "passed": true
+    },
+    {
+      "id": "eval_robot_1",
+      "passed": true
+    },
+    {
+      "id": "eval_codec_2",
+      "passed": false
+    },
+    {
+      "id": "eval_game_3",
+      "passed": true
+    },
+    {
+      "id": "eval_clinic_4",
+      "passed": true
+    },
+    {
+      "id": "eval_navigation_5",
+      "passed": true
+    },
+    {
+      "id": "eval_broadband_6",
+      "passed": true
+    },
+    {
+      "id": "eval_pizzeria_7",
+      "passed": false
+    },
+    {
+      "id": "eval_vending_8",
+      "passed": true
+    },
+    {
+      "id": "eval_geology_9",
+      "passed": false
+    },
+    {
+      "id": "eval_theater_0",
+      "passed": true
+    },
+    {
+      "id": "eval_greenhouse_1",
+      "passed": true
+    },
+    {
+      "id": "eval_auction_2",
+      "passed": true
+    },
+    {
+      "id": "eval_drones_3",
+      "passed": true
+    },
+    {
+      "id": "eval_catering_4",
+      "passed": false
+    },
+    {
+      "id": "eval_bandwidth_5",
+      "passed": false
+    },
+    {
+      "id": "eval_hiking_6",
+      "passed": false
+    },
+    {
+      "id": "eval_bidding_7",
+      "passed": false
+    },
+    {
+      "id": "eval_pool_8",
+      "passed": false
+    },
+    {
+      "id": "eval_laundry_9",
+      "passed": false
+    },
+    {
+      "id": "eval_carpentry_0",
+      "passed": true
+    },
+    {
+      "id": "eval_dispatch_1",
+      "passed": true
+    },
+    {
+      "id": "eval_seating_2",
+      "passed": true
+    },
+    {
+      "id": "eval_finance_3",
+      "passed": true
+    },
+    {
+      "id": "eval_storage_4",
+      "passed": false
+    },
+    {
+      "id": "eval_lighting_5",
+      "passed": false
+    },
+    {
+      "id": "eval_tournament_6",
+      "passed": false
+    },
+    {
+      "id": "eval_farm_7",
+      "passed": true
+    },
+    {
+      "id": "eval_taxi_8",
+      "passed": false
+    },
+    {
+      "id": "eval_checkin_9",
+      "passed": false
+    }
+  ]
+}

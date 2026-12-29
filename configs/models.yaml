@@ -1,0 +1,123 @@
+# Knurl — Model Registry, Endpoints & Prompt Templates
+
+endpoints:
+  ubuntu_llama_server:
+    base_url: "http://127.0.0.1:8080/v1"
+    api_key: "local"
+    timeout_seconds: 120
+    notes: "llama.cpp server running on local GPU host (e.g. RX 6900 XT 16GB)"
+
+  mac_mlx:
+    base_url: "http://127.0.0.1:8080/v1"
+    api_key: "local"
+    timeout_seconds: 120
+    notes: "mlx_lm.server running on Apple Silicon Mac (M4 24GB)"
+
+  mac_ollama:
+    base_url: "http://127.0.0.1:11434/v1"
+    api_key: "ollama"
+    timeout_seconds: 120
+    notes: "Ollama OpenAI-compatible endpoint"
+
+models:
+  phase1:
+    qwen3-8b:
+      hf_repo: "Qwen/Qwen3-8B"
+      license: "Apache-2.0"
+      gguf_quant: "Q4_K_M"
+      mlx_bits: 4
+      vram_est_gb: 5.5
+      default_temperature: 0.0
+      max_tokens: 2048
+      disable_thinking: true
+
+    qwen3-14b:
+      hf_repo: "Qwen/Qwen3-14B"
+      license: "Apache-2.0"
+      gguf_quant: "Q4_K_M"
+      mlx_bits: 4
+      vram_est_gb: 9.0
+      default_temperature: 0.0
+      max_tokens: 2048
+      disable_thinking: true
+
+    qwen2.5-coder-7b:
+      hf_repo: "Qwen/Qwen2.5-Coder-7B-Instruct"
+      license: "Apache-2.0"
+      role: "phase1_primary_student"
+      gguf_quant: "Q4_K_M"
+      mlx_bits: 4
+      vram_est_gb: 5.0
+      default_temperature: 0.0
+      max_tokens: 2048
+
+    qwen2.5-coder-14b:
+      hf_repo: "Qwen/Qwen2.5-Coder-14B-Instruct"
+      license: "Apache-2.0"
+      role: "phase1b_secondary_student"
+      gguf_quant: "Q4_K_M"
+      mlx_bits: 4
+      vram_est_gb: 9.0
+      default_temperature: 0.0
+      max_tokens: 2048
+
+    gemma-4-e4b:
+      hf_repo: "google/gemma-4-E4B"
+      license: "Apache-2.0"
+      gguf_quant: "Q4_K_M"
+      mlx_bits: 4
+      vram_est_gb: 5.0
+      default_temperature: 0.0
+      max_tokens: 2048
+
+  phase2:
+    devstral-small-2-24b:
+      hf_repo: "mistralai/Devstral-Small-2-24B-Instruct-2512"
+      license: "Apache-2.0"
+      gguf_quant: "IQ4_XS"
+      vram_est_gb: 14.5
+      local_model_file: "Devstral-Small-2-24B-Instruct-2512-IQ4_XS.gguf"
+
+    qwen3-coder-30b-a3b:
+      hf_repo: "Qwen/Qwen3-Coder-30B-A3B-Instruct"
+      license: "Apache-2.0"
+      gguf_quant: "Q4_K_M"
+      vram_est_gb: 18.0
+      local_model_file: "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf"
+
+    gemma-4-26b-a4b:
+      hf_repo: "google/gemma-4-26B-A4B"
+      license: "Apache-2.0"
+      gguf_quant: "UD-Q4_K_XL"
+      vram_est_gb: 15.5
+      local_model_file: "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf"
+
+prompts:
+  rust_repair:
+    system: |
+      You are an expert Rust compiler and borrow-checker repair specialist.
+      Given a broken Rust module (`src/lib.rs`), its `Cargo.toml`, and the exact `rustc`/`cargo check` error output, produce a minimal, idiomatic fix.
+
+      Strict rules:
+      1. Preserve all public function signatures, types, and intended behavior unless the compiler error is strictly on the signature itself (e.g., missing lifetime annotations or trait bounds required by the tests).
+      2. Do NOT use `unsafe`, `todo!()`, `unimplemented!()`, `#[allow(...)]`, or `#[expect(...)]`.
+      3. Do NOT include any `#[cfg(test)]` module in your output — the original test suite is locked and attached automatically during verification.
+      4. Output ONLY the complete, fixed `src/lib.rs` inside a single fenced ```rust ... ``` code block, with no surrounding commentary.
+
+    user_template: |
+      ### Cargo.toml
+      ```toml
+      {cargo_toml}
+      ```
+
+      ### Broken `src/lib.rs`
+      ```rust
+      {broken_code}
+      ```
+
+      ### `cargo check` Error Output
+      ```text
+      {compiler_error}
+      ```
+
+      Return ONLY the fixed `src/lib.rs` inside a single ```rust code block.

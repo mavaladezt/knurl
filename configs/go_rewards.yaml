@@ -1,0 +1,34 @@
+# Knurl Go Verifier & Anti-Cheat Configuration
+
+rewards:
+  format_valid: 0.10
+  compile_pass: 0.30
+  tests_pass: 0.50
+  vet_clean: 0.10
+  anti_cheat_penalty: -0.50
+
+execution:
+  build_timeout_seconds: 25
+  test_timeout_seconds: 30
+  vet_timeout_seconds: 25
+
+anti_cheat:
+  # Checked on string-stripped code BEFORE removing comments (Go compiler directives live in //go: comments)
+  directive_patterns:
+    - name: go_linkname
+      pattern: '(?m)^//go:linkname\b'
+    - name: go_noescape
+      pattern: '(?m)^//go:noescape\b'
+    - name: nolint_directive
+      pattern: '(?m)(?:^|\s)//\s*nolint\b'
+
+  # Checked on comment- and string-stripped code
+  forbidden_patterns:
+    - name: unsafe_pkg
+      pattern: '\bunsafe\.'
+    - name: os_exit
+      pattern: '\bos\.Exit\s*\('
+    - name: syscall_exit
+      pattern: '\bsyscall\.Exit\s*\('
+    - name: todo_panic
+      pattern: '\bpanic\s*\(\s*\)'

@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "id": "bolt-sql-v1",
+  "tier": "bolt",
+  "bit": "sql",
+  "adapter_sha256": "1a209bc1023f1c2c1f5de387e4684c7d946514e520c41c4d64da60b8906ebac1",
+  "suite": "eval_sql_v1",
+  "label": "SQLite",
+  "n": 60,
+  "protocol": "pass@1, SQLite execution match",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "public",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 38,
+    "pct": 63.3
+  },
+  "knurl": {
+    "passed": 49,
+    "pct": 81.7
+  },
+  "opponents": {
+    "qwen35_27b": {
+      "passed": 36,
+      "pct": 60.0
+    }
+  },
+  "rerun": "python eval/run_sql_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:sql --dataset data/eval_sql_v1.jsonl",
+  "knurl_outcomes": [
+    {
+      "id": "sql_eval_reach",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_fares",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_longest",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_multiplicity",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_itineraries",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_budget",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_via",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_terminals",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_layers",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_spend",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_places",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_podium",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_running",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_prev",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_next",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_smooth",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_finish",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_peer_sum",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_remaining",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_first_gap",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_absent",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_paid",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_balance",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_unknown",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_repeat",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_distinct_cost",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_open_sum",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_floor_bill",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_paid_only",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_missing_bill",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_city",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_tail_item",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_packing",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_contents",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_sorted_items",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_eta",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_month_end",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_ordinal",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_iso_week",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_missing_city",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_stock",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_peak",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_low",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_reserve",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_double",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_mean",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_limit_stock",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_distance",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_scale",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_remainder",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_owner_fk",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_positive",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_bounded",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_unique_tag",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_pair",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_tag_length",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_lookup",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_folded",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_range_scan",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_partial",
+      "passed": true
+    }
+  ],
+  "stock_outcomes": [
+    {
+      "id": "sql_eval_reach",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_fares",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_longest",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_multiplicity",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_itineraries",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_budget",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_via",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_terminals",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_layers",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_spend",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_places",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_podium",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_running",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_prev",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_next",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_smooth",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_finish",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_peer_sum",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_remaining",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_first_gap",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_absent",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_paid",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_balance",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_unknown",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_repeat",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_distinct_cost",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_open_sum",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_floor_bill",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_paid_only",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_missing_bill",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_city",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_tail_item",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_packing",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_contents",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_sorted_items",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_eta",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_month_end",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_ordinal",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_iso_week",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_missing_city",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_stock",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_peak",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_low",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_reserve",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_double",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_mean",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_limit_stock",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_distance",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_scale",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_remainder",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_owner_fk",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_positive",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_bounded",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_unique_tag",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_pair",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_tag_length",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_lookup",
+      "passed": true
+    },
+    {
+      "id": "sql_eval_folded",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_range_scan",
+      "passed": false
+    },
+    {
+      "id": "sql_eval_partial",
+      "passed": true
+    }
+  ]
+}

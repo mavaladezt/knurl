@@ -1,0 +1,20 @@
+{
+  "seed": 20261225,
+  "train_rows": 1080,
+  "val_rows": 90,
+  "eval_tasks": 40,
+  "train_families": 36,
+  "val_families": 9,
+  "eval_families": 9,
+  "profile_counts_train": {
+    "openclaw": 616,
+    "pi_full": 158,
+    "pi": 306
+  },
+  "train_family_max": [
+    "tumble_agg",
+    30
+  ],
+  "max_chat_chars_train": 7152,
+  "bundle": "dist/knurl_openclaw_v1_bundle.tar.gz"
+}

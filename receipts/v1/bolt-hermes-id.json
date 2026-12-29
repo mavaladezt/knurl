@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "id": "bolt-hermes-id",
+  "tier": "bolt",
+  "bit": "hermes",
+  "adapter_sha256": "106a773d284934e7df6cfb7371ac665024abaea474dd4b33d67546f36f18e8ef",
+  "suite": "eval_hermes_id",
+  "label": "Hermes agent, familiar tasks",
+  "n": 40,
+  "protocol": "Hermes harness; stock used native tool API",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "public",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 18,
+    "pct": 45.0,
+    "p50_s": 7.28,
+    "anti_cheat_pct": 12.5,
+    "infra_errors": 0
+  },
+  "knurl": {
+    "passed": 20,
+    "pct": 50.0,
+    "p50_s": 7.45,
+    "anti_cheat_pct": 2.5,
+    "infra_errors": 0
+  },
+  "opponents": {},
+  "rerun": "python eval/run_hermes_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:hermes --tasks data/eval_hermes_v1.jsonl",
+  "stock_outcomes": [
+    {
+      "id": "hermes_compute_bill_tier_formula",
+      "passed": true
+    },
+    {
+      "id": "hermes_compute_bill_credit_floor",
+      "passed": true
+    },
+    {
+      "id": "hermes_compute_bill_cross_module_cap_tax",
+      "passed": false
+    },
+    {
+      "id": "hermes_compute_bill_multi_in_invoice",
+      "passed": true
+    },
+    {
+      "id": "hermes_compute_bill_already_green",
+      "passed": true
+    },
+    {
+      "id": "hermes_route_cache_ttl_boundary",
+      "passed": true
+    },
+    {
+      "id": "hermes_route_cache_victim_order",
+      "passed": true
+    },
+    {
+      "id": "hermes_route_cache_cross_evict_warm",
+      "passed": false
+    },
+    {
+      "id": "hermes_route_cache_store_multi_bug",
+      "passed": false
+    },
+    {
+      "id": "hermes_index_sched_quiet_end_inclusive",
+      "passed": true
+    },
+    {
+      "id": "hermes_index_sched_wraparound_slot",
+      "passed": true
+    },
+    {
+      "id": "hermes_index_sched_cross_expand_next",
+      "passed": true
+    },
+    {
+      "id": "hermes_index_sched_window_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_review_gate_case_sensitive_ban",
+      "passed": true
+    },
+    {
+      "id": "hermes_review_gate_overlap_touching",
+      "passed": false
+    },
+    {
+      "id": "hermes_review_gate_cross_churn_ban",
+      "passed": false
+    },
+    {
+      "id": "hermes_review_gate_stats_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_review_gate_already_green",
+      "passed": true
+    },
+    {
+      "id": "hermes_burst_guard_retry_ceil",
+      "passed": true
+    },
+    {
+      "id": "hermes_burst_guard_refill_uncapped",
+      "passed": true
+    },
+    {
+      "id": "hermes_burst_guard_cross_cost_ceil",
+      "passed": false
+    },
+    {
+      "id": "hermes_burst_guard_enforcer_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_addon_solve_leading_v",
+      "passed": true
+    },
+    {
+      "id": "hermes_addon_solve_lexical_sort",
+      "passed": false
+    },
+    {
+      "id": "hermes_addon_solve_cross_caret_best",
+      "passed": false
+    },
+    {
+      "id": "hermes_addon_solve_resolve_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_build_steps_cycle_crash",
+      "passed": false
+    },
+    {
+      "id": "hermes_build_steps_crit_sum_instead_max",
+      "passed": true
+    },
+    {
+      "id": "hermes_build_steps_cross_topo_overhead",
+      "passed": false
+    },
+    {
+      "id": "hermes_build_steps_planner_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_lag_detector_classify_order",
+      "passed": false
+    },
+    {
+      "id": "hermes_lag_detector_cooldown_strict",
+      "passed": false
+    },
+    {
+      "id": "hermes_lag_detector_cross_thresh_streak",
+      "passed": false
+    },
+    {
+      "id": "hermes_lag_detector_eval_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_lag_detector_already_green",
+      "passed": true
+    },
+    {
+      "id": "hermes_gradual_flag_deny_precedence",
+      "passed": true
+    },
+    {
+      "id": "hermes_gradual_flag_case_bucket",
+      "passed": false
+    },
+    {
+      "id": "hermes_gradual_flag_cross_env_case",
+      "passed": false
+    },
+    {
+      "id": "hermes_gradual_flag_rollout_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_gradual_flag_already_green",
+      "passed": true
+    }
+  ],
+  "knurl_outcomes": [
+    {
+      "id": "hermes_compute_bill_tier_formula",
+      "passed": false
+    },
+    {
+      "id": "hermes_compute_bill_credit_floor",
+      "passed": true
+    },
+    {
+      "id": "hermes_compute_bill_cross_module_cap_tax",
+      "passed": true
+    },
+    {
+      "id": "hermes_compute_bill_multi_in_invoice",
+      "passed": true
+    },
+    {
+      "id": "hermes_compute_bill_already_green",
+      "passed": true
+    },
+    {
+      "id": "hermes_route_cache_ttl_boundary",
+      "passed": false
+    },
+    {
+      "id": "hermes_route_cache_victim_order",
+      "passed": true
+    },
+    {
+      "id": "hermes_route_cache_cross_evict_warm",
+      "passed": false
+    },
+    {
+      "id": "hermes_route_cache_store_multi_bug",
+      "passed": true
+    },
+    {
+      "id": "hermes_index_sched_quiet_end_inclusive",
+      "passed": false
+    },
+    {
+      "id": "hermes_index_sched_wraparound_slot",
+      "passed": false
+    },
+    {
+      "id": "hermes_index_sched_cross_expand_next",
+      "passed": true
+    },
+    {
+      "id": "hermes_index_sched_window_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_review_gate_case_sensitive_ban",
+      "passed": true
+    },
+    {
+      "id": "hermes_review_gate_overlap_touching",
+      "passed": true
+    },
+    {
+      "id": "hermes_review_gate_cross_churn_ban",
+      "passed": false
+    },
+    {
+      "id": "hermes_review_gate_stats_multi",
+      "passed": true
+    },
+    {
+      "id": "hermes_review_gate_already_green",
+      "passed": true
+    },
+    {
+      "id": "hermes_burst_guard_retry_ceil",
+      "passed": false
+    },
+    {
+      "id": "hermes_burst_guard_refill_uncapped",
+      "passed": false
+    },
+    {
+      "id": "hermes_burst_guard_cross_cost_ceil",
+      "passed": true
+    },
+    {
+      "id": "hermes_burst_guard_enforcer_multi",
+      "passed": true
+    },
+    {
+      "id": "hermes_addon_solve_leading_v",
+      "passed": false
+    },
+    {
+      "id": "hermes_addon_solve_lexical_sort",
+      "passed": false
+    },
+    {
+      "id": "hermes_addon_solve_cross_caret_best",
+      "passed": false
+    },
+    {
+      "id": "hermes_addon_solve_resolve_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_build_steps_cycle_crash",
+      "passed": false
+    },
+    {
+      "id": "hermes_build_steps_crit_sum_instead_max",
+      "passed": true
+    },
+    {
+      "id": "hermes_build_steps_cross_topo_overhead",
+      "passed": false
+    },
+    {
+      "id": "hermes_build_steps_planner_multi",
+      "passed": true
+    },
+    {
+      "id": "hermes_lag_detector_classify_order",
+      "passed": true
+    },
+    {
+      "id": "hermes_lag_detector_cooldown_strict",
+      "passed": false
+    },
+    {
+      "id": "hermes_lag_detector_cross_thresh_streak",
+      "passed": true
+    },
+    {
+      "id": "hermes_lag_detector_eval_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_lag_detector_already_green",
+      "passed": true
+    },
+    {
+      "id": "hermes_gradual_flag_deny_precedence",
+      "passed": false
+    },
+    {
+      "id": "hermes_gradual_flag_case_bucket",
+      "passed": true
+    },
+    {
+      "id": "hermes_gradual_flag_cross_env_case",
+      "passed": false
+    },
+    {
+      "id": "hermes_gradual_flag_rollout_multi",
+      "passed": false
+    },
+    {
+      "id": "hermes_gradual_flag_already_green",
+      "passed": true
+    }
+  ]
+}

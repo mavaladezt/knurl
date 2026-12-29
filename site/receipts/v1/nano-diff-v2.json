@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "id": "nano-diff-v2",
+  "tier": "nano",
+  "bit": "diff",
+  "adapter_sha256": "8545adc05f38342b27081744b9cac9f13ce9b0eb2d5e393b4ff88cd9af9d766b",
+  "suite": "diff_v2",
+  "label": "Surgical edits",
+  "n": 60,
+  "protocol": "pass@1, strict SEARCH/REPLACE patch apply",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "public",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 2,
+    "pct": 3.3
+  },
+  "knurl": {
+    "passed": 28,
+    "pct": 46.7,
+    "note": "100% of edits apply"
+  },
+  "opponents": {
+    "gemma_4_e4b": {
+      "passed": 0,
+      "pct": 0.0
+    },
+    "qwen25_coder_14b": {
+      "passed": 0,
+      "pct": 0.0
+    }
+  },
+  "rerun": "python eval/run_diff_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:diff --dataset data/eval_diff_v2.jsonl",
+  "knurl_outcomes": [
+    {
+      "id": "rust-ring-0",
+      "passed": false
+    },
+    {
+      "id": "rust-variance-0",
+      "passed": true
+    },
+    {
+      "id": "cpp-allocation-0",
+      "passed": true
+    },
+    {
+      "id": "typescript-drift-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-billing-0",
+      "passed": false
+    },
+    {
+      "id": "python-variance-0",
+      "passed": true
+    },
+    {
+      "id": "python-checksum-0",
+      "passed": true
+    },
+    {
+      "id": "rust-checksum-0",
+      "passed": true
+    },
+    {
+      "id": "rust-latency-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-billing-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-codec-0",
+      "passed": true
+    },
+    {
+      "id": "typescript-ring-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-latency-0",
+      "passed": true
+    },
+    {
+      "id": "python-risk-0",
+      "passed": true
+    },
+    {
+      "id": "python-latency-0",
+      "passed": true
+    },
+    {
+      "id": "cpp-risk-0",
+      "passed": false
+    },
+    {
+      "id": "rust-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-variance-0",
+      "passed": true
+    },
+    {
+      "id": "python-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-padding-0",
+      "passed": false
+    },
+    {
+      "id": "python-drift-0",
+      "passed": true
+    },
+    {
+      "id": "cpp-checksum-0",
+      "passed": true
+    },
+    {
+      "id": "go-variance-0",
+      "passed": true
+    },
+    {
+      "id": "typescript-sensor-0",
+      "passed": true
+    },
+    {
+      "id": "cpp-variance-0",
+      "passed": true
+    },
+    {
+      "id": "python-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-sensor-0",
+      "passed": false
+    },
+    {
+      "id": "python-padding-0",
+      "passed": false
+    },
+    {
+      "id": "go-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "rust-billing-0",
+      "passed": false
+    },
+    {
+      "id": "rust-padding-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-ring-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-padding-0",
+      "passed": false
+    },
+    {
+      "id": "rust-risk-0",
+      "passed": true
+    },
+    {
+      "id": "go-drift-0",
+      "passed": true
+    },
+    {
+      "id": "python-ring-0",
+      "passed": true
+    },
+    {
+      "id": "go-sensor-0",
+      "passed": false
+    },
+    {
+      "id": "go-latency-0",
+      "passed": true
+    },
+    {
+      "id": "rust-allocation-0",
+      "passed": true
+    },
+    {
+      "id": "rust-drift-0",
+      "passed": true
+    },
+    {
+      "id": "typescript-risk-0",
+      "passed": true
+    },
+    {
+      "id": "go-checksum-0",
+      "passed": false
+    },
+    {
+      "id": "go-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "go-padding-0",
+      "passed": false
+    },
+    {
+      "id": "go-ring-0",
+      "passed": false
+    },
+    {
+      "id": "python-codec-0",
+      "passed": true
+    },
+    {
+      "id": "cpp-latency-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "rust-sensor-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-codec-0",
+      "passed": true
+    },
+    {
+      "id": "typescript-checksum-0",
+      "passed": true
+    },
+    {
+      "id": "rust-codec-0",
+      "passed": true
+    },
+    {
+      "id": "cpp-drift-0",
+      "passed": false
+    },
+    {
+      "id": "python-billing-0",
+      "passed": false
+    },
+    {
+      "id": "go-billing-0",
+      "passed": false
+    },
+    {
+      "id": "go-risk-0",
+      "passed": true
+    },
+    {
+      "id": "typescript-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "go-codec-0",
+      "passed": true
+    },
+    {
+      "id": "python-sensor-0",
+      "passed": false
+    }
+  ],
+  "stock_outcomes": [
+    {
+      "id": "rust-ring-0",
+      "passed": false
+    },
+    {
+      "id": "rust-variance-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-drift-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-billing-0",
+      "passed": false
+    },
+    {
+      "id": "python-variance-0",
+      "passed": false
+    },
+    {
+      "id": "python-checksum-0",
+      "passed": false
+    },
+    {
+      "id": "rust-checksum-0",
+      "passed": false
+    },
+    {
+      "id": "rust-latency-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-billing-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-codec-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-ring-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-latency-0",
+      "passed": false
+    },
+    {
+      "id": "python-risk-0",
+      "passed": false
+    },
+    {
+      "id": "python-latency-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-risk-0",
+      "passed": false
+    },
+    {
+      "id": "rust-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-variance-0",
+      "passed": false
+    },
+    {
+      "id": "python-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-padding-0",
+      "passed": false
+    },
+    {
+      "id": "python-drift-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-checksum-0",
+      "passed": false
+    },
+    {
+      "id": "go-variance-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-sensor-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-variance-0",
+      "passed": true
+    },
+    {
+      "id": "python-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-sensor-0",
+      "passed": false
+    },
+    {
+      "id": "python-padding-0",
+      "passed": false
+    },
+    {
+      "id": "go-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "rust-billing-0",
+      "passed": false
+    },
+    {
+      "id": "rust-padding-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-ring-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-padding-0",
+      "passed": false
+    },
+    {
+      "id": "rust-risk-0",
+      "passed": false
+    },
+    {
+      "id": "go-drift-0",
+      "passed": false
+    },
+    {
+      "id": "python-ring-0",
+      "passed": false
+    },
+    {
+      "id": "go-sensor-0",
+      "passed": false
+    },
+    {
+      "id": "go-latency-0",
+      "passed": false
+    },
+    {
+      "id": "rust-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "rust-drift-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-risk-0",
+      "passed": true
+    },
+    {
+      "id": "go-checksum-0",
+      "passed": false
+    },
+    {
+      "id": "go-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "go-padding-0",
+      "passed": false
+    },
+    {
+      "id": "go-ring-0",
+      "passed": false
+    },
+    {
+      "id": "python-codec-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-latency-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-allocation-0",
+      "passed": false
+    },
+    {
+      "id": "rust-sensor-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-codec-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-checksum-0",
+      "passed": false
+    },
+    {
+      "id": "rust-codec-0",
+      "passed": false
+    },
+    {
+      "id": "cpp-drift-0",
+      "passed": false
+    },
+    {
+      "id": "python-billing-0",
+      "passed": false
+    },
+    {
+      "id": "go-billing-0",
+      "passed": false
+    },
+    {
+      "id": "go-risk-0",
+      "passed": false
+    },
+    {
+      "id": "typescript-alignment-0",
+      "passed": false
+    },
+    {
+      "id": "go-codec-0",
+      "passed": false
+    },
+    {
+      "id": "python-sensor-0",
+      "passed": false
+    }
+  ]
+}

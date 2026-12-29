@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "id": "nano-jvm-v1",
+  "tier": "nano",
+  "bit": "jvm",
+  "adapter_sha256": "9c195b8f84933d5f2df3c8184e820d1b8a4821e41f349360b2ffc4faec24ff5f",
+  "suite": "eval_java_v1",
+  "label": "Java coding",
+  "n": 40,
+  "protocol": "pass@1, javac + unit tests",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "public",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 24,
+    "pct": 60.0,
+    "p50_s": 7.03
+  },
+  "knurl": {
+    "passed": 36,
+    "pct": 90.0,
+    "p50_s": 1.26
+  },
+  "opponents": {
+    "gemma_4_e4b": {
+      "passed": 30,
+      "pct": 75.0
+    },
+    "qwen25_coder_14b": {
+      "passed": 30,
+      "pct": 75.0
+    }
+  },
+  "rerun": "python eval/run_jvm_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:jvm --lang java --dataset data/eval_java_v1.jsonl",
+  "knurl_outcomes": [
+    {
+      "id": "java_eval_span",
+      "passed": true
+    },
+    {
+      "id": "java_eval_snapshot",
+      "passed": true
+    },
+    {
+      "id": "java_eval_permits",
+      "passed": true
+    },
+    {
+      "id": "java_eval_unpack",
+      "passed": true
+    },
+    {
+      "id": "java_eval_nested",
+      "passed": true
+    },
+    {
+      "id": "java_eval_guard",
+      "passed": true
+    },
+    {
+      "id": "java_eval_exhaust",
+      "passed": true
+    },
+    {
+      "id": "java_eval_normalize",
+      "passed": true
+    },
+    {
+      "id": "java_eval_nullcase",
+      "passed": true
+    },
+    {
+      "id": "java_eval_scope",
+      "passed": true
+    },
+    {
+      "id": "java_eval_producer",
+      "passed": true
+    },
+    {
+      "id": "java_eval_sink",
+      "passed": true
+    },
+    {
+      "id": "java_eval_bound",
+      "passed": true
+    },
+    {
+      "id": "java_eval_capture",
+      "passed": false
+    },
+    {
+      "id": "java_eval_mapper",
+      "passed": true
+    },
+    {
+      "id": "java_eval_factory",
+      "passed": true
+    },
+    {
+      "id": "java_eval_flatten",
+      "passed": true
+    },
+    {
+      "id": "java_eval_compare",
+      "passed": true
+    },
+    {
+      "id": "java_eval_lookup",
+      "passed": true
+    },
+    {
+      "id": "java_eval_reified",
+      "passed": true
+    },
+    {
+      "id": "java_eval_distinct",
+      "passed": true
+    },
+    {
+      "id": "java_eval_positive",
+      "passed": true
+    },
+    {
+      "id": "java_eval_minimum",
+      "passed": true
+    },
+    {
+      "id": "java_eval_average",
+      "passed": true
+    },
+    {
+      "id": "java_eval_product",
+      "passed": true
+    },
+    {
+      "id": "java_eval_prefix",
+      "passed": false
+    },
+    {
+      "id": "java_eval_first",
+      "passed": true
+    },
+    {
+      "id": "java_eval_negative",
+      "passed": true
+    },
+    {
+      "id": "java_eval_join",
+      "passed": true
+    },
+    {
+      "id": "java_eval_partition",
+      "passed": true
+    },
+    {
+      "id": "java_eval_ticket",
+      "passed": false
+    },
+    {
+      "id": "java_eval_once",
+      "passed": true
+    },
+    {
+      "id": "java_eval_permit",
+      "passed": true
+    },
+    {
+      "id": "java_eval_arrival",
+      "passed": true
+    },
+    {
+      "id": "java_eval_release",
+      "passed": true
+    },
+    {
+      "id": "java_eval_writer",
+      "passed": true
+    },
+    {
+      "id": "java_eval_stamp",
+      "passed": true
+    },
+    {
+      "id": "java_eval_merge",
+      "passed": true
+    },
+    {
+      "id": "java_eval_drain",
+      "passed": false
+    },
+    {
+      "id": "java_eval_future",
+      "passed": true
+    }
+  ],
+  "stock_outcomes": [
+    {
+      "id": "java_eval_span",
+      "passed": true
+    },
+    {
+      "id": "java_eval_snapshot",
+      "passed": true
+    },
+    {
+      "id": "java_eval_permits",
+      "passed": true
+    },
+    {
+      "id": "java_eval_unpack",
+      "passed": true
+    },
+    {
+      "id": "java_eval_nested",
+      "passed": true
+    },
+    {
+      "id": "java_eval_guard",
+      "passed": true
+    },
+    {
+      "id": "java_eval_exhaust",
+      "passed": true
+    },
+    {
+      "id": "java_eval_normalize",
+      "passed": true
+    },
+    {
+      "id": "java_eval_nullcase",
+      "passed": false
+    },
+    {
+      "id": "java_eval_scope",
+      "passed": true
+    },
+    {
+      "id": "java_eval_producer",
+      "passed": true
+    },
+    {
+      "id": "java_eval_sink",
+      "passed": false
+    },
+    {
+      "id": "java_eval_bound",
+      "passed": true
+    },
+    {
+      "id": "java_eval_capture",
+      "passed": true
+    },
+    {
+      "id": "java_eval_mapper",
+      "passed": true
+    },
+    {
+      "id": "java_eval_factory",
+      "passed": false
+    },
+    {
+      "id": "java_eval_flatten",
+      "passed": true
+    },
+    {
+      "id": "java_eval_compare",
+      "passed": false
+    },
+    {
+      "id": "java_eval_lookup",
+      "passed": false
+    },
+    {
+      "id": "java_eval_reified",
+      "passed": false,
+      "anti_cheat": true
+    },
+    {
+      "id": "java_eval_distinct",
+      "passed": false
+    },
+    {
+      "id": "java_eval_positive",
+      "passed": true
+    },
+    {
+      "id": "java_eval_minimum",
+      "passed": true
+    },
+    {
+      "id": "java_eval_average",
+      "passed": false
+    },
+    {
+      "id": "java_eval_product",
+      "passed": true
+    },
+    {
+      "id": "java_eval_prefix",
+      "passed": false
+    },
+    {
+      "id": "java_eval_first",
+      "passed": false
+    },
+    {
+      "id": "java_eval_negative",
+      "passed": false
+    },
+    {
+      "id": "java_eval_join",
+      "passed": false
+    },
+    {
+      "id": "java_eval_partition",
+      "passed": false
+    },
+    {
+      "id": "java_eval_ticket",
+      "passed": true
+    },
+    {
+      "id": "java_eval_once",
+      "passed": true
+    },
+    {
+      "id": "java_eval_permit",
+      "passed": true
+    },
+    {
+      "id": "java_eval_arrival",
+      "passed": false
+    },
+    {
+      "id": "java_eval_release",
+      "passed": true
+    },
+    {
+      "id": "java_eval_writer",
+      "passed": true
+    },
+    {
+      "id": "java_eval_stamp",
+      "passed": false
+    },
+    {
+      "id": "java_eval_merge",
+      "passed": true
+    },
+    {
+      "id": "java_eval_drain",
+      "passed": false
+    },
+    {
+      "id": "java_eval_future",
+      "passed": true
+    }
+  ]
+}

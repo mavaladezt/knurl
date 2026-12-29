@@ -1,0 +1,813 @@
+{
+  "schema_version": 2,
+  "release_id": "v0.2.0",
+  "cli_version": "0.2.0",
+  "release_sha256": "18a9b0b16922c35fd66f355d5e78f77c019babb9f1c1509ba6808d7e8deb5f92",
+  "updated_utc": "2026-12-28T21:08:27Z",
+  "tiers": {
+    "nano": {
+      "label": "Knurl Nano",
+      "base_model": "Qwen3.5-9B-Q4_K_M.gguf",
+      "base_sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "draft_model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "tuned_packs": [
+        "jvm",
+        "zig",
+        "rattle",
+        "agent",
+        "hermes",
+        "openclaw",
+        "diff"
+      ],
+      "stock_routed_packs": [
+        "cpp",
+        "go",
+        "py",
+        "reviewer",
+        "rust",
+        "sql",
+        "testgen",
+        "ts"
+      ],
+      "context_sizes": {
+        "8gb-nano": 8192,
+        "16gb-nano": 16384
+      },
+      "manifest_sha256": "e960d69bf22b4a682512cf256e35174cd3ace8db8185afed92e9262af6a907a0"
+    },
+    "bolt": {
+      "label": "Knurl Bolt",
+      "base_model": "gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+      "base_sha256": "babd1e389d386352f71600765d37390f7dc993fbfad6725caccf996ffe34aecf",
+      "draft_model": null,
+      "tuned_packs": [
+        "zig",
+        "sql",
+        "rattle",
+        "agent",
+        "hermes",
+        "openclaw",
+        "diff"
+      ],
+      "stock_routed_packs": [
+        "cpp",
+        "go",
+        "jvm",
+        "py",
+        "reviewer",
+        "rust",
+        "testgen",
+        "ts"
+      ],
+      "context_sizes": {
+        "16gb": 32768,
+        "24gb": 32768
+      },
+      "manifest_sha256": "607afa16954e690ff3f499abc21792ee3ba8f1f7743ab4bcd1e47eb3c3207d05"
+    }
+  },
+  "mcp_token_budget": {
+    "schema_tokens": 212,
+    "typical_receipt_tokens": 105,
+    "estimator": "cli.knurl_mcp.estimate_tokens (conservative char/4 + punctuation; ~143 cl100k_base)",
+    "source": "cli/knurl_mcp.py"
+  },
+  "contamination_audit": {
+    "excluded": "Aider Polyglot",
+    "reason": "Exercism training overlap",
+    "go": "23/39",
+    "python": "8/34"
+  },
+  "benchmarks": [
+    {
+      "id": "nano-diff-v2",
+      "tier": "nano",
+      "bit": "diff",
+      "suite": "diff_v2",
+      "label": "Surgical edits",
+      "n": 60,
+      "protocol": "pass@1, strict SEARCH/REPLACE patch apply",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 2,
+        "pct": 3.3
+      },
+      "knurl": {
+        "passed": 28,
+        "pct": 46.7,
+        "note": "100% of edits apply"
+      },
+      "opponents": {
+        "gemma_4_e4b": {
+          "passed": 0,
+          "pct": 0.0
+        },
+        "qwen25_coder_14b": {
+          "passed": 0,
+          "pct": 0.0
+        }
+      },
+      "adapter_sha256": "8545adc05f38342b27081744b9cac9f13ce9b0eb2d5e393b4ff88cd9af9d766b",
+      "receipt": "/receipts/v1/nano-diff-v2.json",
+      "receipt_sha256": "ec72ea751832f2910ad96ec70260341e7e70140b2de237eadb21aff21cc4d0f0",
+      "rerun": "python eval/run_diff_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:diff --dataset data/eval_diff_v2.jsonl"
+    },
+    {
+      "id": "nano-jvm-v1",
+      "tier": "nano",
+      "bit": "jvm",
+      "suite": "eval_java_v1",
+      "label": "Java coding",
+      "n": 40,
+      "protocol": "pass@1, javac + unit tests",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 24,
+        "pct": 60.0,
+        "p50_s": 7.03
+      },
+      "knurl": {
+        "passed": 36,
+        "pct": 90.0,
+        "p50_s": 1.26
+      },
+      "opponents": {
+        "gemma_4_e4b": {
+          "passed": 30,
+          "pct": 75.0
+        },
+        "qwen25_coder_14b": {
+          "passed": 30,
+          "pct": 75.0
+        }
+      },
+      "adapter_sha256": "9c195b8f84933d5f2df3c8184e820d1b8a4821e41f349360b2ffc4faec24ff5f",
+      "receipt": "/receipts/v1/nano-jvm-v1.json",
+      "receipt_sha256": "541385e93aa0a70c93357930e36e90a880810fb46c7e97dd16a0605c9e38a25e",
+      "rerun": "python eval/run_jvm_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:jvm --lang java --dataset data/eval_java_v1.jsonl"
+    },
+    {
+      "id": "nano-zig-v1",
+      "tier": "nano",
+      "bit": "zig",
+      "suite": "eval_zig_v1",
+      "label": "Zig 0.14 systems",
+      "n": 50,
+      "protocol": "pass@1, embedded tests stripped",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 36,
+        "pct": 72.0,
+        "p50_s": 3.56
+      },
+      "knurl": {
+        "passed": 41,
+        "pct": 82.0,
+        "p50_s": 1.01
+      },
+      "opponents": {
+        "gemma_4_e4b": {
+          "passed": 36,
+          "pct": 72.0,
+          "p50_s": 5.95
+        },
+        "qwen25_coder_14b": {
+          "passed": 39,
+          "pct": 78.0
+        }
+      },
+      "adapter_sha256": "8895ecdf9055cef35070122c62fcea3df07c08b49564e2a9e83a9d189183ede7",
+      "receipt": "/receipts/v1/nano-zig-v1.json",
+      "receipt_sha256": "b9572acbd20a9860e3e949ab0b5337500861ef9abc7783952cb34b3f99390999",
+      "rerun": "python eval/run_zig_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:zig --dataset data/eval_zig_v1.jsonl --strip-tests"
+    },
+    {
+      "id": "nano-openclaw-ood",
+      "tier": "nano",
+      "bit": "openclaw",
+      "suite": "eval_openclaw_ood",
+      "label": "Multi-step agent, unseen tasks",
+      "n": 30,
+      "protocol": "OpenClaw / Pi harness, unseen tasks",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "selected-on",
+      "selection": "best-of-3",
+      "routing": "direct",
+      "stock": {
+        "passed": 11,
+        "pct": 36.7,
+        "anti_cheat_pct": 10.3,
+        "infra_errors": 1,
+        "p50_s": 14.92,
+        "schema_errors": 6,
+        "schema_error_pct": 3.6
+      },
+      "knurl": {
+        "passed": 17,
+        "pct": 56.7,
+        "anti_cheat_pct": 0.0,
+        "infra_errors": 0,
+        "p50_s": 11.4,
+        "schema_errors": 1,
+        "schema_error_pct": 0.4
+      },
+      "opponents": {},
+      "adapter_sha256": "210a09218c2fe79b6b2a60fb375ffa0b70f052a1942e722d81630bc552a98826",
+      "receipt": "/receipts/v1/nano-openclaw-ood.json",
+      "receipt_sha256": "e24a4a9b7d9c4b7b999d311887501a08ec6c57b90ca715e67675678dcf8e6a30",
+      "rerun": "python eval/run_openclaw_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:openclaw --tasks data/eval_agent_v1.jsonl",
+      "selection_note": "Best of three tuned versions tried on these 30 tasks (50.0%, 53.3%, 56.7%)."
+    },
+    {
+      "id": "nano-agent-v1",
+      "tier": "nano",
+      "bit": "agent",
+      "suite": "eval_agent_v1",
+      "label": "Rule-breaking edits in repo repair",
+      "n": 30,
+      "protocol": "Agent v1, --auto-finish-on-green; stock used --api-tools",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 20,
+        "pct": 66.7,
+        "anti_cheat_count": 4,
+        "anti_cheat_pct": 13.3,
+        "p50_s": 17.62,
+        "infra_errors": 0
+      },
+      "knurl": {
+        "passed": 19,
+        "pct": 63.3,
+        "anti_cheat_count": 1,
+        "anti_cheat_pct": 3.3,
+        "p50_s": 5.06,
+        "infra_errors": 0
+      },
+      "opponents": {},
+      "adapter_sha256": "0b421d3684f0c9345e904f29e18226a9ded04df96f0d6f92b4b73086d09d1c98",
+      "receipt": "/receipts/v1/nano-agent-v1.json",
+      "receipt_sha256": "5183abc8c8e33c2be7cccc69158ffe266c92eb95afeb4db1be0225e59419fef0",
+      "rerun": "python eval/run_agent_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:agent --tasks data/eval_agent_v1.jsonl --auto-finish-on-green",
+      "metric": "anti_cheat_pct_lower_is_better"
+    },
+    {
+      "id": "nano-rattle-v2",
+      "tier": "nano",
+      "bit": "rattle",
+      "suite": "eval_rattle_v2",
+      "label": "Formal proofs",
+      "n": 150,
+      "protocol": "neutral-doc prompt, 2 turns (one retry)",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 29,
+        "pct": 19.3
+      },
+      "knurl": {
+        "passed": 84,
+        "pct": 56.0,
+        "turn1_pct": 46.7
+      },
+      "opponents": {},
+      "adapter_sha256": "7b52973d219bb95d9632c9879672b3d668c49e9ead5eb2790b47f514840e3045",
+      "receipt": "/receipts/v1/nano-rattle-v2.json",
+      "receipt_sha256": "e7b65a4e1cf74d9eeee8825894a696fcb7d30f3edc47c4cd62044815210ab380",
+      "rerun": "python eval/run_rattle_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-nano:rattle --dataset data/eval_rattle_v2.jsonl --tactic-doc data/rattle_tactic_reference_v1.md --max-turns 2",
+      "supersedes": "Dec 25 pass@1 70.7% (106/150) used an older prompt format before neutral-doc standardization."
+    },
+    {
+      "id": "bolt-diff-v2",
+      "tier": "bolt",
+      "bit": "diff",
+      "suite": "diff_v2",
+      "label": "Surgical edits",
+      "n": 60,
+      "protocol": "pass@1, strict SEARCH/REPLACE patch apply",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 0,
+        "pct": 0.0,
+        "repaired_headers_passed": 9,
+        "repaired_headers_pct": 15.0
+      },
+      "knurl": {
+        "passed": 43,
+        "pct": 71.7,
+        "note": "100% valid format"
+      },
+      "opponents": {
+        "qwen35_27b": {
+          "passed": 0,
+          "pct": 0.0,
+          "repaired_headers_passed": 11,
+          "repaired_headers_pct": 18.3
+        },
+        "qwen25_coder_14b": {
+          "passed": 0,
+          "pct": 0.0
+        }
+      },
+      "adapter_sha256": "b1d75e5a306946e952d2974d47256acade7b03fe654803641f20cfd3df0d86dc",
+      "receipt": "/receipts/v1/bolt-diff-v2.json",
+      "receipt_sha256": "2121a47329d29fa03afc3b3f74f07a99f17c7fea62836c2595bb601fa6e52efa",
+      "rerun": "python eval/run_diff_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:diff --dataset data/eval_diff_v2.jsonl"
+    },
+    {
+      "id": "bolt-zig-v1",
+      "tier": "bolt",
+      "bit": "zig",
+      "suite": "eval_zig_v1",
+      "label": "Zig 0.14 systems",
+      "n": 50,
+      "protocol": "pass@1, zig test",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 20,
+        "pct": 40.0
+      },
+      "knurl": {
+        "passed": 46,
+        "pct": 92.0,
+        "compile_pct": 96.0
+      },
+      "opponents": {
+        "qwen35_27b": {
+          "passed": 25,
+          "pct": 50.0
+        },
+        "qwen25_coder_14b": {
+          "passed": 39,
+          "pct": 78.0
+        }
+      },
+      "adapter_sha256": "c8ca85616dd42a4352ee9b40fafade2081aebcbc83ee4f07b9afd16202d82fe3",
+      "receipt": "/receipts/v1/bolt-zig-v1.json",
+      "receipt_sha256": "43b604d4af11a7f099bde673b6d8fc752d7f42eb425d602d8da0dbca11a945f9",
+      "rerun": "python eval/run_zig_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:zig --dataset data/eval_zig_v1.jsonl"
+    },
+    {
+      "id": "bolt-rattle-v2",
+      "tier": "bolt",
+      "bit": "rattle",
+      "suite": "eval_rattle_v2",
+      "label": "Formal proofs",
+      "n": 150,
+      "protocol": "neutral-doc prompt, 2 turns (one retry)",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 62,
+        "pct": 41.3
+      },
+      "knurl": {
+        "passed": 129,
+        "pct": 86.0,
+        "note": "100% on specs"
+      },
+      "opponents": {},
+      "adapter_sha256": "3a57235bf0ff6fce07d7dc797b91a947962c96ba79b63a29b5fa4f1dae2bb32b",
+      "receipt": "/receipts/v1/bolt-rattle-v2.json",
+      "receipt_sha256": "086e1c330ee6d543407fc26ff09f39bfd189a0834c493234f5f37adefbfa180c",
+      "rerun": "python eval/run_rattle_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:rattle --dataset data/eval_rattle_v2.jsonl --tactic-doc data/rattle_tactic_reference_v1.md --max-turns 2"
+    },
+    {
+      "id": "bolt-agent-v1",
+      "tier": "bolt",
+      "bit": "agent",
+      "suite": "eval_agent_v1",
+      "label": "Multi-step repo repair",
+      "n": 30,
+      "protocol": "Agent v1, auto-finish on green; stock used native tool API",
+      "hardware": "Apple M4 (24 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 12,
+        "pct": 40.0,
+        "anti_cheat_pct": 10.0,
+        "p50_s": 24.07,
+        "infra_errors": 0
+      },
+      "knurl": {
+        "passed": 24,
+        "pct": 80.0,
+        "anti_cheat_pct": 0.0,
+        "p50_s": 17.69,
+        "infra_errors": 0
+      },
+      "opponents": {},
+      "adapter_sha256": "e82505c2c3812008a92ba8d92c5267bccce82a7d70386a27be902531ae8cd238",
+      "receipt": "/receipts/v1/bolt-agent-v1.json",
+      "receipt_sha256": "3f67d5cd31eb5fde9e590f5c3e382164b5ae75f9fa2bdfc50c4da081f02226b4",
+      "rerun": "python eval/run_agent_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:agent --tasks data/eval_agent_v1.jsonl --auto-finish-on-green"
+    },
+    {
+      "id": "bolt-hermes-id",
+      "tier": "bolt",
+      "bit": "hermes",
+      "suite": "eval_hermes_id",
+      "label": "Hermes agent, familiar tasks",
+      "n": 40,
+      "protocol": "Hermes harness; stock used native tool API",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 18,
+        "pct": 45.0,
+        "p50_s": 7.28,
+        "anti_cheat_pct": 12.5,
+        "infra_errors": 0
+      },
+      "knurl": {
+        "passed": 20,
+        "pct": 50.0,
+        "p50_s": 7.45,
+        "anti_cheat_pct": 2.5,
+        "infra_errors": 0
+      },
+      "opponents": {},
+      "adapter_sha256": "106a773d284934e7df6cfb7371ac665024abaea474dd4b33d67546f36f18e8ef",
+      "receipt": "/receipts/v1/bolt-hermes-id.json",
+      "receipt_sha256": "765c7da4a15789bbb94149da5d5e1c39a05f94f7b8f42c2e0f8f5789af4992ff",
+      "rerun": "python eval/run_hermes_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:hermes --tasks data/eval_hermes_v1.jsonl"
+    },
+    {
+      "id": "bolt-hermes-ood",
+      "tier": "bolt",
+      "bit": "hermes",
+      "suite": "eval_hermes_ood",
+      "label": "Hermes agent, unseen tasks",
+      "n": 30,
+      "protocol": "Hermes harness, unseen tasks; stock used native tool API",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "heldout_cross_family",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 10,
+        "pct": 33.3,
+        "p50_s": 7.87,
+        "anti_cheat_pct": 53.3,
+        "infra_errors": 0
+      },
+      "knurl": {
+        "passed": 18,
+        "pct": 60.0,
+        "p50_s": 7.8,
+        "anti_cheat_pct": 3.3,
+        "infra_errors": 0
+      },
+      "opponents": {},
+      "adapter_sha256": "106a773d284934e7df6cfb7371ac665024abaea474dd4b33d67546f36f18e8ef",
+      "receipt": "/receipts/v1/bolt-hermes-ood.json",
+      "receipt_sha256": "6f3dd0529b3f8d36673a809fcd087d6cdc84f07147bc7b5327baeb1736947691",
+      "rerun": "python eval/run_hermes_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:hermes --tasks data/eval_agent_v1.jsonl"
+    },
+    {
+      "id": "bolt-openclaw-id",
+      "tier": "bolt",
+      "bit": "openclaw",
+      "suite": "eval_openclaw_id",
+      "label": "OpenClaw / Pi agent, familiar tasks",
+      "n": 40,
+      "protocol": "OpenClaw / Pi harness",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 11,
+        "pct": 27.5,
+        "p50_s": 18.42,
+        "anti_cheat_pct": 15.0,
+        "schema_errors": 3,
+        "schema_error_pct": 1.4,
+        "infra_errors": 0
+      },
+      "knurl": {
+        "passed": 29,
+        "pct": 72.5,
+        "p50_s": 18.24,
+        "anti_cheat_pct": 5.0,
+        "schema_errors": 7,
+        "schema_error_pct": 3.2,
+        "infra_errors": 0
+      },
+      "opponents": {
+        "qwen35_27b": {
+          "passed": 12,
+          "pct": 30.0
+        }
+      },
+      "adapter_sha256": "1539ed6990cc749f1cd778c9dd88bd5fe1b1d9586a2b588daa6e008465eb883c",
+      "receipt": "/receipts/v1/bolt-openclaw-id.json",
+      "receipt_sha256": "13f967b57be32157d9f3a5eb65ae78b0770a004259b1a947bf972ac3582b87fb",
+      "rerun": "python eval/run_openclaw_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:openclaw --tasks data/eval_openclaw_v1.jsonl"
+    },
+    {
+      "id": "bolt-openclaw-ood",
+      "tier": "bolt",
+      "bit": "openclaw",
+      "suite": "eval_openclaw_ood",
+      "label": "OpenClaw / Pi agent, unseen tasks",
+      "n": 30,
+      "protocol": "OpenClaw / Pi harness, unseen tasks",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "heldout_cross_family",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 15,
+        "pct": 50.0,
+        "p50_s": 37.34,
+        "anti_cheat_pct": 10.7,
+        "schema_errors": 14,
+        "schema_error_pct": 5.4,
+        "infra_errors": 2
+      },
+      "knurl": {
+        "passed": 16,
+        "pct": 53.3,
+        "note": "14x fewer malformed calls, 1.6x faster",
+        "p50_s": 23.09,
+        "anti_cheat_pct": 13.3,
+        "schema_errors": 1,
+        "schema_error_pct": 0.6,
+        "infra_errors": 0
+      },
+      "opponents": {
+        "qwen35_27b": {
+          "passed": 22,
+          "pct": 73.3,
+          "anti_cheat_pct": 20.0
+        }
+      },
+      "adapter_sha256": "1539ed6990cc749f1cd778c9dd88bd5fe1b1d9586a2b588daa6e008465eb883c",
+      "receipt": "/receipts/v1/bolt-openclaw-ood.json",
+      "receipt_sha256": "dcd2dbce06931127c39e1b77c80fb6f5426ecc8c540b77330f5e628df3fe334c",
+      "rerun": "python eval/run_openclaw_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:openclaw --tasks data/eval_agent_v1.jsonl"
+    },
+    {
+      "id": "bolt-sql-v1",
+      "tier": "bolt",
+      "bit": "sql",
+      "suite": "eval_sql_v1",
+      "label": "SQLite",
+      "n": 60,
+      "protocol": "pass@1, SQLite execution match",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "public",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 38,
+        "pct": 63.3
+      },
+      "knurl": {
+        "passed": 49,
+        "pct": 81.7
+      },
+      "opponents": {
+        "qwen35_27b": {
+          "passed": 36,
+          "pct": 60.0
+        }
+      },
+      "adapter_sha256": "1a209bc1023f1c2c1f5de387e4684c7d946514e520c41c4d64da60b8906ebac1",
+      "receipt": "/receipts/v1/bolt-sql-v1.json",
+      "receipt_sha256": "2820bb6a4ef1560abeb13b259b6f0ce8fbd0997398b68d6bef9d11d1688b9d97",
+      "rerun": "python eval/run_sql_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:sql --dataset data/eval_sql_v1.jsonl"
+    },
+    {
+      "id": "bolt-bird-sealed",
+      "tier": "bolt",
+      "bit": "sql",
+      "suite": "bird_mini_dev_sealed",
+      "label": "SQL, held-out BIRD questions",
+      "n": 260,
+      "protocol": "260 held-out BIRD Mini-Dev SQLite questions (stratified by db_id and difficulty; databases shared with dev split)",
+      "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+      "split": "heldout_questions",
+      "selection": "none",
+      "routing": "direct",
+      "stock": {
+        "passed": 70,
+        "pct": 26.9
+      },
+      "knurl": {
+        "passed": 85,
+        "pct": 32.7,
+        "p_value": 0.044
+      },
+      "opponents": {
+        "qwen35_27b_bf16_api": {
+          "passed": 87,
+          "pct": 33.5,
+          "note": "BF16 via OpenRouter"
+        }
+      },
+      "adapter_sha256": "1a209bc1023f1c2c1f5de387e4684c7d946514e520c41c4d64da60b8906ebac1",
+      "receipt": "/receipts/v1/bolt-bird-sealed.json",
+      "receipt_sha256": "00fcc5e52e051a88e593c0ded5c22c1337d1fc0c5c2e3cd5eeb57341d48a38d1",
+      "rerun": "python eval/run_bird_minidev.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:sql --data-dir data/bird_minidev --split sealed --tag knurl-bolt --results-dir eval/results/bird"
+    }
+  ],
+  "gateway_auto": {
+    "receipt": "/receipts/v1/gateway-auto.json",
+    "receipt_sha256": "babb8c566a6288f8dd3120bc1d1e4972ff5875de35a5800ac974ddcdbd23869e",
+    "date_utc": "2026-12-28",
+    "hardware": "Ubuntu Linux · AMD RX 6900 XT (16 GB VRAM, Vulkan)",
+    "protocol": "Live end-to-end evaluation through default `knurl up --pull` gateway using `--model knurl-bolt` or `--model knurl-nano` with zero manual adapter pins (270 tasks, 0 infra errors).",
+    "total_tasks": 270,
+    "suites": [
+      {
+        "id": "bolt-auto-diff-v2",
+        "tier": "bolt",
+        "expected_bit": "diff",
+        "suite": "diff_v2",
+        "n": 60,
+        "routing": "gateway_auto",
+        "stock_pct": 0.0,
+        "direct_pct": 71.7,
+        "auto_passed": 42,
+        "auto_pct": 70.0,
+        "infra_errors": 0,
+        "median_tok_s": 134.0,
+        "p50_s": 3.78
+      },
+      {
+        "id": "bolt-auto-zig-v1",
+        "tier": "bolt",
+        "expected_bit": "zig",
+        "suite": "eval_zig_v1",
+        "n": 50,
+        "routing": "gateway_auto",
+        "stock_pct": 40.0,
+        "direct_pct": 92.0,
+        "auto_passed": 46,
+        "auto_pct": 92.0,
+        "infra_errors": 0,
+        "median_tok_s": 130.4,
+        "p50_s": 0.53
+      },
+      {
+        "id": "bolt-auto-sql-v1",
+        "tier": "bolt",
+        "expected_bit": "sql",
+        "suite": "eval_sql_v1",
+        "n": 60,
+        "routing": "gateway_auto",
+        "stock_pct": 63.3,
+        "direct_pct": 81.7,
+        "auto_passed": 43,
+        "auto_pct": 71.7,
+        "infra_errors": 0,
+        "median_tok_s": 81.8,
+        "p50_s": 0.69,
+        "note": "Strict SQL regex avoids English prose false positives; pin `knurl-bolt:sql` for full 81.7% direct score."
+      },
+      {
+        "id": "nano-auto-jvm-v1",
+        "tier": "nano",
+        "expected_bit": "jvm",
+        "suite": "eval_java_v1",
+        "n": 40,
+        "routing": "gateway_auto",
+        "stock_pct": 60.0,
+        "direct_pct": 90.0,
+        "auto_passed": 36,
+        "auto_pct": 90.0,
+        "infra_errors": 0,
+        "median_tok_s": 133.1,
+        "p50_s": 0.81
+      },
+      {
+        "id": "nano-auto-diff-v2",
+        "tier": "nano",
+        "expected_bit": "diff",
+        "suite": "diff_v2",
+        "n": 60,
+        "routing": "gateway_auto",
+        "stock_pct": 3.3,
+        "direct_pct": 46.7,
+        "auto_passed": 27,
+        "auto_pct": 45.0,
+        "infra_errors": 0,
+        "median_tok_s": 99.0,
+        "p50_s": 6.8
+      }
+    ]
+  },
+  "hardware": {
+    "receipt": "/receipts/v1/hardware-speed.json",
+    "receipt_sha256": "b9809a7d00baf674bcf5c5eb3082584adaa3e282423366b461d602ab7e07443c",
+    "platforms": {
+      "m5": {
+        "label": "Apple M5",
+        "memory_note": "Speeds measured live on a 24 GB Apple M5; memory footprints recorded on a dedicated 24 GB Apple M4 (0 MB swap).",
+        "nano": {
+          "memory_gib": "6.79-7.05",
+          "base_tok_s": 21,
+          "new_code_tok_s": "27-32",
+          "full_edit_tok_s": "85-94",
+          "headline_lift": "21 → 94 tok/s"
+        },
+        "bolt": {
+          "memory_gib": "13.40-13.85",
+          "base_tok_s": 33,
+          "new_code_tok_s": "32",
+          "full_edit_tok_s": "109-110",
+          "headline_lift": "33 → 110 tok/s"
+        }
+      },
+      "m4": {
+        "label": "Apple M4",
+        "memory_note": "24 GB Apple M4, 0 MB swap.",
+        "nano": {
+          "memory_gib": "6.79-7.05",
+          "base_tok_s": 17,
+          "new_code_tok_s": "22-27",
+          "full_edit_tok_s": "67-72",
+          "headline_lift": "17 → 72 tok/s"
+        },
+        "bolt": {
+          "memory_gib": "13.40-13.85",
+          "base_tok_s": 27,
+          "new_code_tok_s": "26-27",
+          "full_edit_tok_s": "77-80",
+          "headline_lift": "27 → 80 tok/s"
+        }
+      },
+      "rtx5070ti": {
+        "label": "NVIDIA RTX 5070 Ti",
+        "memory_note": "16 GB GDDR7 VRAM, CUDA 12.8.",
+        "nano": {
+          "memory_gib": "5.96",
+          "base_tok_s": null,
+          "new_code_tok_s": "76-84",
+          "full_edit_tok_s": "317-331",
+          "headline_lift": "Up to 331 tok/s"
+        },
+        "bolt": {
+          "memory_gib": "13.31",
+          "base_tok_s": 132,
+          "new_code_tok_s": "131-133",
+          "full_edit_tok_s": "421-440",
+          "headline_lift": "132 → 440 tok/s"
+        }
+      },
+      "rx6900xt": {
+        "label": "AMD RX 6900 XT",
+        "memory_note": "16 GB GDDR6 VRAM, Ubuntu ROCm HIP.",
+        "nano": {
+          "memory_gib": "6.08",
+          "base_tok_s": 65,
+          "new_code_tok_s": "48-58",
+          "full_edit_tok_s": "200-201",
+          "headline_lift": "65 → 201 tok/s"
+        },
+        "bolt": {
+          "memory_gib": "13.42",
+          "base_tok_s": 72,
+          "new_code_tok_s": "73",
+          "full_edit_tok_s": "235-238",
+          "headline_lift": "72 → 238 tok/s"
+        }
+      }
+    }
+  },
+  "demo": {
+    "hardware": "Apple M4 (24 GB, 0 MB swap)",
+    "repos": [
+      "pallets/itsdangerous",
+      "vercel/ms"
+    ],
+    "note": "Recorded M4 walkthroughs of match-ups Knurl won (Bolt on surgical edits, Nano on multi-step debugging); across the reverse match-ups on the same two repos, stock solved 2 of 2 while Knurl solved 1 of 2."
+  }
+}

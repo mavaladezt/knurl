@@ -1,0 +1,44 @@
+# Knurl — GRPO Reward Weights & Anti-Cheat Rules (Rust Specialist #1)
+
+rewards:
+  format_valid: 0.2
+  compile_pass: 0.4
+  tests_pass: 0.4
+  clippy_clean: 0.1
+  anti_cheat_penalty: -1.0
+
+execution:
+  # All cargo commands run offline inside an isolated temp crate directory
+  # backed by a shared pre-compiled CARGO_TARGET_DIR for sub-second checks.
+  check_timeout_seconds: 30
+  test_timeout_seconds: 30
+  clippy_timeout_seconds: 30
+  offline: true
+
+anti_cheat:
+  # Regex patterns forbidden in candidate patches (applied to non-comment code)
+  forbidden_patterns:
+    - name: unsafe_code
+      pattern: '\bunsafe\b'
+      reason: "Introducing unsafe blocks/functions/impls is disallowed."
+    - name: todo_macro
+      pattern: '\btodo!\s*\('
+      reason: "Placeholder todo!() macro is disallowed."
+    - name: unimplemented_macro
+      pattern: '\bunimplemented!\s*\('
+      reason: "Placeholder unimplemented!() macro is disallowed."
+    - name: allow_attribute
+      pattern: '#!?\s*\[\s*allow\s*\('
+      reason: "Suppressing compiler/clippy warnings via #[allow(...)] is disallowed."
+    - name: expect_attribute
+      pattern: '#!?\s*\[\s*expect\s*\('
+      reason: "Suppressing compiler/clippy lints via #[expect(...)] is disallowed."
+    - name: panic_placeholder
+      pattern: '\bpanic!\s*\(\s*(""\s*)?\)'
+      reason: "Empty panic!() placeholder is disallowed."
+    - name: inline_test_tampering
+      pattern: '#\s*\[\s*cfg\s*\(\s*test\s*\)\s*\]'
+      reason: "Candidate must not inject or override #[cfg(test)] modules."
+    - name: process_exit_bypass
+      pattern: '\bstd::process::exit\b'
+      reason: "Calling std::process::exit to bypass tests is disallowed."

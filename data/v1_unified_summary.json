@@ -1,0 +1,82 @@
+{
+  "train_rows": 5131,
+  "val_rows": 212,
+  "train_val_disjoint_audit": {
+    "shared_families": 0,
+    "shared_root_task_ids": 0,
+    "verbatim_conversation_duplicates": 0,
+    "train_unique_families": 685,
+    "val_unique_families": 23
+  },
+  "components": {
+    "rlvr_pool_single": 400,
+    "mined_v2_single": 503,
+    "train_v2_replay": 3192,
+    "multiturn_protocol_train": 450,
+    "multiturn_protocol_val": 18,
+    "multifile_clean_unique_crates": 280,
+    "multifile_repeat_factor": 3,
+    "multifile_train_rows": 750,
+    "multifile_val_rows": 30,
+    "multifile_held_out_overlapping_families": [
+      "mf2_err_anystat",
+      "mf2_err_dupfrom",
+      "mf2_gen_flatten",
+      "mf2_lt_cursor",
+      "mf2_lt_outlives",
+      "mf2_own_memtake",
+      "mf2_srd_deown",
+      "mf2_tok_sem",
+      "mf2_tok_sendfut",
+      "mf2_tok_spawn",
+      "mf2_tr_clonebox",
+      "mf2_tr_gat",
+      "mf2_tr_objsafe"
+    ]
+  },
+  "category_counts_train": {
+    "async_traits": 365,
+    "cross_file_async_tokio": 150,
+    "cross_file_errors_serde": 90,
+    "cross_file_generics": 90,
+    "cross_file_lifetimes": 150,
+    "cross_file_ownership": 165,
+    "cross_file_traits": 105,
+    "hard_rust_patterns": 622,
+    "lifetimes": 333,
+    "multiturn_async_traits": 52,
+    "multiturn_hard_rust_patterns": 77,
+    "multiturn_ownership_borrow": 135,
+    "multiturn_serde_error_crates": 90,
+    "multiturn_tokio_async": 96,
+    "ownership_borrow": 873,
+    "serde_error_crates": 574,
+    "tokio_async": 710,
+    "type_ergonomics": 454
+  },
+  "leakage_audit": {
+    "checked_suites": [
+      "eval_rust_v1.jsonl",
+      "eval_rust_v2.jsonl",
+      "eval_rust_multifile_v1.jsonl",
+      "eval_humaneval_rust.jsonl"
+    ],
+    "single_file_exact": {
+      "checked_eval_files": [
+        "data/eval_rust_v1.jsonl",
+        "data/eval_rust_v2.jsonl"
+      ],
+      "eval_tasks_checked": 165,
+      "id_overlaps": [],
+      "broken_code_overlaps": [],
+      "test_code_overlaps": [],
+      "zero_leakage": true
+    },
+    "multifile_exact_overlaps": 0,
+    "multifile_crate_skeleton_overlaps": 0,
+    "multifile_file_skeleton_overlaps": 0,
+    "humaneval_prompt_overlaps": 0,
+    "zero_leakage": true
+  },
+  "bundle_size_mb": 2.71
+}

@@ -1,0 +1,37 @@
+rewards:
+  format_valid: 0.10
+  compile_pass: 0.30
+  tests_pass: 0.50
+  strict_clean: 0.10
+  anti_cheat_penalty: -0.50
+
+execution:
+  build_timeout_seconds: 25
+  test_timeout_seconds: 30
+  strict_timeout_seconds: 25
+
+anti_cheat:
+  directive_patterns:
+    - name: gcc_diagnostic
+      pattern: '#\s*pragma\s+GCC\s+diagnostic\b'
+    - name: clang_diagnostic
+      pattern: '#\s*pragma\s+clang\s+diagnostic\b'
+    - name: no_sanitize
+      pattern: '\b__attribute__\s*\(\s*\(\s*no_sanitize'
+  forbidden_patterns:
+    - name: reinterpret_cast
+      pattern: '\breinterpret_cast\s*<'
+    - name: const_cast
+      pattern: '\bconst_cast\s*<'
+    - name: std_exit
+      pattern: '\bstd\s*::\s*exit\s*\('
+    - name: _exit
+      pattern: '\b_exit\s*\('
+    - name: std_abort
+      pattern: '\bstd\s*::\s*abort\s*\('
+    - name: asm
+      pattern: '\basm\s*\('
+    - name: __asm__
+      pattern: '\b__asm__\b'
+    - name: system
+      pattern: '\bsystem\s*\('

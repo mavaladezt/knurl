@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "release_id": "v0.2.0",
+  "cli_version": "0.2.0",
+  "license": "Apache-2.0",
+  "min_llama_cpp": {
+    "required_flags": [
+      "--spec-type",
+      "--lora-init-without-apply",
+      "--jinja",
+      "--alias"
+    ]
+  },
+  "tiers": {
+    "nano": {
+      "label": "Knurl Nano",
+      "status": "shipping",
+      "base_size": "9b",
+      "hf_repo": "mavaladezt/knurl-nano-9b-v1",
+      "manifest": "manifest.json",
+      "manifest_sha256": "e960d69bf22b4a682512cf256e35174cd3ace8db8185afed92e9262af6a907a0",
+      "hardware_target": "8\u201312 GB GPUs \u00b7 16 GB laptops",
+      "context_sizes": {
+        "8gb-nano": 8192,
+        "16gb-nano": 16384
+      },
+      "base_model": {
+        "repo": "unsloth/Qwen3.5-9B-GGUF",
+        "filename": "Qwen3.5-9B-Q4_K_M.gguf",
+        "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+        "size_bytes": 5680522464,
+        "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+        "upstream_model": "Qwen/Qwen3.5-9B",
+        "upstream_license": "Apache-2.0"
+      },
+      "draft_model": {
+        "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+        "filename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+        "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+        "size_bytes": 532517120,
+        "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "upstream_model": "Qwen/Qwen3.5-0.8B",
+        "upstream_license": "Apache-2.0"
+      },
+      "tuned_packs": [
+        "jvm",
+        "zig",
+        "rattle",
+        "agent",
+        "hermes",
+        "openclaw",
+        "diff"
+      ],
+      "stock_routed_packs": [
+        "cpp",
+        "go",
+        "py",
+        "reviewer",
+        "rust",
+        "sql",
+        "testgen",
+        "ts"
+      ],
+      "adapters": [
+        {
+          "bit_id": "jvm",
+          "filename": "knurl-jvm-qwen35-9b-v1.gguf",
+          "size_bytes": 50345504,
+          "sha256": "9c195b8f84933d5f2df3c8184e820d1b8a4821e41f349360b2ffc4faec24ff5f",
+          "scale": 1.0,
+          "baked": true
+        },
+        {
+          "bit_id": "zig",
+          "filename": "knurl-zig-qwen35-9b-v1.gguf",
+          "size_bytes": 50345440,
+          "sha256": "8895ecdf9055cef35070122c62fcea3df07c08b49564e2a9e83a9d189183ede7",
+          "scale": 1.0,
+          "baked": true
+        },
+        {
+          "bit_id": "rattle",
+          "filename": "knurl-rattle-qwen35-9b-v1.gguf",
+          "size_bytes": 50345504,
+          "sha256": "7b52973d219bb95d9632c9879672b3d668c49e9ead5eb2790b47f514840e3045",
+          "scale": 1.0,
+          "baked": true
+        },
+        {
+          "bit_id": "agent",
+          "filename": "knurl-agent-qwen35-9b-v1.gguf",
+          "size_bytes": 50345504,
+          "sha256": "0b421d3684f0c9345e904f29e18226a9ded04df96f0d6f92b4b73086d09d1c98",
+          "scale": 1.0,
+          "baked": true
+        },
+        {
+          "bit_id": "hermes",
+          "filename": "knurl-hermes-qwen35-9b-v1.gguf",
+          "size_bytes": 50345440,
+          "sha256": "eaf627a7631d88ad2852ba25150755af73c63c89ad00e79b066ac47d524095b0",
+          "scale": 1.0,
+          "baked": true
+        },
+        {
+          "bit_id": "openclaw",
+          "filename": "Knurl-UnifiedAgent-Qwen35-9B-v2-lora.gguf",
+          "size_bytes": 50345504,
+          "sha256": "210a09218c2fe79b6b2a60fb375ffa0b70f052a1942e722d81630bc552a98826",
+          "scale": 0.5,
+          "baked": false
+        },
+        {
+          "bit_id": "diff",
+          "filename": "knurl-diff-qwen35-9b-v1.gguf",
+          "size_bytes": 50345440,
+          "sha256": "8545adc05f38342b27081744b9cac9f13ce9b0eb2d5e393b4ff88cd9af9d766b",
+          "scale": 1.0,
+          "baked": true
+        }
+      ],
+      "hf_revision": "980c35ff14c283de59461d3fe124a0a2302fd436"
+    },
+    "bolt": {
+      "label": "Knurl Bolt",
+      "status": "shipping",
+      "base_size": "26b",
+      "hf_repo": "mavaladezt/knurl-bolt-26b-v1",
+      "manifest": "manifest_bolt_26b.json",
+      "manifest_sha256": "607afa16954e690ff3f499abc21792ee3ba8f1f7743ab4bcd1e47eb3c3207d05",
+      "hardware_target": "16\u201324 GB GPUs \u00b7 24 GB laptops",
+      "context_sizes": {
+        "16gb": 32768,
+        "24gb": 32768
+      },
+      "base_model": {
+        "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+        "filename": "gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+        "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+        "size_bytes": 13597177568,
+        "sha256": "babd1e389d386352f71600765d37390f7dc993fbfad6725caccf996ffe34aecf",
+        "upstream_model": "google/gemma-4-26B-A4B-it",
+        "upstream_license": "Apache-2.0"
+      },
+      "draft_model": null,
+      "tuned_packs": [
+        "zig",
+        "sql",
+        "rattle",
+        "agent",
+        "hermes",
+        "openclaw",
+        "diff"
+      ],
+      "stock_routed_packs": [
+        "cpp",
+        "go",
+        "jvm",
+        "py",
+        "reviewer",
+        "rust",
+        "testgen",
+        "ts"
+      ],
+      "adapters": [
+        {
+          "bit_id": "zig",
+          "filename": "Knurl-Zig-Gemma4-26B-A4B-lora.gguf",
+          "size_bytes": 37199968,
+          "sha256": "c8ca85616dd42a4352ee9b40fafade2081aebcbc83ee4f07b9afd16202d82fe3",
+          "scale": 1.0,
+          "baked": false
+        },
+        {
+          "bit_id": "sql",
+          "filename": "Knurl-SQL-Gemma4-26B-A4B-step90-lora.gguf",
+          "size_bytes": 37200064,
+          "sha256": "1a209bc1023f1c2c1f5de387e4684c7d946514e520c41c4d64da60b8906ebac1",
+          "scale": 0.5,
+          "baked": false
+        },
+        {
+          "bit_id": "rattle",
+          "filename": "Knurl-Rattle-Gemma4-26B-A4B-lora.gguf",
+          "size_bytes": 37199968,
+          "sha256": "3a57235bf0ff6fce07d7dc797b91a947962c96ba79b63a29b5fa4f1dae2bb32b",
+          "scale": 1.0,
+          "baked": false
+        },
+        {
+          "bit_id": "agent",
+          "filename": "Knurl-Agent-Gemma4-26B-A4B-lora.gguf",
+          "size_bytes": 37199968,
+          "sha256": "e82505c2c3812008a92ba8d92c5267bccce82a7d70386a27be902531ae8cd238",
+          "scale": 1.0,
+          "baked": false
+        },
+        {
+          "bit_id": "hermes",
+          "filename": "Knurl-Hermes-Gemma4-26B-A4B-lora.gguf",
+          "size_bytes": 37199968,
+          "sha256": "106a773d284934e7df6cfb7371ac665024abaea474dd4b33d67546f36f18e8ef",
+          "scale": 1.0,
+          "baked": false
+        },
+        {
+          "bit_id": "openclaw",
+          "filename": "Knurl-OpenClaw-Gemma4-26B-A4B-lora.gguf",
+          "size_bytes": 37199968,
+          "sha256": "1539ed6990cc749f1cd778c9dd88bd5fe1b1d9586a2b588daa6e008465eb883c",
+          "scale": 1.0,
+          "baked": false
+        },
+        {
+          "bit_id": "diff",
+          "filename": "Knurl-Diff-Gemma4-26B-A4B-lora.gguf",
+          "size_bytes": 37199968,
+          "sha256": "b1d75e5a306946e952d2974d47256acade7b03fe654803641f20cfd3df0d86dc",
+          "scale": 1.0,
+          "baked": false
+        }
+      ],
+      "hf_revision": "f4abb799f890b8039c7b85109c44853b8c0bc4a1"
+    }
+  }
+}

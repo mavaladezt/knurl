@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "train_rows": 380,
+  "val_rows": 20,
+  "eval_rows": 30,
+  "train_families": [
+    "aquarium",
+    "battery",
+    "bookshop",
+    "cinema",
+    "classroom",
+    "coffee",
+    "elevator",
+    "factory",
+    "festival",
+    "fitness",
+    "freight",
+    "garden",
+    "hosting",
+    "hotel",
+    "insurance",
+    "inventory",
+    "loyalty",
+    "marathon",
+    "mortgage",
+    "museum",
+    "orchard",
+    "parking",
+    "payroll",
+    "plumbing",
+    "printing",
+    "railway",
+    "rental",
+    "sensor",
+    "shipping",
+    "solar",
+    "stadium",
+    "streaming",
+    "tailor",
+    "telecom",
+    "temperature",
+    "transit",
+    "voting",
+    "warehouse"
+  ],
+  "val_families": [
+    "bakery",
+    "courier"
+  ],
+  "leakage_audit": {
+    "eval_overlaps": {
+      "families": 0,
+      "task_ids": 0,
+      "file_fingerprints": 0
+    },
+    "source_file_fingerprints": 480,
+    "eval_file_fingerprints": 70
+  }
+}

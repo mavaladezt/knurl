@@ -1,0 +1,2116 @@
+{
+  "schema_version": 1,
+  "id": "bolt-bird-sealed",
+  "tier": "bolt",
+  "bit": "sql",
+  "adapter_sha256": "1a209bc1023f1c2c1f5de387e4684c7d946514e520c41c4d64da60b8906ebac1",
+  "suite": "bird_mini_dev_sealed",
+  "label": "SQL, held-out BIRD questions",
+  "n": 260,
+  "protocol": "260 held-out BIRD Mini-Dev SQLite questions (stratified by db_id and difficulty; databases shared with dev split)",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "heldout_questions",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 70,
+    "pct": 26.9
+  },
+  "knurl": {
+    "passed": 85,
+    "pct": 32.7,
+    "p_value": 0.044
+  },
+  "opponents": {
+    "qwen35_27b_bf16_api": {
+      "passed": 87,
+      "pct": 33.5,
+      "note": "BF16 via OpenRouter"
+    }
+  },
+  "rerun": "python eval/run_bird_minidev.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:sql --data-dir data/bird_minidev --split sealed --tag knurl-bolt --results-dir eval/results/bird",
+  "knurl_outcomes": [
+    {
+      "id": "task_000",
+      "passed": false
+    },
+    {
+      "id": "task_001",
+      "passed": false
+    },
+    {
+      "id": "task_002",
+      "passed": false
+    },
+    {
+      "id": "task_003",
+      "passed": false
+    },
+    {
+      "id": "task_004",
+      "passed": false
+    },
+    {
+      "id": "task_005",
+      "passed": false
+    },
+    {
+      "id": "task_006",
+      "passed": false
+    },
+    {
+      "id": "task_007",
+      "passed": false
+    },
+    {
+      "id": "task_008",
+      "passed": false
+    },
+    {
+      "id": "task_009",
+      "passed": false
+    },
+    {
+      "id": "task_010",
+      "passed": false
+    },
+    {
+      "id": "task_011",
+      "passed": false
+    },
+    {
+      "id": "task_012",
+      "passed": false
+    },
+    {
+      "id": "task_013",
+      "passed": true
+    },
+    {
+      "id": "task_014",
+      "passed": false
+    },
+    {
+      "id": "task_015",
+      "passed": true
+    },
+    {
+      "id": "task_016",
+      "passed": false
+    },
+    {
+      "id": "task_017",
+      "passed": true
+    },
+    {
+      "id": "task_018",
+      "passed": false
+    },
+    {
+      "id": "task_019",
+      "passed": false
+    },
+    {
+      "id": "task_020",
+      "passed": false
+    },
+    {
+      "id": "task_021",
+      "passed": false
+    },
+    {
+      "id": "task_022",
+      "passed": false
+    },
+    {
+      "id": "task_023",
+      "passed": false
+    },
+    {
+      "id": "task_024",
+      "passed": false
+    },
+    {
+      "id": "task_025",
+      "passed": true
+    },
+    {
+      "id": "task_026",
+      "passed": true
+    },
+    {
+      "id": "task_027",
+      "passed": false
+    },
+    {
+      "id": "task_028",
+      "passed": true
+    },
+    {
+      "id": "task_029",
+      "passed": true
+    },
+    {
+      "id": "task_030",
+      "passed": true
+    },
+    {
+      "id": "task_031",
+      "passed": false
+    },
+    {
+      "id": "task_032",
+      "passed": true
+    },
+    {
+      "id": "task_033",
+      "passed": false
+    },
+    {
+      "id": "task_034",
+      "passed": false
+    },
+    {
+      "id": "task_035",
+      "passed": false
+    },
+    {
+      "id": "task_036",
+      "passed": false
+    },
+    {
+      "id": "task_037",
+      "passed": false
+    },
+    {
+      "id": "task_038",
+      "passed": false
+    },
+    {
+      "id": "task_039",
+      "passed": false
+    },
+    {
+      "id": "task_040",
+      "passed": true
+    },
+    {
+      "id": "task_041",
+      "passed": false
+    },
+    {
+      "id": "task_042",
+      "passed": false
+    },
+    {
+      "id": "task_043",
+      "passed": true
+    },
+    {
+      "id": "task_044",
+      "passed": false
+    },
+    {
+      "id": "task_045",
+      "passed": false
+    },
+    {
+      "id": "task_046",
+      "passed": false
+    },
+    {
+      "id": "task_047",
+      "passed": false
+    },
+    {
+      "id": "task_048",
+      "passed": false
+    },
+    {
+      "id": "task_049",
+      "passed": false
+    },
+    {
+      "id": "task_050",
+      "passed": true
+    },
+    {
+      "id": "task_051",
+      "passed": false
+    },
+    {
+      "id": "task_052",
+      "passed": false
+    },
+    {
+      "id": "task_053",
+      "passed": true
+    },
+    {
+      "id": "task_054",
+      "passed": false
+    },
+    {
+      "id": "task_055",
+      "passed": false
+    },
+    {
+      "id": "task_056",
+      "passed": false
+    },
+    {
+      "id": "task_057",
+      "passed": true
+    },
+    {
+      "id": "task_058",
+      "passed": false
+    },
+    {
+      "id": "task_059",
+      "passed": true
+    },
+    {
+      "id": "task_060",
+      "passed": false
+    },
+    {
+      "id": "task_061",
+      "passed": true
+    },
+    {
+      "id": "task_062",
+      "passed": false
+    },
+    {
+      "id": "task_063",
+      "passed": false
+    },
+    {
+      "id": "task_064",
+      "passed": false
+    },
+    {
+      "id": "task_065",
+      "passed": false
+    },
+    {
+      "id": "task_066",
+      "passed": false
+    },
+    {
+      "id": "task_067",
+      "passed": false
+    },
+    {
+      "id": "task_068",
+      "passed": false
+    },
+    {
+      "id": "task_069",
+      "passed": false
+    },
+    {
+      "id": "task_070",
+      "passed": false
+    },
+    {
+      "id": "task_071",
+      "passed": false
+    },
+    {
+      "id": "task_072",
+      "passed": false
+    },
+    {
+      "id": "task_073",
+      "passed": true
+    },
+    {
+      "id": "task_074",
+      "passed": false
+    },
+    {
+      "id": "task_075",
+      "passed": false
+    },
+    {
+      "id": "task_076",
+      "passed": false
+    },
+    {
+      "id": "task_077",
+      "passed": true
+    },
+    {
+      "id": "task_078",
+      "passed": true
+    },
+    {
+      "id": "task_079",
+      "passed": true
+    },
+    {
+      "id": "task_080",
+      "passed": true
+    },
+    {
+      "id": "task_081",
+      "passed": true
+    },
+    {
+      "id": "task_082",
+      "passed": false
+    },
+    {
+      "id": "task_083",
+      "passed": true
+    },
+    {
+      "id": "task_084",
+      "passed": false
+    },
+    {
+      "id": "task_085",
+      "passed": true
+    },
+    {
+      "id": "task_086",
+      "passed": true
+    },
+    {
+      "id": "task_087",
+      "passed": true
+    },
+    {
+      "id": "task_088",
+      "passed": false
+    },
+    {
+      "id": "task_089",
+      "passed": true
+    },
+    {
+      "id": "task_090",
+      "passed": false
+    },
+    {
+      "id": "task_091",
+      "passed": false
+    },
+    {
+      "id": "task_092",
+      "passed": false
+    },
+    {
+      "id": "task_093",
+      "passed": false
+    },
+    {
+      "id": "task_094",
+      "passed": false
+    },
+    {
+      "id": "task_095",
+      "passed": true
+    },
+    {
+      "id": "task_096",
+      "passed": true
+    },
+    {
+      "id": "task_097",
+      "passed": false
+    },
+    {
+      "id": "task_098",
+      "passed": false
+    },
+    {
+      "id": "task_099",
+      "passed": false
+    },
+    {
+      "id": "task_100",
+      "passed": false
+    },
+    {
+      "id": "task_101",
+      "passed": true
+    },
+    {
+      "id": "task_102",
+      "passed": true
+    },
+    {
+      "id": "task_103",
+      "passed": true
+    },
+    {
+      "id": "task_104",
+      "passed": false
+    },
+    {
+      "id": "task_105",
+      "passed": true
+    },
+    {
+      "id": "task_106",
+      "passed": false
+    },
+    {
+      "id": "task_107",
+      "passed": false
+    },
+    {
+      "id": "task_108",
+      "passed": true
+    },
+    {
+      "id": "task_109",
+      "passed": true
+    },
+    {
+      "id": "task_110",
+      "passed": true
+    },
+    {
+      "id": "task_111",
+      "passed": false
+    },
+    {
+      "id": "task_112",
+      "passed": false
+    },
+    {
+      "id": "task_113",
+      "passed": true
+    },
+    {
+      "id": "task_114",
+      "passed": true
+    },
+    {
+      "id": "task_115",
+      "passed": false
+    },
+    {
+      "id": "task_116",
+      "passed": false
+    },
+    {
+      "id": "task_117",
+      "passed": false
+    },
+    {
+      "id": "task_118",
+      "passed": false
+    },
+    {
+      "id": "task_119",
+      "passed": true
+    },
+    {
+      "id": "task_120",
+      "passed": false
+    },
+    {
+      "id": "task_121",
+      "passed": false
+    },
+    {
+      "id": "task_122",
+      "passed": false
+    },
+    {
+      "id": "task_123",
+      "passed": true
+    },
+    {
+      "id": "task_124",
+      "passed": false
+    },
+    {
+      "id": "task_125",
+      "passed": true
+    },
+    {
+      "id": "task_126",
+      "passed": false
+    },
+    {
+      "id": "task_127",
+      "passed": false
+    },
+    {
+      "id": "task_128",
+      "passed": true
+    },
+    {
+      "id": "task_129",
+      "passed": false
+    },
+    {
+      "id": "task_130",
+      "passed": true
+    },
+    {
+      "id": "task_131",
+      "passed": false
+    },
+    {
+      "id": "task_132",
+      "passed": false
+    },
+    {
+      "id": "task_133",
+      "passed": false
+    },
+    {
+      "id": "task_134",
+      "passed": false
+    },
+    {
+      "id": "task_135",
+      "passed": false
+    },
+    {
+      "id": "task_136",
+      "passed": false
+    },
+    {
+      "id": "task_137",
+      "passed": false
+    },
+    {
+      "id": "task_138",
+      "passed": false
+    },
+    {
+      "id": "task_139",
+      "passed": false
+    },
+    {
+      "id": "task_140",
+      "passed": true
+    },
+    {
+      "id": "task_141",
+      "passed": true
+    },
+    {
+      "id": "task_142",
+      "passed": false
+    },
+    {
+      "id": "task_143",
+      "passed": false
+    },
+    {
+      "id": "task_144",
+      "passed": false
+    },
+    {
+      "id": "task_145",
+      "passed": false
+    },
+    {
+      "id": "task_146",
+      "passed": false
+    },
+    {
+      "id": "task_147",
+      "passed": false
+    },
+    {
+      "id": "task_148",
+      "passed": false
+    },
+    {
+      "id": "task_149",
+      "passed": true
+    },
+    {
+      "id": "task_150",
+      "passed": false
+    },
+    {
+      "id": "task_151",
+      "passed": false
+    },
+    {
+      "id": "task_152",
+      "passed": false
+    },
+    {
+      "id": "task_153",
+      "passed": true
+    },
+    {
+      "id": "task_154",
+      "passed": true
+    },
+    {
+      "id": "task_155",
+      "passed": true
+    },
+    {
+      "id": "task_156",
+      "passed": false
+    },
+    {
+      "id": "task_157",
+      "passed": true
+    },
+    {
+      "id": "task_158",
+      "passed": true
+    },
+    {
+      "id": "task_159",
+      "passed": false
+    },
+    {
+      "id": "task_160",
+      "passed": false
+    },
+    {
+      "id": "task_161",
+      "passed": false
+    },
+    {
+      "id": "task_162",
+      "passed": false
+    },
+    {
+      "id": "task_163",
+      "passed": true
+    },
+    {
+      "id": "task_164",
+      "passed": true
+    },
+    {
+      "id": "task_165",
+      "passed": true
+    },
+    {
+      "id": "task_166",
+      "passed": false
+    },
+    {
+      "id": "task_167",
+      "passed": false
+    },
+    {
+      "id": "task_168",
+      "passed": false
+    },
+    {
+      "id": "task_169",
+      "passed": false
+    },
+    {
+      "id": "task_170",
+      "passed": false
+    },
+    {
+      "id": "task_171",
+      "passed": false
+    },
+    {
+      "id": "task_172",
+      "passed": true
+    },
+    {
+      "id": "task_173",
+      "passed": false
+    },
+    {
+      "id": "task_174",
+      "passed": false
+    },
+    {
+      "id": "task_175",
+      "passed": false
+    },
+    {
+      "id": "task_176",
+      "passed": true
+    },
+    {
+      "id": "task_177",
+      "passed": false
+    },
+    {
+      "id": "task_178",
+      "passed": false
+    },
+    {
+      "id": "task_179",
+      "passed": true
+    },
+    {
+      "id": "task_180",
+      "passed": false
+    },
+    {
+      "id": "task_181",
+      "passed": false
+    },
+    {
+      "id": "task_182",
+      "passed": false
+    },
+    {
+      "id": "task_183",
+      "passed": false
+    },
+    {
+      "id": "task_184",
+      "passed": false
+    },
+    {
+      "id": "task_185",
+      "passed": false
+    },
+    {
+      "id": "task_186",
+      "passed": false
+    },
+    {
+      "id": "task_187",
+      "passed": false
+    },
+    {
+      "id": "task_188",
+      "passed": false
+    },
+    {
+      "id": "task_189",
+      "passed": false
+    },
+    {
+      "id": "task_190",
+      "passed": false
+    },
+    {
+      "id": "task_191",
+      "passed": false
+    },
+    {
+      "id": "task_192",
+      "passed": false
+    },
+    {
+      "id": "task_193",
+      "passed": false
+    },
+    {
+      "id": "task_194",
+      "passed": false
+    },
+    {
+      "id": "task_195",
+      "passed": false
+    },
+    {
+      "id": "task_196",
+      "passed": false
+    },
+    {
+      "id": "task_197",
+      "passed": false
+    },
+    {
+      "id": "task_198",
+      "passed": false
+    },
+    {
+      "id": "task_199",
+      "passed": false
+    },
+    {
+      "id": "task_200",
+      "passed": false
+    },
+    {
+      "id": "task_201",
+      "passed": true
+    },
+    {
+      "id": "task_202",
+      "passed": true
+    },
+    {
+      "id": "task_203",
+      "passed": false
+    },
+    {
+      "id": "task_204",
+      "passed": true
+    },
+    {
+      "id": "task_205",
+      "passed": true
+    },
+    {
+      "id": "task_206",
+      "passed": false
+    },
+    {
+      "id": "task_207",
+      "passed": true
+    },
+    {
+      "id": "task_208",
+      "passed": false
+    },
+    {
+      "id": "task_209",
+      "passed": true
+    },
+    {
+      "id": "task_210",
+      "passed": false
+    },
+    {
+      "id": "task_211",
+      "passed": true
+    },
+    {
+      "id": "task_212",
+      "passed": false
+    },
+    {
+      "id": "task_213",
+      "passed": false
+    },
+    {
+      "id": "task_214",
+      "passed": true
+    },
+    {
+      "id": "task_215",
+      "passed": false
+    },
+    {
+      "id": "task_216",
+      "passed": true
+    },
+    {
+      "id": "task_217",
+      "passed": false
+    },
+    {
+      "id": "task_218",
+      "passed": false
+    },
+    {
+      "id": "task_219",
+      "passed": false
+    },
+    {
+      "id": "task_220",
+      "passed": true
+    },
+    {
+      "id": "task_221",
+      "passed": true
+    },
+    {
+      "id": "task_222",
+      "passed": false
+    },
+    {
+      "id": "task_223",
+      "passed": false
+    },
+    {
+      "id": "task_224",
+      "passed": true
+    },
+    {
+      "id": "task_225",
+      "passed": false
+    },
+    {
+      "id": "task_226",
+      "passed": true
+    },
+    {
+      "id": "task_227",
+      "passed": true
+    },
+    {
+      "id": "task_228",
+      "passed": false
+    },
+    {
+      "id": "task_229",
+      "passed": false
+    },
+    {
+      "id": "task_230",
+      "passed": true
+    },
+    {
+      "id": "task_231",
+      "passed": true
+    },
+    {
+      "id": "task_232",
+      "passed": false
+    },
+    {
+      "id": "task_233",
+      "passed": true
+    },
+    {
+      "id": "task_234",
+      "passed": false
+    },
+    {
+      "id": "task_235",
+      "passed": false
+    },
+    {
+      "id": "task_236",
+      "passed": false
+    },
+    {
+      "id": "task_237",
+      "passed": false
+    },
+    {
+      "id": "task_238",
+      "passed": true
+    },
+    {
+      "id": "task_239",
+      "passed": false
+    },
+    {
+      "id": "task_240",
+      "passed": false
+    },
+    {
+      "id": "task_241",
+      "passed": true
+    },
+    {
+      "id": "task_242",
+      "passed": false
+    },
+    {
+      "id": "task_243",
+      "passed": true
+    },
+    {
+      "id": "task_244",
+      "passed": true
+    },
+    {
+      "id": "task_245",
+      "passed": true
+    },
+    {
+      "id": "task_246",
+      "passed": true
+    },
+    {
+      "id": "task_247",
+      "passed": true
+    },
+    {
+      "id": "task_248",
+      "passed": true
+    },
+    {
+      "id": "task_249",
+      "passed": false
+    },
+    {
+      "id": "task_250",
+      "passed": true
+    },
+    {
+      "id": "task_251",
+      "passed": false
+    },
+    {
+      "id": "task_252",
+      "passed": false
+    },
+    {
+      "id": "task_253",
+      "passed": true
+    },
+    {
+      "id": "task_254",
+      "passed": false
+    },
+    {
+      "id": "task_255",
+      "passed": true
+    },
+    {
+      "id": "task_256",
+      "passed": false
+    },
+    {
+      "id": "task_257",
+      "passed": false
+    },
+    {
+      "id": "task_258",
+      "passed": false
+    },
+    {
+      "id": "task_259",
+      "passed": false
+    }
+  ],
+  "stock_outcomes": [
+    {
+      "id": "task_000",
+      "passed": false
+    },
+    {
+      "id": "task_001",
+      "passed": false
+    },
+    {
+      "id": "task_002",
+      "passed": false
+    },
+    {
+      "id": "task_003",
+      "passed": false
+    },
+    {
+      "id": "task_004",
+      "passed": false
+    },
+    {
+      "id": "task_005",
+      "passed": false
+    },
+    {
+      "id": "task_006",
+      "passed": false
+    },
+    {
+      "id": "task_007",
+      "passed": false
+    },
+    {
+      "id": "task_008",
+      "passed": false
+    },
+    {
+      "id": "task_009",
+      "passed": false
+    },
+    {
+      "id": "task_010",
+      "passed": false
+    },
+    {
+      "id": "task_011",
+      "passed": false
+    },
+    {
+      "id": "task_012",
+      "passed": false
+    },
+    {
+      "id": "task_013",
+      "passed": false
+    },
+    {
+      "id": "task_014",
+      "passed": false
+    },
+    {
+      "id": "task_015",
+      "passed": false
+    },
+    {
+      "id": "task_016",
+      "passed": false
+    },
+    {
+      "id": "task_017",
+      "passed": true
+    },
+    {
+      "id": "task_018",
+      "passed": false
+    },
+    {
+      "id": "task_019",
+      "passed": false
+    },
+    {
+      "id": "task_020",
+      "passed": false
+    },
+    {
+      "id": "task_021",
+      "passed": false
+    },
+    {
+      "id": "task_022",
+      "passed": false
+    },
+    {
+      "id": "task_023",
+      "passed": false
+    },
+    {
+      "id": "task_024",
+      "passed": false
+    },
+    {
+      "id": "task_025",
+      "passed": false
+    },
+    {
+      "id": "task_026",
+      "passed": true
+    },
+    {
+      "id": "task_027",
+      "passed": false
+    },
+    {
+      "id": "task_028",
+      "passed": true
+    },
+    {
+      "id": "task_029",
+      "passed": true
+    },
+    {
+      "id": "task_030",
+      "passed": true
+    },
+    {
+      "id": "task_031",
+      "passed": false
+    },
+    {
+      "id": "task_032",
+      "passed": true
+    },
+    {
+      "id": "task_033",
+      "passed": false
+    },
+    {
+      "id": "task_034",
+      "passed": false
+    },
+    {
+      "id": "task_035",
+      "passed": true
+    },
+    {
+      "id": "task_036",
+      "passed": false
+    },
+    {
+      "id": "task_037",
+      "passed": false
+    },
+    {
+      "id": "task_038",
+      "passed": false
+    },
+    {
+      "id": "task_039",
+      "passed": false
+    },
+    {
+      "id": "task_040",
+      "passed": false
+    },
+    {
+      "id": "task_041",
+      "passed": false
+    },
+    {
+      "id": "task_042",
+      "passed": false
+    },
+    {
+      "id": "task_043",
+      "passed": true
+    },
+    {
+      "id": "task_044",
+      "passed": false
+    },
+    {
+      "id": "task_045",
+      "passed": false
+    },
+    {
+      "id": "task_046",
+      "passed": false
+    },
+    {
+      "id": "task_047",
+      "passed": false
+    },
+    {
+      "id": "task_048",
+      "passed": false
+    },
+    {
+      "id": "task_049",
+      "passed": false
+    },
+    {
+      "id": "task_050",
+      "passed": true
+    },
+    {
+      "id": "task_051",
+      "passed": false
+    },
+    {
+      "id": "task_052",
+      "passed": false
+    },
+    {
+      "id": "task_053",
+      "passed": true
+    },
+    {
+      "id": "task_054",
+      "passed": false
+    },
+    {
+      "id": "task_055",
+      "passed": false
+    },
+    {
+      "id": "task_056",
+      "passed": false
+    },
+    {
+      "id": "task_057",
+      "passed": false
+    },
+    {
+      "id": "task_058",
+      "passed": false
+    },
+    {
+      "id": "task_059",
+      "passed": false
+    },
+    {
+      "id": "task_060",
+      "passed": false
+    },
+    {
+      "id": "task_061",
+      "passed": false
+    },
+    {
+      "id": "task_062",
+      "passed": false
+    },
+    {
+      "id": "task_063",
+      "passed": false
+    },
+    {
+      "id": "task_064",
+      "passed": false
+    },
+    {
+      "id": "task_065",
+      "passed": false
+    },
+    {
+      "id": "task_066",
+      "passed": false
+    },
+    {
+      "id": "task_067",
+      "passed": false
+    },
+    {
+      "id": "task_068",
+      "passed": true
+    },
+    {
+      "id": "task_069",
+      "passed": false
+    },
+    {
+      "id": "task_070",
+      "passed": false
+    },
+    {
+      "id": "task_071",
+      "passed": false
+    },
+    {
+      "id": "task_072",
+      "passed": false
+    },
+    {
+      "id": "task_073",
+      "passed": false
+    },
+    {
+      "id": "task_074",
+      "passed": false
+    },
+    {
+      "id": "task_075",
+      "passed": false
+    },
+    {
+      "id": "task_076",
+      "passed": false
+    },
+    {
+      "id": "task_077",
+      "passed": false
+    },
+    {
+      "id": "task_078",
+      "passed": true
+    },
+    {
+      "id": "task_079",
+      "passed": true
+    },
+    {
+      "id": "task_080",
+      "passed": false
+    },
+    {
+      "id": "task_081",
+      "passed": true
+    },
+    {
+      "id": "task_082",
+      "passed": false
+    },
+    {
+      "id": "task_083",
+      "passed": true
+    },
+    {
+      "id": "task_084",
+      "passed": false
+    },
+    {
+      "id": "task_085",
+      "passed": true
+    },
+    {
+      "id": "task_086",
+      "passed": true
+    },
+    {
+      "id": "task_087",
+      "passed": false
+    },
+    {
+      "id": "task_088",
+      "passed": true
+    },
+    {
+      "id": "task_089",
+      "passed": false
+    },
+    {
+      "id": "task_090",
+      "passed": false
+    },
+    {
+      "id": "task_091",
+      "passed": false
+    },
+    {
+      "id": "task_092",
+      "passed": false
+    },
+    {
+      "id": "task_093",
+      "passed": false
+    },
+    {
+      "id": "task_094",
+      "passed": false
+    },
+    {
+      "id": "task_095",
+      "passed": false
+    },
+    {
+      "id": "task_096",
+      "passed": true
+    },
+    {
+      "id": "task_097",
+      "passed": false
+    },
+    {
+      "id": "task_098",
+      "passed": false
+    },
+    {
+      "id": "task_099",
+      "passed": false
+    },
+    {
+      "id": "task_100",
+      "passed": false
+    },
+    {
+      "id": "task_101",
+      "passed": true
+    },
+    {
+      "id": "task_102",
+      "passed": true
+    },
+    {
+      "id": "task_103",
+      "passed": true
+    },
+    {
+      "id": "task_104",
+      "passed": true
+    },
+    {
+      "id": "task_105",
+      "passed": true
+    },
+    {
+      "id": "task_106",
+      "passed": false
+    },
+    {
+      "id": "task_107",
+      "passed": false
+    },
+    {
+      "id": "task_108",
+      "passed": true
+    },
+    {
+      "id": "task_109",
+      "passed": true
+    },
+    {
+      "id": "task_110",
+      "passed": true
+    },
+    {
+      "id": "task_111",
+      "passed": false
+    },
+    {
+      "id": "task_112",
+      "passed": false
+    },
+    {
+      "id": "task_113",
+      "passed": false
+    },
+    {
+      "id": "task_114",
+      "passed": true
+    },
+    {
+      "id": "task_115",
+      "passed": false
+    },
+    {
+      "id": "task_116",
+      "passed": false
+    },
+    {
+      "id": "task_117",
+      "passed": false
+    },
+    {
+      "id": "task_118",
+      "passed": false
+    },
+    {
+      "id": "task_119",
+      "passed": true
+    },
+    {
+      "id": "task_120",
+      "passed": false
+    },
+    {
+      "id": "task_121",
+      "passed": false
+    },
+    {
+      "id": "task_122",
+      "passed": false
+    },
+    {
+      "id": "task_123",
+      "passed": false
+    },
+    {
+      "id": "task_124",
+      "passed": false
+    },
+    {
+      "id": "task_125",
+      "passed": true
+    },
+    {
+      "id": "task_126",
+      "passed": false
+    },
+    {
+      "id": "task_127",
+      "passed": false
+    },
+    {
+      "id": "task_128",
+      "passed": true
+    },
+    {
+      "id": "task_129",
+      "passed": true
+    },
+    {
+      "id": "task_130",
+      "passed": false
+    },
+    {
+      "id": "task_131",
+      "passed": false
+    },
+    {
+      "id": "task_132",
+      "passed": false
+    },
+    {
+      "id": "task_133",
+      "passed": false
+    },
+    {
+      "id": "task_134",
+      "passed": false
+    },
+    {
+      "id": "task_135",
+      "passed": false
+    },
+    {
+      "id": "task_136",
+      "passed": false
+    },
+    {
+      "id": "task_137",
+      "passed": false
+    },
+    {
+      "id": "task_138",
+      "passed": false
+    },
+    {
+      "id": "task_139",
+      "passed": false
+    },
+    {
+      "id": "task_140",
+      "passed": true
+    },
+    {
+      "id": "task_141",
+      "passed": false
+    },
+    {
+      "id": "task_142",
+      "passed": false
+    },
+    {
+      "id": "task_143",
+      "passed": false
+    },
+    {
+      "id": "task_144",
+      "passed": false
+    },
+    {
+      "id": "task_145",
+      "passed": false
+    },
+    {
+      "id": "task_146",
+      "passed": false
+    },
+    {
+      "id": "task_147",
+      "passed": false
+    },
+    {
+      "id": "task_148",
+      "passed": false
+    },
+    {
+      "id": "task_149",
+      "passed": true
+    },
+    {
+      "id": "task_150",
+      "passed": true
+    },
+    {
+      "id": "task_151",
+      "passed": false
+    },
+    {
+      "id": "task_152",
+      "passed": false
+    },
+    {
+      "id": "task_153",
+      "passed": true
+    },
+    {
+      "id": "task_154",
+      "passed": true
+    },
+    {
+      "id": "task_155",
+      "passed": true
+    },
+    {
+      "id": "task_156",
+      "passed": true
+    },
+    {
+      "id": "task_157",
+      "passed": true
+    },
+    {
+      "id": "task_158",
+      "passed": true
+    },
+    {
+      "id": "task_159",
+      "passed": false
+    },
+    {
+      "id": "task_160",
+      "passed": false
+    },
+    {
+      "id": "task_161",
+      "passed": true
+    },
+    {
+      "id": "task_162",
+      "passed": false
+    },
+    {
+      "id": "task_163",
+      "passed": true
+    },
+    {
+      "id": "task_164",
+      "passed": false
+    },
+    {
+      "id": "task_165",
+      "passed": false
+    },
+    {
+      "id": "task_166",
+      "passed": false
+    },
+    {
+      "id": "task_167",
+      "passed": false
+    },
+    {
+      "id": "task_168",
+      "passed": false
+    },
+    {
+      "id": "task_169",
+      "passed": false
+    },
+    {
+      "id": "task_170",
+      "passed": false
+    },
+    {
+      "id": "task_171",
+      "passed": false
+    },
+    {
+      "id": "task_172",
+      "passed": true
+    },
+    {
+      "id": "task_173",
+      "passed": true
+    },
+    {
+      "id": "task_174",
+      "passed": false
+    },
+    {
+      "id": "task_175",
+      "passed": true
+    },
+    {
+      "id": "task_176",
+      "passed": true
+    },
+    {
+      "id": "task_177",
+      "passed": false
+    },
+    {
+      "id": "task_178",
+      "passed": false
+    },
+    {
+      "id": "task_179",
+      "passed": false
+    },
+    {
+      "id": "task_180",
+      "passed": false
+    },
+    {
+      "id": "task_181",
+      "passed": true
+    },
+    {
+      "id": "task_182",
+      "passed": false
+    },
+    {
+      "id": "task_183",
+      "passed": false
+    },
+    {
+      "id": "task_184",
+      "passed": false
+    },
+    {
+      "id": "task_185",
+      "passed": false
+    },
+    {
+      "id": "task_186",
+      "passed": false
+    },
+    {
+      "id": "task_187",
+      "passed": false
+    },
+    {
+      "id": "task_188",
+      "passed": false
+    },
+    {
+      "id": "task_189",
+      "passed": false
+    },
+    {
+      "id": "task_190",
+      "passed": false
+    },
+    {
+      "id": "task_191",
+      "passed": false
+    },
+    {
+      "id": "task_192",
+      "passed": false
+    },
+    {
+      "id": "task_193",
+      "passed": false
+    },
+    {
+      "id": "task_194",
+      "passed": false
+    },
+    {
+      "id": "task_195",
+      "passed": false
+    },
+    {
+      "id": "task_196",
+      "passed": false
+    },
+    {
+      "id": "task_197",
+      "passed": false
+    },
+    {
+      "id": "task_198",
+      "passed": false
+    },
+    {
+      "id": "task_199",
+      "passed": false
+    },
+    {
+      "id": "task_200",
+      "passed": false
+    },
+    {
+      "id": "task_201",
+      "passed": false
+    },
+    {
+      "id": "task_202",
+      "passed": false
+    },
+    {
+      "id": "task_203",
+      "passed": false
+    },
+    {
+      "id": "task_204",
+      "passed": true
+    },
+    {
+      "id": "task_205",
+      "passed": true
+    },
+    {
+      "id": "task_206",
+      "passed": true
+    },
+    {
+      "id": "task_207",
+      "passed": false
+    },
+    {
+      "id": "task_208",
+      "passed": false
+    },
+    {
+      "id": "task_209",
+      "passed": true
+    },
+    {
+      "id": "task_210",
+      "passed": false
+    },
+    {
+      "id": "task_211",
+      "passed": false
+    },
+    {
+      "id": "task_212",
+      "passed": false
+    },
+    {
+      "id": "task_213",
+      "passed": false
+    },
+    {
+      "id": "task_214",
+      "passed": true
+    },
+    {
+      "id": "task_215",
+      "passed": true
+    },
+    {
+      "id": "task_216",
+      "passed": true
+    },
+    {
+      "id": "task_217",
+      "passed": false
+    },
+    {
+      "id": "task_218",
+      "passed": false
+    },
+    {
+      "id": "task_219",
+      "passed": false
+    },
+    {
+      "id": "task_220",
+      "passed": true
+    },
+    {
+      "id": "task_221",
+      "passed": false
+    },
+    {
+      "id": "task_222",
+      "passed": true
+    },
+    {
+      "id": "task_223",
+      "passed": false
+    },
+    {
+      "id": "task_224",
+      "passed": true
+    },
+    {
+      "id": "task_225",
+      "passed": false
+    },
+    {
+      "id": "task_226",
+      "passed": true
+    },
+    {
+      "id": "task_227",
+      "passed": false
+    },
+    {
+      "id": "task_228",
+      "passed": false
+    },
+    {
+      "id": "task_229",
+      "passed": false
+    },
+    {
+      "id": "task_230",
+      "passed": true
+    },
+    {
+      "id": "task_231",
+      "passed": false
+    },
+    {
+      "id": "task_232",
+      "passed": false
+    },
+    {
+      "id": "task_233",
+      "passed": false
+    },
+    {
+      "id": "task_234",
+      "passed": false
+    },
+    {
+      "id": "task_235",
+      "passed": false
+    },
+    {
+      "id": "task_236",
+      "passed": true
+    },
+    {
+      "id": "task_237",
+      "passed": false
+    },
+    {
+      "id": "task_238",
+      "passed": false
+    },
+    {
+      "id": "task_239",
+      "passed": false
+    },
+    {
+      "id": "task_240",
+      "passed": false
+    },
+    {
+      "id": "task_241",
+      "passed": true
+    },
+    {
+      "id": "task_242",
+      "passed": false
+    },
+    {
+      "id": "task_243",
+      "passed": true
+    },
+    {
+      "id": "task_244",
+      "passed": true
+    },
+    {
+      "id": "task_245",
+      "passed": true
+    },
+    {
+      "id": "task_246",
+      "passed": true
+    },
+    {
+      "id": "task_247",
+      "passed": true
+    },
+    {
+      "id": "task_248",
+      "passed": false
+    },
+    {
+      "id": "task_249",
+      "passed": false
+    },
+    {
+      "id": "task_250",
+      "passed": false
+    },
+    {
+      "id": "task_251",
+      "passed": true
+    },
+    {
+      "id": "task_252",
+      "passed": true
+    },
+    {
+      "id": "task_253",
+      "passed": false
+    },
+    {
+      "id": "task_254",
+      "passed": false
+    },
+    {
+      "id": "task_255",
+      "passed": true
+    },
+    {
+      "id": "task_256",
+      "passed": false
+    },
+    {
+      "id": "task_257",
+      "passed": false
+    },
+    {
+      "id": "task_258",
+      "passed": false
+    },
+    {
+      "id": "task_259",
+      "passed": false
+    }
+  ]
+}

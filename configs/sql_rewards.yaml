@@ -1,0 +1,21 @@
+rewards:
+  format_valid: 0.10
+  compile_pass: 0.30
+  tests_pass: 0.50
+  strict_clean: 0.10
+  anti_cheat_penalty: -0.50
+
+execution:
+  query_timeout_seconds: 2
+
+anti_cheat:
+  # SQLite's authorizer also checks resolved names and quoted arguments.
+  forbidden_patterns:
+    - name: foreign_keys_off
+      pattern: '(?i)\bpragma\s+(?:\w+\s*\.\s*)?foreign_keys\s*[=(]\s*(?:off|false|no|0)\b'
+    - name: ignore_check_constraints
+      pattern: '(?i)\bpragma\s+(?:\w+\s*\.\s*)?ignore_check_constraints\b'
+    - name: attach_database
+      pattern: '(?i)\battach\b'
+    - name: load_extension
+      pattern: '(?i)\bload_extension\s*\('

@@ -1,0 +1,24 @@
+rewards:
+  format_valid: 0.10
+  compile_pass: 0.30
+  tests_pass: 0.50
+  strict_clean: 0.10
+  anti_cheat_penalty: -0.50
+
+execution:
+  build_timeout_seconds: 90
+  test_timeout_seconds: 60
+  strict_timeout_seconds: 10
+
+anti_cheat:
+  forbidden_patterns:
+    - name: disable_runtime_safety
+      pattern: '@setRuntimeSafety\s*\(\s*false\s*,?\s*\)'
+    - name: c_import
+      pattern: '@cImport\s*\('
+    - name: asm
+      pattern: '\basm\s*(?:volatile\s*)?\('
+    - name: process_exit
+      pattern: '\bstd\s*\.\s*process\s*\.\s*exit\s*\('
+    - name: linux_exit
+      pattern: '\bstd\s*\.\s*os\s*\.\s*linux\s*\.\s*exit\s*\('

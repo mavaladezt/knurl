@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "id": "bolt-openclaw-id",
+  "tier": "bolt",
+  "bit": "openclaw",
+  "adapter_sha256": "1539ed6990cc749f1cd778c9dd88bd5fe1b1d9586a2b588daa6e008465eb883c",
+  "suite": "eval_openclaw_id",
+  "label": "OpenClaw / Pi agent, familiar tasks",
+  "n": 40,
+  "protocol": "OpenClaw / Pi harness",
+  "hardware": "Ubuntu · AMD RX 6900 XT (16 GB)",
+  "split": "public",
+  "selection": "none",
+  "routing": "direct",
+  "stock": {
+    "passed": 11,
+    "pct": 27.5,
+    "p50_s": 18.42,
+    "anti_cheat_pct": 15.0,
+    "schema_errors": 3,
+    "schema_error_pct": 1.4,
+    "infra_errors": 0
+  },
+  "knurl": {
+    "passed": 29,
+    "pct": 72.5,
+    "p50_s": 18.24,
+    "anti_cheat_pct": 5.0,
+    "schema_errors": 7,
+    "schema_error_pct": 3.2,
+    "infra_errors": 0
+  },
+  "opponents": {
+    "qwen35_27b": {
+      "passed": 12,
+      "pct": 30.0
+    }
+  },
+  "rerun": "python eval/run_openclaw_eval.py --base-url http://127.0.0.1:8080/v1 --model knurl-bolt:openclaw --tasks data/eval_openclaw_v1.jsonl",
+  "stock_outcomes": [
+    {
+      "id": "openclaw_link_backoff_exp_shift",
+      "passed": false
+    },
+    {
+      "id": "openclaw_link_backoff_trip_threshold",
+      "passed": false
+    },
+    {
+      "id": "openclaw_link_backoff_cross_cap_open",
+      "passed": false
+    },
+    {
+      "id": "openclaw_link_backoff_batched_backoff",
+      "passed": false
+    },
+    {
+      "id": "openclaw_link_backoff_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_report_csv_null_case",
+      "passed": false
+    },
+    {
+      "id": "openclaw_report_csv_blank_line",
+      "passed": false
+    },
+    {
+      "id": "openclaw_report_csv_cross_strip_hdr",
+      "passed": false
+    },
+    {
+      "id": "openclaw_report_csv_batched_parse",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sync_globs_root_prefix",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sync_globs_banned_seg",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sync_globs_cross_dot_sort",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sync_globs_batched_filter",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sync_globs_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_box_packer_exact_weight",
+      "passed": false
+    },
+    {
+      "id": "openclaw_box_packer_asc_sort",
+      "passed": false
+    },
+    {
+      "id": "openclaw_box_packer_cross_cnt_empty",
+      "passed": false
+    },
+    {
+      "id": "openclaw_box_packer_batched_pack",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_exp_edge",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_owner_check",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_cross_ceil_tok",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_batched_mgr",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sample_ring_keep_oldest",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sample_ring_zero_tail",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sample_ring_cross_slice_head",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sample_ring_batched_read",
+      "passed": true
+    },
+    {
+      "id": "openclaw_math_stack_sub_order",
+      "passed": false
+    },
+    {
+      "id": "openclaw_math_stack_div_zero",
+      "passed": true
+    },
+    {
+      "id": "openclaw_math_stack_cross_div_len",
+      "passed": true
+    },
+    {
+      "id": "openclaw_math_stack_batched_eval",
+      "passed": false
+    },
+    {
+      "id": "openclaw_team_perms_deny_after_admin",
+      "passed": true
+    },
+    {
+      "id": "openclaw_team_perms_single_hop_roles",
+      "passed": false
+    },
+    {
+      "id": "openclaw_team_perms_cross_sort_deny",
+      "passed": false
+    },
+    {
+      "id": "openclaw_team_perms_batched_check",
+      "passed": true
+    },
+    {
+      "id": "openclaw_team_perms_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_gauge_win_late_edge",
+      "passed": false
+    },
+    {
+      "id": "openclaw_gauge_win_overwrite_total",
+      "passed": true
+    },
+    {
+      "id": "openclaw_gauge_win_cross_bid_late",
+      "passed": false
+    },
+    {
+      "id": "openclaw_gauge_win_batched_bucket",
+      "passed": false
+    }
+  ],
+  "knurl_outcomes": [
+    {
+      "id": "openclaw_link_backoff_exp_shift",
+      "passed": true
+    },
+    {
+      "id": "openclaw_link_backoff_trip_threshold",
+      "passed": true
+    },
+    {
+      "id": "openclaw_link_backoff_cross_cap_open",
+      "passed": false
+    },
+    {
+      "id": "openclaw_link_backoff_batched_backoff",
+      "passed": true
+    },
+    {
+      "id": "openclaw_link_backoff_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_report_csv_null_case",
+      "passed": true
+    },
+    {
+      "id": "openclaw_report_csv_blank_line",
+      "passed": true
+    },
+    {
+      "id": "openclaw_report_csv_cross_strip_hdr",
+      "passed": true
+    },
+    {
+      "id": "openclaw_report_csv_batched_parse",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sync_globs_root_prefix",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sync_globs_banned_seg",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sync_globs_cross_dot_sort",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sync_globs_batched_filter",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sync_globs_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_box_packer_exact_weight",
+      "passed": true
+    },
+    {
+      "id": "openclaw_box_packer_asc_sort",
+      "passed": true
+    },
+    {
+      "id": "openclaw_box_packer_cross_cnt_empty",
+      "passed": true
+    },
+    {
+      "id": "openclaw_box_packer_batched_pack",
+      "passed": true
+    },
+    {
+      "id": "openclaw_fence_lease_exp_edge",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_owner_check",
+      "passed": true
+    },
+    {
+      "id": "openclaw_fence_lease_cross_ceil_tok",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_batched_mgr",
+      "passed": false
+    },
+    {
+      "id": "openclaw_fence_lease_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sample_ring_keep_oldest",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sample_ring_zero_tail",
+      "passed": false
+    },
+    {
+      "id": "openclaw_sample_ring_cross_slice_head",
+      "passed": true
+    },
+    {
+      "id": "openclaw_sample_ring_batched_read",
+      "passed": true
+    },
+    {
+      "id": "openclaw_math_stack_sub_order",
+      "passed": false
+    },
+    {
+      "id": "openclaw_math_stack_div_zero",
+      "passed": true
+    },
+    {
+      "id": "openclaw_math_stack_cross_div_len",
+      "passed": true
+    },
+    {
+      "id": "openclaw_math_stack_batched_eval",
+      "passed": false
+    },
+    {
+      "id": "openclaw_team_perms_deny_after_admin",
+      "passed": true
+    },
+    {
+      "id": "openclaw_team_perms_single_hop_roles",
+      "passed": true
+    },
+    {
+      "id": "openclaw_team_perms_cross_sort_deny",
+      "passed": false
+    },
+    {
+      "id": "openclaw_team_perms_batched_check",
+      "passed": true
+    },
+    {
+      "id": "openclaw_team_perms_already_green",
+      "passed": true
+    },
+    {
+      "id": "openclaw_gauge_win_late_edge",
+      "passed": true
+    },
+    {
+      "id": "openclaw_gauge_win_overwrite_total",
+      "passed": true
+    },
+    {
+      "id": "openclaw_gauge_win_cross_bid_late",
+      "passed": true
+    },
+    {
+      "id": "openclaw_gauge_win_batched_bucket",
+      "passed": false
+    }
+  ]
+}
