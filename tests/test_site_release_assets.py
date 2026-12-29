@@ -139,8 +139,8 @@ def test_landing_benchmarks():
     for score in ("71.7%", "15.0%", "18.3%", "92.0%", "86.0%", "80.0%", "50.0%", "60.0%", "72.5%", "53.3%", "81.7%", "32.7%"):
         assert score in bolt_panel
     assert "compare the complete configurations" in HTML
-    assert "default <code>knurl up</code> gateway" in HTML
-    assert "missing <code>ms</code>" in HTML
+    assert "selected two-repo walkthroughs" in HTML
+    assert "/AGENT_AUDIT.md" in HTML
 
 
 def test_synthetic_release_build_and_validate(tmp_path):
